@@ -8,3 +8,8 @@
 - Verify all 3 configured video players in preview; UJ mobile uses Aman's portrait source when configured.
 - Browser checks at 375/768/1280, Lighthouse and test lead acknowledgement remain required.
 - No contact email was present in inspected contact/legal pages; error uses existing contact form.
+
+## First-fold refinement
+- Hero, compact explainer, earlier workspace proof, task-first role labels, moss jobs section and reordered content. Role API values and booking flow unchanged.
+- Photos pending: use verified public Bangalore centre link rather than stock photos or CDN hotlinks. The centre website states 4.9; verify the current rating directly on Google before ads. Member names withheld pending permission.
+- Interactive pricing calculator and real product screenshots remain subsequent iterations.
