@@ -1,0 +1,5 @@
+Deel logo: https://website-media.deel.com/logo_revamp_164ddaed0c.svg (official header asset on https://www.deel.com/).
+Rippling: https://www.rippling.com/ (official header SVG paths, local plum color).
+Multiplier: https://www.usemultiplier.com/ (official header SVG paths and colors).
+Away Pods: existing /assets/brand/away-pods-logo.svg.
+Marks identify products in a comparison only; no affiliation implied.

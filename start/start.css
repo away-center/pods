@@ -529,3 +529,32 @@ body.book-open{overflow:hidden}
 #ap-page #space .trust-photo a:focus-visible{outline:3px solid var(--teal);outline-offset:-4px}
 #ap-page #space .trust-photos:has(.trust-photo[hidden]){grid-template-columns:minmax(0,1fr)}
 @media(max-width:650px){#ap-page #space .trust-photos{gap:8px;margin-top:22px}#ap-page #space .trust-photo{aspect-ratio:4/3;border-radius:var(--r-xs)}}
+
+/* Comparison-table wordmarks: real brand assets, same grouped EOR model. */
+#ap-page .why-vs .cmp-head-label,#ap-page .cmp-mobile-brands .cmp-head-label{display:block;font-size:12px;line-height:1.35;font-weight:700;margin-bottom:9px}
+#ap-page .why-vs thead th{vertical-align:middle;padding-block:18px}
+#ap-page .why-vs .cmp-eor-head{min-width:180px}
+#ap-page .cmp-brand-list{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+#ap-page .cmp-brand{display:inline-flex;align-items:center;min-width:0;max-width:100%;min-height:22px;color:var(--ink)}
+#ap-page .cmp-brand img{display:block;width:auto;max-width:100%;height:20px;object-fit:contain;object-position:left center}
+#ap-page .cmp-brand-deel img{height:21px;max-width:54px}
+#ap-page .cmp-brand-rippling img{height:auto;width:98px;max-height:16px}
+#ap-page .cmp-brand-multiplier img{height:25px;max-width:97px}
+#ap-page .cmp-brand-away img{height:auto;width:122px;max-height:35px}
+#ap-page .cmp-brand-fallback{display:none;font-size:13px;font-weight:700}
+#ap-page .cmp-brand.logo-unavailable img{display:none}
+#ap-page .cmp-brand.logo-unavailable .cmp-brand-fallback{display:inline}
+#ap-page .why-vs .cmp-away-head{background:var(--teal);color:var(--offwhite)}
+#ap-page .cmp-away-head .cmp-brand-away,#ap-page .cmp-mobile-brands .cmp-brand-away{padding:10px 11px;background:var(--offwhite);border-radius:var(--r-xs)}
+#ap-page .cmp-mobile-brands{display:none}
+@media(max-width:700px){
+ #ap-page .cmp-mobile-brands{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:1px;border:1px solid var(--start-rule);border-radius:var(--r-sm);overflow:hidden;margin-top:20px;background:var(--start-rule)}
+ #ap-page .cmp-mobile-brands>div{min-width:0;background:var(--start-paper);padding:12px 10px}
+ #ap-page .cmp-mobile-brands>div:last-child{background:var(--start-tint)}
+ #ap-page .cmp-mobile-brands .cmp-brand-list{gap:8px 10px}
+ #ap-page .cmp-mobile-brands .cmp-brand-rippling img{width:85px;max-height:14px}
+ #ap-page .cmp-mobile-brands .cmp-brand-multiplier img{height:22px;max-width:82px}
+ #ap-page .cmp-mobile-brands .cmp-brand-away{padding:7px;max-width:100%}
+ #ap-page .cmp-mobile-brands .cmp-brand-away img{max-width:100%;width:112px}
+ #ap-page .cmp-mobile-brands+.why-vs{margin-top:12px}
+}

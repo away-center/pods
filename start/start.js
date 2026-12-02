@@ -12,6 +12,11 @@ const $ = (q,root=document) => root.querySelector(q);
 const $$ = (q,root=document) => Array.from(root.querySelectorAll(q));
 $$('[data-price-from]').forEach(el=>el.textContent=PRICE_FROM);
 // Local brand marks and same-origin workspace photos; graceful text fallback.
+$$('[data-comparison-brand] img').forEach(img=>{
+  const fallback=()=>{img.closest('[data-comparison-brand]').classList.add('logo-unavailable');};
+  img.addEventListener('error',fallback,{once:true});
+  if(img.complete&&!img.naturalWidth)fallback();
+});
 $$('.member-logo img').forEach(img=>{
   const fallback=()=>{img.hidden=true;img.closest('.member-logo').classList.add('logo-unavailable');};
   img.addEventListener('error',fallback,{once:true});

@@ -43,3 +43,6 @@
 
 ## Owner-provided Bangalore workspace photos
 - Integrated the two exact public Vercel Blob PNG URLs supplied by the owner (Workspace Images BLR/7.png and 8.png) as a compact, responsive two-photo gallery inside the existing workspace section. No build download, new section or production deployment. Both link to the original at full size and have lazy loading and existing error fallbacks. Actual image bytes and rendered crop have not been independently inspected in this environment.
+
+## EOR comparison logos
+- Added official Deel, Rippling, Multiplier and existing away Pods brand marks to the same comparison column headers; no pricing or comparison rows changed. Compact brand strip above responsive mobile comparison cards. Rippling and Multiplier SVG shapes sourced from official website navigation and stored locally; Deel references the official CDN SVG with a text fallback. Away uses the existing local brand asset. Verify rendered sizes and remote Deel image before production; third-party logos are for identification, not endorsement.
