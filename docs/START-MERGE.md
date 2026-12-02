@@ -40,3 +40,6 @@
 - Full-width 14-tool grid, representative brand colors; original multicolor Google/Slack Devicon marks stored locally. Notion stays black by brand design.
 - Profound and Ollive actual vector shapes taken from their public official website headers; Mandrake Bio uses its official public symbol URL with fallback to the company name. These identify Bangalore workspace members, not Pods customers or endorsements. Confirm logo-use permission before production. No new case-study claim.
 - Static code and asset checks only; rendered QA still pending. Preview only.
+
+## Owner-provided Bangalore workspace photos
+- Integrated the two exact public Vercel Blob PNG URLs supplied by the owner (Workspace Images BLR/7.png and 8.png) as a compact, responsive two-photo gallery inside the existing workspace section. No build download, new section or production deployment. Both link to the original at full size and have lazy loading and existing error fallbacks. Actual image bytes and rendered crop have not been independently inspected in this environment.
