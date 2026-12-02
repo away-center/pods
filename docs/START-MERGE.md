@@ -22,3 +22,8 @@
 - Build copies the two Koramangala photographs from the supplied reference into same-origin /assets/space/; failed downloads hide the affected photos rather than show broken images. Verify actual bytes in the deployment.
 - Four supplied WebP poster URLs apply only to /start, with mobile UJ portrait selected below 700px. Autoplay remains unchanged.
 - Local software mark references, responsive photo gallery, compact header, full mobile input font size and sticky modal header. Real pods OS screenshots remain pending. Hosted UI and live Apps Script still require verification.
+
+## Preview recovery
+- Restored the prior static Vercel configuration after the build with custom photo-download command failed. The exact cause of the failed build is not established; asset preparation is now an optional manual step (scripts/prepare-start-assets.cjs).
+- The photo gallery is withheld until the actual local files are committed and verified. No hotlinks or broken image requests. The workspace proof and tour CTA remain.
+- Fixed two incorrect single-element DOM selectors in the new image-fallback setup that could otherwise prevent the booking dialog and pods OS tabs from initializing. Retained 14 local software icons, the four new poster URLs and scoped viewport autoplay. No production changes.

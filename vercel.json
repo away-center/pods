@@ -6,6 +6,5 @@
       "preview/pods-v2": true,
       "start-merge": true
     }
-  },
-  "buildCommand": "node scripts/prepare-start-assets.cjs"
+  }
 }

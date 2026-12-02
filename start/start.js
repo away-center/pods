@@ -12,8 +12,8 @@ const $ = (q,root=document) => root.querySelector(q);
 const $$ = (q,root=document) => Array.from(root.querySelectorAll(q));
 $$('[data-price-from]').forEach(el=>el.textContent=PRICE_FROM);
 // Local brand marks and same-origin workspace photos; graceful text fallback.
-$('#tools-list img').forEach(img=>{const hide=()=>{img.hidden=true;};img.addEventListener('error',hide,{once:true});if(img.complete&&!img.naturalWidth)hide();});
-$('[data-workspace-photo] img').forEach(img=>{const hide=()=>{const figure=img.closest('[data-workspace-photo]');figure.hidden=true;const group=figure.parentElement;if(!group.querySelector('[data-workspace-photo]:not([hidden])'))group.hidden=true;};img.addEventListener('error',hide,{once:true});if(img.complete&&!img.naturalWidth)hide();});
+$$('#tools-list img').forEach(img=>{const hide=()=>{img.hidden=true;};img.addEventListener('error',hide,{once:true});if(img.complete&&!img.naturalWidth)hide();});
+$$('[data-workspace-photo] img').forEach(img=>{const hide=()=>{const figure=img.closest('[data-workspace-photo]');figure.hidden=true;const group=figure.parentElement;if(!group.querySelector('[data-workspace-photo]:not([hidden])'))group.hidden=true;};img.addEventListener('error',hide,{once:true});if(img.complete&&!img.naturalWidth)hide();});
 if(SHOW_CASE_STUDIES) $('#case-studies').hidden=false;
 const aiDemo=$('#ai-rep-demo');
 if(SHOW_AI_REP_DEMO){const btn=document.createElement('button');btn.type='button';btn.className='link-btn';btn.textContent='AI rep';btn.addEventListener('click',()=>aiDemo.showModal());$('#ai-rep-text').replaceWith(btn);}
