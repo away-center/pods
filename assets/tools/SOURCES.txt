@@ -14,3 +14,7 @@ Notion: https://github.com/simple-icons/simple-icons/blob/develop/icons/notion.s
 Google Ads: https://github.com/simple-icons/simple-icons/blob/develop/icons/googleads.svg (fc695ad09826d104530a9d7da81f116762851701)
 Google Analytics: https://github.com/simple-icons/simple-icons/blob/develop/icons/googleanalytics.svg (101c015aef473af0b24aacf0b48810e590c63ae8)
 AutoCAD (Autodesk): https://github.com/simple-icons/simple-icons/blob/develop/icons/autocad.svg (05e0a6efcf42da5e5546e4624a50c88f4bea5d26)
+
+Color treatment: single-color marks use the existing Simple Icons paths and representative brand colors via a CSS mask; Notion stays black. Google and Slack use full-color Devicon assets.
+https://github.com/devicons/devicon/blob/master/icons/google/google-original.svg (57b9431aa8fe450e29991da3e4b5da817d626395)
+https://github.com/devicons/devicon/blob/master/icons/slack/slack-original.svg (7339449e5f61e7065c43b0cb517b8da2b78beb1f)

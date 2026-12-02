@@ -34,3 +34,9 @@
 - Restored Why use away Pods before the nine jobs; restored 'One hire to any number'; named the three workspace members as discussed (not testimonials; confirm publicity permission before production).
 - Added verified India evidence: Zinnov–Nasscom FY2026 GCC data, UN median age, Ministry of Education AISHE enrolment, World Bank GDP per capita 2022–25 and high-income comparison, plus publicly sourced Target enterprise example. Deel $599 checked 2 Dec 2026. Small and mid-market case studies, metropolitan English and urban middle-class evidence remain pending.
 - Remaining launch dependencies: actual screenshots and photos, AI rep demo, final pricing/guarantee validation, security and legal claims, Apps Script existing sheet deployment, GA4/Clarity/Search Console IDs and final privacy/consent, live form test and browser visual QA. Client portal changes and VAT research are separate workstreams. Production release remains withheld.
+
+## December 2 color and logo refinement
+- Paper-led palette: off-white, very light Seashell-derived bands, Midnight Teal for the nine jobs section, Periwinkle confined to subtle tints and selected content, orange restricted to primary calls to action and savings emphasis. Existing brand fonts/tokens and CTA hover behavior preserved.
+- Full-width 14-tool grid, representative brand colors; original multicolor Google/Slack Devicon marks stored locally. Notion stays black by brand design.
+- Profound and Ollive actual vector shapes taken from their public official website headers; Mandrake Bio uses its official public symbol URL with fallback to the company name. These identify Bangalore workspace members, not Pods customers or endorsements. Confirm logo-use permission before production. No new case-study claim.
+- Static code and asset checks only; rendered QA still pending. Preview only.

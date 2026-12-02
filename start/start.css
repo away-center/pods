@@ -408,3 +408,115 @@ body.book-open{overflow:hidden}
  #ap-page .india-compact .india-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
 }
 @media(prefers-reduced-motion:reduce){#ap-page .btn,#ap-page .pd-tabs button,#ap-page .link-btn{transition:none}}
+
+/* Away visual direction, December 2. One dark turn, a paper-led editorial canvas,
+   restrained secondary color, and full-color third-party software marks. */
+#ap-page{
+ --start-paper:var(--offwhite);
+ --start-soft:color-mix(in srgb,var(--seashell) 32%,var(--offwhite));
+ --start-tint:color-mix(in srgb,var(--periwinkle) 28%,var(--offwhite));
+ --start-rule:color-mix(in srgb,var(--teal) 16%,transparent);
+ --start-heading:var(--teal);
+ background:var(--start-paper);
+}
+#ap-page .ap-header{background:var(--start-paper);border-bottom-color:var(--start-rule)}
+#ap-page .ap-nav-note{background:transparent;border:1px solid var(--start-rule);color:var(--teal)}
+#ap-page .hero,#ap-page #roles,#ap-page #how,#ap-page #questions{background:var(--start-paper)}
+#ap-page #space,#ap-page #price,#ap-page #pods-os,#ap-page #why-india{background:var(--start-soft)}
+#ap-page #why{background:var(--start-paper)}
+#ap-page .section:not(.jobs-moss){border-top:1px solid var(--start-rule)}
+#ap-page .hero .display.h1,#ap-page h2{color:var(--start-heading)}
+#ap-page .hero h1 em{color:var(--ink)}
+#ap-page .eyebrow,#ap-page .split-label{color:var(--teal);letter-spacing:.1em}
+#ap-page .hero-offer,#ap-page .trust-proof,#ap-page .trust-members{border-color:var(--start-rule)}
+#ap-page .hero-price b{color:var(--teal)}
+#ap-page .hero .promise li::before{color:var(--teal)}
+#ap-page .trust-copy h2{max-width:21ch}
+#ap-page .trust-proof strong{color:var(--teal)}
+#ap-page .trust-review>span{color:var(--teal)}
+#ap-page .trust-media .merge-video,#ap-page #roles .merge-video,#ap-page #questions .merge-video{background:var(--start-paper);border:1px solid var(--start-rule);box-shadow:none}
+#ap-page .trust-members{margin-top:20px;padding-top:18px}
+#ap-page .trust-members .member-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:12px 0 0;padding:12px 0;border-top:1px solid var(--start-rule);border-bottom:1px solid var(--start-rule)}
+#ap-page .trust-members .member-logos li{display:flex;align-items:center;justify-content:center;min-width:0;min-height:55px;padding:6px 12px;border:0;background:transparent;border-radius:0}
+#ap-page .trust-members .member-logos li+li{border-left:1px solid var(--start-rule)}
+#ap-page .member-logo{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;white-space:nowrap;color:var(--ink);font:700 clamp(13px,1.4vw,18px)/1.15 var(--body)}
+#ap-page .member-logo img{width:auto;height:28px;max-width:100%;object-fit:contain;flex:none}
+#ap-page .member-profound img{height:auto;width:135px;max-width:100%}
+#ap-page .member-profound .member-fallback{display:none}
+#ap-page .member-profound.logo-unavailable .member-fallback{display:inline}
+#ap-page .member-ollive{color:#22261D}
+#ap-page .member-ollive img{height:26px;width:25px}
+#ap-page .member-mandrake{gap:7px}
+#ap-page .member-mandrake img{height:30px;width:30px;background:var(--teal);padding:4px;object-fit:contain;border-radius:5px}
+#ap-page .member-mandrake span{white-space:normal;line-height:1.08}
+#ap-page .trust-members p{font-size:12px;color:var(--ink-60);margin-top:8px}
+#ap-page .why-card,#ap-page .cand-card,#ap-page .included,#ap-page .faq-ask{background:var(--start-paper);border-color:var(--start-rule);box-shadow:none}
+#ap-page .why-card h3,#ap-page .cand-card .os-mini-brand{color:var(--teal)}
+#ap-page .job-icon,#ap-page .role-icon{background:var(--start-soft);color:var(--teal)}
+#ap-page .vs th,#ap-page .vs td{border-bottom-color:var(--start-rule)}
+#ap-page .vs-new{background:var(--start-tint);color:var(--ink)}
+#ap-page .vs th.vs-new{background:var(--teal);color:var(--offwhite)}
+#ap-page #roles .role-row{border-bottom-color:var(--start-rule)}
+@media(hover:hover) and (pointer:fine){#ap-page #roles .role-row:hover{background:var(--start-soft);border-bottom-color:var(--start-rule)}}
+#ap-page #roles .tools-showcase{margin-top:clamp(26px,4vw,54px);padding-top:clamp(20px,3vw,34px);border-top:1px solid var(--start-rule)}
+#ap-page .tools-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:20px}
+#ap-page .tools-title .split-label{margin:0;font-weight:700}
+#ap-page .tools-title>p:last-child{font-size:14px;color:var(--ink-60)}
+#ap-page #roles .tools-showcase .tool-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border-top:1px solid var(--start-rule);border-left:1px solid var(--start-rule)}
+#ap-page #roles .tools-showcase .tool-list li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:112px;padding:16px 9px;background:transparent;border:0;border-bottom:1px solid var(--start-rule);border-right:1px solid var(--start-rule);border-radius:0;text-align:center;font-size:13px;line-height:1.25;font-weight:600;color:var(--ink);min-width:0}
+#ap-page .software-mark{position:relative;display:grid;place-items:center;width:33px;height:33px;flex:0 0 33px}
+#ap-page #roles .tools-showcase .software-icon{width:33px;height:33px;max-width:100%;object-fit:contain}
+@supports(mask-image:url('/assets/tools/notion.svg')){
+ #ap-page .software-mark:not(.is-multicolor)::before{content:"";position:absolute;inset:0;background-color:var(--tool-color);mask-image:var(--tool-mark);mask-size:contain;mask-repeat:no-repeat;mask-position:center}
+ #ap-page .software-mark:not(.is-multicolor) .software-icon{opacity:0}
+}
+#ap-page .jobs-moss{background:var(--teal);color:var(--offwhite)}
+#ap-page .jobs-moss .jobs-head h2 em{color:var(--offwhite)}
+#ap-page .jobs-moss .jobs-head .eyebrow{color:var(--dune)}
+#ap-page .jobs-moss .you-card{background:var(--start-tint)}
+#ap-page .jobs-moss .us-card{background:var(--offwhite)}
+#ap-page .jobs-moss .job-icon{background:var(--start-soft)}
+#ap-page .jobs-moss .nine{color:var(--dune)}
+#ap-page .jobs-moss .you-check{color:var(--teal)}
+#ap-page .cand-card .cand-pick,#ap-page .cand-tiles:not(.india-stats) li,#ap-page .cand-card .cand-sample,#ap-page .cand-card .ex,#ap-page .cand-card .cand-start{background:var(--start-soft)}
+#ap-page .pd-demo{background:var(--start-paper);border-color:var(--start-rule)}
+#ap-page .pd-panel,#ap-page .pd-box{border-color:var(--start-rule)}
+#ap-page .pd-windowbar{background:var(--teal)}
+#ap-page .pd-attention{background:var(--start-tint)}
+#ap-page .pd-metrics>div,#ap-page .pd-weekly{background:var(--start-soft)}
+#ap-page .pd-person>span{background:var(--start-tint)}
+#ap-page .pd-pending{background:var(--start-soft);border:1px solid var(--start-rule)}
+#ap-page .offer-panel{background:var(--start-paper);border:1px solid var(--start-rule);border-left:3px solid var(--orange)}
+#ap-page .offer-panel .offer-badge{color:var(--teal)}
+#ap-page .included{background:var(--start-paper)}
+#ap-page .bar-track{background:var(--start-soft)}
+#ap-page .bar-track i{background:var(--teal)}
+#ap-page .is-pods .bar-track i{background:var(--orange)}
+#ap-page .india-compact .india-stats li{border-top-color:var(--start-rule)}
+#ap-page .india-trend,#ap-page .india-case{background:var(--start-paper);border-color:var(--start-rule)}
+#ap-page .closing-strip{background:var(--start-tint);border-top:1px solid var(--start-rule)}
+#ap-page .closing-strip h2{color:var(--teal)}
+#ap-page .book,.ap-page .book-head{background:var(--start-paper)}
+#ap-page .book-close:hover{background:var(--start-soft)}
+#ap-page .btn.btn-primary{background:var(--orange);color:var(--ink)!important}
+@media(hover:hover) and (pointer:fine){
+ #ap-page .btn.btn-primary:hover:not(:disabled){background:var(--dune);color:var(--ink)!important}
+ #ap-page .pd-tabs button:not([aria-selected="true"]):hover{background:var(--start-tint)}
+}
+@media(max-width:900px){
+ #ap-page #roles .tools-showcase .tool-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #ap-page .member-logo{font-size:13px}
+ #ap-page .trust-members .member-logos li{padding-inline:7px}
+}
+@media(max-width:650px){
+ #ap-page #roles .tools-showcase .tool-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #ap-page #roles .tools-showcase .tool-list li{min-height:94px;padding:13px 6px;gap:9px;font-size:12px}
+ #ap-page .software-mark{width:27px;height:27px;flex-basis:27px}
+ #ap-page #roles .tools-showcase .software-icon{width:27px;height:27px}
+ #ap-page .tools-title{margin-bottom:14px;gap:6px}
+ #ap-page .trust-members .member-logos li{min-height:48px;padding-inline:6px}
+ #ap-page .member-logo{gap:5px;font-size:12px}
+ #ap-page .member-logo img{max-width:100%}
+ #ap-page .member-ollive img{height:21px;width:20px}
+ #ap-page .member-mandrake img{height:23px;width:23px}
+}
