@@ -1121,7 +1121,7 @@ body > header.nav .nav-links a::after{
 }
 
 
-/* Homepage editorial video covers; existing /start/ video players are unaffected. */
+/* Homepage video covers: complete owner-supplied artwork, without cropping. */
 #pod-stories.pods-video-showcase {
   background:transparent;border:0;padding:0;
   max-width:880px;margin-block:clamp(24px,3.4vw,44px);
@@ -1141,62 +1141,48 @@ figure[data-pods-editorial] {
   box-shadow:none!important;overflow:visible!important;
 }
 figure[data-pods-editorial]:hover {transform:none!important;box-shadow:none!important}
-figure[data-pods-editorial] .pods-editorial-stage {position:relative;min-width:0}
+figure[data-pods-editorial] .pods-editorial-stage {position:relative;min-width:0;container-type:inline-size}
 figure[data-pods-editorial] .pods-editorial-cover {
-  position:relative;display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);
-  width:100%;aspect-ratio:16/9;padding:0;overflow:hidden;
-  text-align:left;border:1px solid rgba(78,54,30,.18);
+  position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;
+  overflow:hidden;text-align:left;border:1px solid rgba(78,54,30,.18);
   border-radius:clamp(10px,1.6vw,20px);background:var(--pods-offwhite);
   color:var(--pods-ink);cursor:pointer;
 }
 figure[data-pods-editorial] .pods-editorial-cover:focus-visible {outline:3px solid var(--pods-moss);outline-offset:4px}
-.pods-cover-copy {
-  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
-  min-width:0;padding:clamp(14px,3vw,40px) clamp(12px,3vw,38px);
-  gap:clamp(6px,1.2vw,14px);border-left:5px solid var(--pods-moss);
+figure[data-pods-editorial] .pods-cover-art {
+  position:absolute;inset:0;display:block;width:100%;height:100%;
 }
-.pods-cover-logo {width:clamp(82px,11vw,150px);max-width:100%;height:auto;display:block}
-.pods-cover-topic {font:700 clamp(9px,.95vw,12px)/1.25 "Hanken Grotesk",sans-serif;letter-spacing:.09em;color:var(--pods-moss);text-transform:uppercase}
-.pods-cover-title {font:600 clamp(18px,2.35vw,35px)/1.08 var(--display);letter-spacing:-.025em;text-wrap:balance}
-#pod-stories .pods-cover-title {font-size:clamp(24px,4vw,54px)}
-.pods-cover-visual {position:relative;display:block;min-width:0;min-height:0;background:var(--pods-periwinkle);overflow:hidden}
-.pods-cover-photo {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+figure[data-pods-editorial] .pods-cover-photo {
+  display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center;
+}
 .pods-cover-play {
-  display:grid;place-items:center;position:absolute;left:52%;top:50%;transform:translate(-50%,-50%);
-  width:clamp(40px,5.2vw,68px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:clamp(34px,8cqw,68px);aspect-ratio:1;border-radius:50%;
   background:var(--pods-moss);border:2px solid var(--pods-offwhite);
   color:var(--pods-offwhite);box-shadow:0 5px 18px rgba(26,26,26,.25);
+  pointer-events:none;
 }
 .pods-cover-play svg {width:38%;height:38%;margin-left:8%;fill:currentColor}
-.pods-cover-duration {position:absolute;bottom:10px;right:10px;padding:4px 8px;border-radius:5px;background:var(--pods-ink);color:var(--pods-offwhite);font:700 12px/1.3 "Hanken Grotesk",sans-serif}
+.pods-cover-duration {
+  position:absolute;bottom:10px;right:10px;padding:4px 8px;border-radius:5px;background:var(--pods-ink);
+  color:var(--pods-offwhite);font:700 12px/1.3 "Hanken Grotesk",sans-serif;pointer-events:none;
+}
 figure[data-pods-editorial] figcaption {padding:8px 0 0;font-size:13px;color:var(--pods-pine)}
 figure[data-pods-editorial] figcaption::after {content:none}
 figure[data-pods-editorial] .pods-editorial-cover[hidden],figure[data-pods-editorial] video[hidden] {display:none!important}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.pods-cover-play{transition:background .18s,transform .18s}.pods-editorial-cover:hover .pods-cover-play{background:var(--pods-pine);transform:translate(-50%,-50%) scale(1.07)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .pods-cover-play{transition:background .18s,transform .18s}
+  .pods-editorial-cover:hover .pods-cover-play{background:var(--pods-pine);transform:translate(-50%,-50%) scale(1.07)}
+}
 @media(max-width:860px){
   #explorer .pods-explorer-intro {grid-template-columns:minmax(0,1fr);gap:22px}
   #explorer .pods-explorer-intro .lead {max-width:60ch}
 }
 @media(max-width:700px){
   #pod-stories.pods-video-showcase{width:calc(100% - 40px);margin-block:24px}
-  .pods-cover-copy{padding:12px 15px 12px 12px;border-left-width:4px;gap:7px}
-  .pods-cover-title,#pod-stories .pods-cover-title{font-size:clamp(16px,5vw,28px)}
-  .pods-cover-logo{width:clamp(78px,24vw,120px)}
-  .pods-cover-topic{font-size:9px}
-  .pods-cover-play{left:76%;width:44px}
+  figure[data-pods-editorial][data-pods-video-slot="uj"] .pods-editorial-cover{
+    aspect-ratio:9/16;width:min(100%,340px,42.1875vh);margin-inline:auto;
+  }
   .pods-cover-duration{font-size:10px;right:7px;bottom:7px}
   figure[data-pods-editorial] figcaption{padding-top:6px;font-size:12px}
 }
-
-/* Homepage-only thumbnail refinement: size by the actual video card, not the viewport. */
-figure[data-pods-editorial] .pods-editorial-stage {container-type:inline-size}
-figure[data-pods-editorial] .pods-editorial-cover {grid-template-rows:minmax(0,1fr)}
-figure[data-pods-editorial] .pods-cover-copy {min-height:0;padding:clamp(8px,3.2cqw,38px);gap:clamp(4px,1.3cqw,14px)}
-figure[data-pods-editorial] .pods-cover-logo {width:clamp(62px,17cqw,150px);flex-shrink:0}
-figure[data-pods-editorial] .pods-cover-topic {font-size:clamp(8px,1.4cqw,12px);flex-shrink:0}
-figure[data-pods-editorial] .pods-cover-title,#pod-stories .pods-cover-title {font-size:clamp(13px,5.35cqw,54px);line-height:1.09;max-width:100%;overflow-wrap:normal;text-wrap:balance}
-figure[data-pods-editorial].pods-faq-video .pods-cover-title {font-size:clamp(13px,4.8cqw,39px)}
-figure[data-pods-editorial] .pods-cover-photo {object-position:50% 27%}
-figure[data-pods-editorial] .pods-cover-photo[hidden] {display:none!important}
-figure[data-pods-editorial] .pods-cover-play {width:clamp(32px,8cqw,68px)}
-@container (max-width:360px){figure[data-pods-editorial] .pods-cover-copy {border-left-width:3px;padding:8px;gap:5px}figure[data-pods-editorial] .pods-cover-play {left:76%}}

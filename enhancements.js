@@ -84,34 +84,33 @@
     const caption = document.createElement('figcaption');
     caption.textContent = placements[key]?.title || 'Away Pods video';
     if (slot.hasAttribute('data-pods-editorial')) {
-      // Use the hosted original video poster instead of an upscaled embedded thumbnail.
+      // Full owner-supplied thumbnail artwork, with accessible playback controls.
       const stage = document.createElement('div');
       stage.className = 'pods-editorial-stage';
       const cover = document.createElement('button');
       cover.type = 'button';
       cover.className = 'pods-editorial-cover';
       cover.setAttribute('aria-label', 'Play ' + placements[key].title + ', ' + placements[key].runtime);
-      const copy = document.createElement('span');
-      copy.className = 'pods-cover-copy';
-      const logo = document.createElement('img');
-      logo.src = '/assets/brand/away-pods-logo.svg'; logo.alt = 'away Pods'; logo.className = 'pods-cover-logo';
-      const topic = document.createElement('span'); topic.className = 'pods-cover-topic'; topic.textContent = placements[key].topic;
-      const title = document.createElement('span'); title.className = 'pods-cover-title'; title.textContent = placements[key].title;
-      copy.append(logo, topic, title);
-      const visual = document.createElement('span'); visual.className = 'pods-cover-visual';
-      const photo = document.createElement('img'); photo.className = 'pods-cover-photo'; photo.alt = ''; photo.loading = 'lazy'; photo.decoding = 'async';
-      const coverPoster = key === 'uj' && isHttps(data.portraitPoster) ? data.portraitPoster : data.poster;
-      let fallbackTried = coverPoster === data.poster;
-      photo.addEventListener('error', () => {
-        if (!fallbackTried && isHttps(data.poster)) { fallbackTried = true; photo.src = data.poster; }
-        else { photo.hidden = true; }
-      });
-      if (isHttps(coverPoster)) photo.src = coverPoster; else photo.hidden = true;
-      visual.append(photo);
+      // The supplied artwork is the complete thumbnail: never rebuild or crop it.
+      const picture = document.createElement('picture');
+      picture.className = 'pods-cover-art';
+      if (key === 'uj' && isHttps(data.portraitPoster)) {
+        const source = document.createElement('source');
+        source.media = '(max-width: 700px)';
+        source.srcset = data.portraitPoster;
+        picture.append(source);
+      }
+      const photo = document.createElement('img');
+      photo.className = 'pods-cover-photo';
+      photo.alt = '';
+      photo.loading = 'lazy';
+      photo.decoding = 'async';
+      if (isHttps(data.poster)) photo.src = data.poster;
+      picture.append(photo);
       const play = document.createElement('span'); play.className = 'pods-cover-play'; play.setAttribute('aria-hidden','true');
       play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3l15 9L7 21z"/></svg>';
       const duration = document.createElement('span'); duration.className = 'pods-cover-duration'; duration.textContent = placements[key].runtime;
-      cover.append(copy, visual, play, duration);
+      cover.append(picture, play, duration);
       caption.textContent = (key === 'uj' ? 'Udbhav' : 'Nirvaan') + ' · ' + placements[key].runtime;
       video.hidden = true;
       cover.addEventListener('click', () => {
