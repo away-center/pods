@@ -53,3 +53,7 @@
 - Converted seven role-selection buttons into informational rows, retained role names/descriptions/icons, and added one standard booking CTA beneath Nirvaan's second video (roles_book). Booking form role choices remain unchanged. CTA identifiers now total 11.
 - Replaced the 14-logo grid with a continuously scrolling, single-row logo carousel; it pauses on hover, keyboard focus, manual pause and reduced-motion preference, with native touch scrolling and no duplicate screen-reader content. Carousel and replacement image need rendered browser verification.
 - Preview only. No production or homepage changes.
+
+## Four ways to begin / non-engineering scope
+- Replaced the verbose roles list with the four approved service models, restored the old card-based presentation with the current color palette, and kept concrete role examples as non-clickable chips to the left of the second video. Existing standard CTA, role-selection form and scrolling tools remain.
+- Removed engineering from the visible /start hero orbit, including cycling Engineer/QA/DevOps labels; substituted Finance Ops, Bookkeeping and Admin. Removed AutoCAD/Autodesk from the visible tool carousel to avoid implying an engineering offer (underlying asset retained). Homepage and production are untouched. Nano GCC uses 'India team', not 'India cell'.

@@ -593,3 +593,53 @@ body.book-open{overflow:hidden}
  #ap-page .tools-carousel{scrollbar-width:thin}
  #ap-page .tools-carousel::-webkit-scrollbar{display:block}
 }
+
+/* Four starting models + role chips: restored product ladder, no engineering roles. */
+#ap-page #roles .models-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.45fr);align-items:end;gap:20px 48px;margin-bottom:28px}
+#ap-page #roles .models-heading h2{margin:0;max-width:24ch}
+#ap-page #roles .models-heading h2 span{color:var(--moss)}
+#ap-page #roles .models-heading>p{font-size:16px;max-width:35ch;line-height:1.55}
+#ap-page #roles .start-models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#ap-page #roles .start-model{display:flex;flex-direction:column;min-width:0;border:1px solid var(--start-rule);border-radius:var(--r-sm);padding:clamp(16px,2vw,23px);background:var(--start-paper);color:var(--ink)}
+#ap-page #roles .start-model-flow{background:var(--start-soft)}
+#ap-page #roles .start-model-team{background:var(--start-tint);border-color:var(--start-rule)}
+#ap-page #roles .start-model-label{font-size:11px;letter-spacing:.075em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+#ap-page #roles .start-model-dots{display:flex;align-items:center;gap:7px;height:69px;width:max-content;max-width:100%}
+#ap-page #roles .start-model-dots i{display:block;width:18px;height:18px;border-radius:50%;background:var(--orange);flex:none}
+#ap-page #roles .start-model-flow .start-model-dots i:nth-child(2){opacity:.65}
+#ap-page #roles .start-model-flow .start-model-dots i:nth-child(3){opacity:.35}
+#ap-page #roles .start-model-pod .start-model-dots{display:grid;grid-template-columns:repeat(2,16px);align-content:center;gap:5px}
+#ap-page #roles .start-model-pod .start-model-dots i{width:16px;height:16px}
+#ap-page #roles .start-model-team .start-model-dots{display:grid;grid-template-columns:repeat(3,11px);align-content:center;gap:4px}
+#ap-page #roles .start-model-team .start-model-dots i{width:11px;height:11px;background:var(--moss)}
+#ap-page #roles .start-model h3{font-size:clamp(23px,2.3vw,29px);line-height:1.1;color:var(--teal);margin:0 0 12px;text-wrap:balance}
+#ap-page #roles .start-model-description{font-size:14px;line-height:1.55;flex:1}
+#ap-page #roles .start-model-size{font-size:12px;font-weight:700;color:var(--teal);border-top:1px solid var(--start-rule);padding-top:12px;margin-top:18px;line-height:1.35}
+#ap-page #roles .role-chip-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(22px,4vw,50px);margin-top:clamp(28px,4vw,44px);padding-top:clamp(24px,3vw,34px);border-top:1px solid var(--start-rule)}
+#ap-page #roles .role-chip-copy,#ap-page #roles .role-chip-media{min-width:0}
+#ap-page #roles .role-chip-copy h3{font-size:clamp(24px,3vw,35px);line-height:1.16;color:var(--teal);margin:0 0 12px;max-width:24ch}
+#ap-page #roles .role-chip-copy>p:not(.split-label){font-size:15px;line-height:1.55;max-width:52ch}
+#ap-page #roles .start-role-chips{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 15px;padding:0;list-style:none}
+#ap-page #roles .start-role-chips li{font-size:13px;font-weight:600;line-height:1.35;color:var(--teal);background:var(--start-soft);border:1px solid var(--start-rule);padding:9px 12px;border-radius:var(--r-full);cursor:default}
+#ap-page #roles .start-role-chips li:last-child{background:var(--start-tint)}
+#ap-page #roles .role-chip-copy .role-chip-note{font-size:13px;color:var(--ink-60)}
+#ap-page #roles .role-chip-media{display:grid;gap:15px;align-content:start}
+#ap-page #roles .roles-cta{justify-content:flex-start}
+@media(max-width:1000px){#ap-page #roles .start-models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ #ap-page #roles .models-heading,#ap-page #roles .role-chip-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+ #ap-page #roles .models-heading>p{max-width:100%}
+ #ap-page #roles .start-models{gap:8px}
+ #ap-page #roles .start-model{padding:13px}
+ #ap-page #roles .start-model-label{font-size:10px;letter-spacing:.04em}
+ #ap-page #roles .start-model-dots{height:50px}
+ #ap-page #roles .start-model h3{font-size:23px;margin-bottom:9px}
+ #ap-page #roles .start-model-description{font-size:13px;line-height:1.45}
+ #ap-page #roles .start-model-size{margin-top:14px;font-size:11px}
+ #ap-page #roles .start-role-chips{gap:6px}
+ #ap-page #roles .start-role-chips li{padding:8px 10px;font-size:12px}
+ #ap-page #roles .role-chip-media .roles-cta .btn{width:100%}
+}
+@media(max-width:350px){
+ #ap-page #roles .start-models{grid-template-columns:minmax(0,1fr)}
+}

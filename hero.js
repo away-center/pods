@@ -26,7 +26,7 @@ $$('.rv').forEach(el => io.observe(el));
     ['CRM Ops', 'RevOps', 'Finance Ops'],
     ['Support', 'Success', 'Onboarding'],
     ['Designer', 'Video', 'Copywriter'],
-    ['Engineer', 'QA', 'DevOps'],
+    (document.getElementById('ap-page') ? ['Finance Ops', 'Bookkeeping', 'Admin'] : ['Engineer', 'QA', 'DevOps']),
     ['AI Ops', 'Automation', 'SEO / GEO']
   ];
   const labels = $$('.node-lbl');
