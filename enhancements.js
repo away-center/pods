@@ -137,8 +137,13 @@
       video.muted = true;
     }
     video.preload = 'none';
-    const posterForViewport = () => key === 'uj' && narrow.matches && isHttps(data.portraitPoster)
-      ? data.portraitPoster : data.poster;
+    const posterForViewport = () => {
+      if (key === 'uj' && narrow.matches) {
+        if (startViewport && isHttps(data.startPortraitPoster)) return data.startPortraitPoster;
+        if (isHttps(data.portraitPoster)) return data.portraitPoster;
+      }
+      return startViewport && isHttps(data.startPoster) ? data.startPoster : data.poster;
+    };
     const applyPoster = () => {
       const poster = posterForViewport();
       if (isHttps(poster) && video.poster !== poster) video.poster = poster;

@@ -17,3 +17,8 @@
 ## Viewport video playback
 - On `/start/` only, a video starts muted when at least 50% visible, pauses below 20%, and resumes at its existing playback position when it returns to view. Only one plays at a time. A manually paused video stays paused until manually played. Audio requires manual unmute. Respects reduced-motion preferences; pauses in hidden tabs and while the booking modal is open. Homepage remains click-to-play. Existing posters, MP4 sources and mobile portrait selection retained.
 - Controller checked with simulated viewport, media, tab, reduced-motion and modal events; real-device playback remains to be verified.
+
+## Asset and responsive refinement
+- Build copies the two Koramangala photographs from the supplied reference into same-origin /assets/space/; failed downloads hide the affected photos rather than show broken images. Verify actual bytes in the deployment.
+- Four supplied WebP poster URLs apply only to /start, with mobile UJ portrait selected below 700px. Autoplay remains unchanged.
+- Local software mark references, responsive photo gallery, compact header, full mobile input font size and sticky modal header. Real pods OS screenshots remain pending. Hosted UI and live Apps Script still require verification.
