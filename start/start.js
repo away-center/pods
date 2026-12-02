@@ -1,99 +1,123 @@
 (() => {
-  'use strict';
-  function init() {
-    const root = document.getElementById('ap-page');
-    if (!root || root.dataset.apReady) return;
-    root.dataset.apReady = 'true';
-    const form = root.querySelector('#ap-form');
-    const error = root.querySelector('#ap-form-error');
-    const hiddenFields = root.querySelector('#ap-hidden-fields');
-    const intentNote = root.querySelector('#ap-intent-note');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let started = false;
-    function hidden(name, value) {
-      let input = Array.from(hiddenFields.children).find(el => el.name === name);
-      if (!input) {
-        input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = name;
-        input.dataset.name = name;
-        hiddenFields.appendChild(input);
-      }
-      input.value = value;
-      input.setAttribute('value', value);
-    }
-    hidden('requested_samples', '');
-    hidden('founder_call_requested', '');
-
-    // GTM custom-event source only. Connect these to GA4 in GTM, respecting your
-    // existing consent settings. Do not also call gtag for the same events.
-    function track(event, details = {}) {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({event, page_type: 'away_pods_start', ...details});
-    }
-    track('apollo_lp_view');
-    function markStarted() {
-      if (started) return;
-      started = true;
-      track('apollo_form_start');
-    }
-    form.addEventListener('input', markStarted);
-    form.addEventListener('change', markStarted);
-    root.querySelectorAll('[data-ap-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
-
-    function scrollToForm() {
-      // The section starts with long editorial copy. Land at the actual form,
-      // not the top of the conversion section, especially on narrow screens.
-      form.scrollIntoView({behavior: 'auto', block: 'start'});
-      root.querySelector('#ap-first-name').focus({preventScroll: true});
-    }
-    root.querySelectorAll('[data-ap-cta]').forEach(link => {
-      link.addEventListener('click', event => {
-        event.preventDefault();
-        track('apollo_primary_cta_click', {cta_location: link.dataset.apCta});
-        scrollToForm();
-      });
-    });
-    const samples = new Set();
-    root.querySelectorAll('[data-ap-sample]').forEach(link => {
-      link.addEventListener('click', event => {
-        event.preventDefault();
-        samples.add(link.dataset.apSample);
-        hidden('requested_samples', Array.from(samples).join(', '));
-        intentNote.textContent = 'Sample requested: ' + Array.from(samples).join(', ') + '. You can add context in the message field.';
-        intentNote.hidden = false;
-        scrollToForm();
-      });
-    });
-    const country = root.querySelector('#ap-country');
-    const regions = new Intl.DisplayNames('en', {type: 'region'});
-    const countryCodes = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
-    const countryNames = countryCodes.map(code => regions.of(code)).sort((a, b) => a.localeCompare(b));
-    for (const name of countryNames) country.add(new Option(name, name));
-
-    podsEnquiry.bind(form, {
-      status: error,
-      success: root.querySelector('.ap-success'),
-      context: {page: 'start'},
-      onSuccess: () => track('apollo_form_submit')
-    });
-
-    const sticky = root.querySelector('.ap-mobile-cta');
-    let heroVisible = true;
-    let formVisible = false;
-    function updateSticky() { sticky.hidden = heroVisible || formVisible; }
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.target.classList.contains('hero')) heroVisible = entry.isIntersecting;
-          else formVisible = entry.isIntersecting;
-        });
-        updateSticky();
-      }, {threshold: 0});
-      observer.observe(root.querySelector('.hero'));
-      observer.observe(root.querySelector('#ap-start'));
-    }
+'use strict';
+// Launch configuration — analytics IDs remain empty until privacy/consent approval.
+const PRICE_FROM = '$1,650';
+const BOOKING_URL = window.PODS_CONFIG?.founderCalendarUrl || '';
+const GA4_ID = '';
+const CLARITY_ID = '';
+const GADS_CONVERSION = '';
+const SHOW_AI_REP_DEMO = false;
+const SHOW_CASE_STUDIES = false;
+const TOOLS = ['Excel','Google Workspace','QuickBooks','Xero','Sage','HubSpot','Salesforce','Zendesk','Shopify','Slack','Notion','Google Ads','Google Analytics','AutoCAD (Autodesk)'];
+const $ = (q,root=document) => root.querySelector(q);
+const $$ = (q,root=document) => Array.from(root.querySelectorAll(q));
+$$('[data-price-from]').forEach(el=>el.textContent=PRICE_FROM);
+const toolList=$('#tools-list');
+TOOLS.forEach(name=>{const li=document.createElement('li');li.textContent=name;toolList.append(li);});
+// Text fallback while local, verified Simple Icons are unavailable.
+if(SHOW_CASE_STUDIES) $('#case-studies').hidden=false;
+const aiDemo=$('#ai-rep-demo');
+if(SHOW_AI_REP_DEMO){const btn=document.createElement('button');btn.type='button';btn.className='link-btn';btn.textContent='AI rep';btn.addEventListener('click',()=>aiDemo.showModal());$('#ai-rep-text').replaceWith(btn);}
+$('[data-close-demo]').addEventListener('click',()=>aiDemo.close());
+function track(event,params={}){if(typeof window.gtag==='function')window.gtag('event',event,params);}
+function loadScript(src){const s=document.createElement('script');s.async=true;s.src=src;document.head.append(s);}
+if(GA4_ID && typeof window.gtag!=='function'){
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};
+ window.gtag('js',new Date());window.gtag('config',GA4_ID);loadScript('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA4_ID));
+}
+if(CLARITY_ID && typeof window.clarity!=='function'){
+ window.clarity=function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
+ loadScript('https://www.clarity.ms/tag/'+encodeURIComponent(CLARITY_ID));
+}
+const dialog=$('#book'),form=$('#lead-form'),thanks=$('#thanks'),sub=$('.book-sub'),submit=$('[type=submit]',form),sendError=$('#send-error');
+const params=new URLSearchParams(location.search);
+for(const key of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','rdt_cid','twclid','fbclid','msclkid']){
+ let v=params.get(key);
+ try{if(v)sessionStorage.setItem('pods_'+key,v.slice(0,500));else v=sessionStorage.getItem('pods_'+key);}catch(_){}
+ if(v)form.elements[key].value=v.slice(0,500);
+}
+form.elements.referrer.value=document.referrer.slice(0,2000);
+form.elements.landing_page.value=location.origin+location.pathname;
+let opener=null,busy=false,submitted=false;
+function clearError(key){$('#e-'+key).textContent='';if(key!=='role')form.elements[key]?.removeAttribute('aria-invalid');}
+function showError(key,message){$('#e-'+key).textContent=message;if(key!=='role')form.elements[key]?.setAttribute('aria-invalid','true');}
+function openBook(btn){if(dialog.open)return;
+ opener=btn;const id=btn.dataset.cta||'header_book';
+ track('cta_click',{cta_id:id,section:btn.closest('section')?.id||'header'});
+ if(!submitted){form.elements.cta_id.value=id;window.podsEnquiry.setSource(id);if(btn.dataset.role){$$('input[name=role]',form).forEach(r=>r.checked=r.value===btn.dataset.role);clearError('role');}}
+ dialog.showModal();document.body.classList.add('book-open');track('form_open',{cta_id:id});(submitted?thanks:form.elements.name).focus();
+}
+$$('[data-open-book]').forEach(btn=>btn.addEventListener('click',()=>openBook(btn)));
+$('[data-close-book]').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{document.body.classList.remove('book-open');opener?.focus({preventScroll:true});});
+dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
+for(const key of ['name','email','phone'])form.elements[key].addEventListener('input',()=>clearError(key));
+form.elements.phone_country_code.addEventListener('change',()=>clearError('phone'));
+$$('input[name=role]',form).forEach(r=>r.addEventListener('change',()=>clearError('role')));
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||submitted)return;sendError.hidden=true;
+ const name=form.elements.name.value.trim(),email=form.elements.email.value.trim(),role=$('input[name=role]:checked',form),phone=form.elements.phone.value.trim(),code=form.elements.phone_country_code.value;
+ let firstBad=null;
+ if(!name){showError('name','Please tell us your name.');firstBad=form.elements.name;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){showError('email','Please enter your work email, like name@company.com.');firstBad||=form.elements.email;}
+ if(!role){showError('role','Please pick a role, or choose "Something else".');firstBad||=$('input[name=role]',form);}
+ if((phone||code)&&(!/^\+[1-9]\d{0,3}$/.test(code)||!/^[0-9() .-]{6,25}$/.test(phone))){showError('phone','Please enter a valid country code and phone number, or leave both blank.');firstBad||=form.elements.phone;}
+ if(firstBad){firstBad.focus();return;}
+ const first=name.split(/\s+/)[0],note=form.elements.note.value.trim(),cta_id=form.elements.cta_id.value;
+ const brief=role.value+(note?'\n'+note:'');
+ busy=true;submit.disabled=true;form.setAttribute('aria-busy','true');
+ try{
+  await window.podsEnquiry.send(form,{page:'start',first_name:first,last_name:name.slice(first.length).trim(),brief,additional_information:note});
+  submitted=true;$('#thanks-name').textContent=', '+first;form.hidden=true;sub.hidden=true;thanks.hidden=false;
+  if(BOOKING_URL){try{const url=new URL(BOOKING_URL);if(url.protocol==='https:'&&!url.username&&!url.password){const frame=$('#booking-frame');frame.src=url.href;frame.hidden=false;$('#thanks-fallback').hidden=true;}}catch(_){}}
+  track('generate_lead',{cta_id,role:role.value});track('page_view',{page_path:'/start/thank-you'});
+  if(GADS_CONVERSION)track('conversion',{send_to:GADS_CONVERSION});
+  if(typeof window.clarity==='function')window.clarity('set','cta_id',cta_id);
+  dialog.scrollTop=0;if(dialog.open)thanks.focus();
+ }catch(_){sendError.hidden=false;sendError.tabIndex=-1;if(dialog.open)sendError.focus();}
+ finally{busy=false;submit.disabled=false;form.removeAttribute('aria-busy');}
+});
+if(['#ap-form','#ap-start'].includes(location.hash))openBook($('[data-cta=header_book]'));
+document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'){const video=e.target.closest('[data-pods-video-slot]')?.dataset.podsVideoSlot||e.target.getAttribute('aria-label')||'video';track('video_play',{video});}},true);
+const milestones=new Set();function depth(){const total=document.documentElement.scrollHeight-window.innerHeight;if(total<=0)return;const pct=Math.min(100,Math.round(window.scrollY/total*100));for(const n of [25,50,75,100])if(pct>=n&&!milestones.has(n)){milestones.add(n);track('scroll_depth',{percent:n});}}
+window.addEventListener('scroll',depth,{passive:true});
+  var osData = {
+    ops: { av: 'PS', name: 'Priya S.', role: 'Operations and admin', s1: '38', s2: '93%',
+      done: ['18 orders invoiced and sent', '3 late deliveries chased, 2 ship today', 'Tracking sheet updated'],
+      need: 'Should the Hartley quote include shipping?' },
+    sup: { av: 'AM', name: 'Arjun M.', role: 'Customer support', s1: '212', s2: '96%',
+      done: ['41 tickets answered', '2 new accounts set up and welcomed', 'Help article on refunds updated'],
+      need: '3 tickets need your call on a refund' },
+    sal: { av: 'MK', name: 'Meera K.', role: 'Sales support', s1: '64', s2: '91%',
+      done: ['50 companies researched and added to HubSpot', '12 marked as a strong fit', 'Follow-up emails drafted'],
+      need: 'Approve the 12 follow-up emails before they go out' },
+    fdr: { av: 'RT', name: 'Rahul T.', role: "Founder's assistant", s1: '29', s2: '95%',
+      done: ['Investor update drafted in Notion', '3 of 4 candidates replied', 'Thursday interviews booked'],
+      need: 'Read the investor update before your 10am' }
+  };
+  var tabs = document.querySelectorAll('.os-tabs [data-os]');
+  function showRole(key) {
+    var d = osData[key];
+    if (!d) return;
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-os') === key ? 'true' : 'false'); t.tabIndex=t.getAttribute('data-os')===key?0:-1; });
+    document.getElementById('os-av').textContent = d.av;
+    document.getElementById('os-name').textContent = d.name;
+    document.getElementById('os-role').textContent = d.role;
+    document.getElementById('os-s1').textContent = d.s1;
+    document.getElementById('os-s2').textContent = d.s2;
+    document.getElementById('os-need').textContent = d.need;
+    document.getElementById('os-example').setAttribute('aria-labelledby','os-tab-'+key); var list = document.getElementById('os-done');
+    list.innerHTML = '';
+    d.done.forEach(function (item) { var li = document.createElement('li'); li.textContent = item; list.appendChild(li); });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true});
-  else init();
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { showRole(tab.getAttribute('data-os')); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      showRole(next.getAttribute('data-os'));
+    });
+  });
+showRole('ops');
 })();

@@ -12,8 +12,7 @@ function doPost(event) {
     if (typeof data.name !== 'string' || !data.name.trim() || data.name.length > 120 ||
         typeof data.email !== 'string' || data.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ||
         typeof data.brief !== 'string' || !data.brief.trim() || data.brief.length > 5000 || data.contact_url ||
-        !/^\+[1-9]\d{0,3}$/.test(data.phone_country_code || '') ||
-        !/^[0-9() .-]{6,25}$/.test(data.phone || '') ||
+        (!(data.page === 'start' && data.role && !data.phone && !data.phone_country_code) && (!/^\+[1-9]\d{0,3}$/.test(data.phone_country_code || '') || !/^[0-9() .-]{6,25}$/.test(data.phone || ''))) ||
         !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data.submission_id || '')) return reply({ok:false,code:'invalid'});
     delete data.shared_secret;
     lock = LockService.getScriptLock();

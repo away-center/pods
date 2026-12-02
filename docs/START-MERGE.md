@@ -1,0 +1,10 @@
+# Start merge preview — launch checklist
+- Separate branch; do not merge to main until owner approves.
+- Deploy the updated integrations/google-sheets/Code.gs into the existing TEST Apps Script deployment before testing optional phone. The API and existing sheet columns are unchanged; role, cta_id and click IDs are stored in details_json. The currently deployed Apps Script may still reject missing phone. No credentials in Git.
+- GA4, Clarity, Ads conversion, Search Console verification and booking calendar are unconfigured; keep analytics off pending final privacy notice and consent configuration.
+- Real workspace photos: source images supplied in reference, external download unavailable here. Add optimized local assets to /assets/space/ and replace the visible preview-only pending panel.
+- Tools are text chips pending verified local Simple Icons (CC0).
+- AI rep demo and case studies disabled; real pods OS screens and floor manager hidden; three additional India stats hidden. Confirm case-study/name permission, data safety wording, geography/contract availability, review score and review link, pricing, savings, competitor price and GCC statistics against authoritative sources before publishing.
+- Verify all 3 configured video players in preview; UJ mobile uses Aman's portrait source when configured.
+- Browser checks at 375/768/1280, Lighthouse and test lead acknowledgement remain required.
+- No contact email was present in inspected contact/legal pages; error uses existing contact form.

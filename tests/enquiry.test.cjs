@@ -66,3 +66,5 @@ test('Apps Script rejects bad secret/schema and escapes spreadsheet formulas',()
   const data={...valid(),name:'=IMPORTXML("x")',brief:' +SUM(1,2)'};assert.equal(h.submit(data).ok,true);assert.ok(h.rows[1][2].startsWith("'="));assert.ok(h.rows[1][5].startsWith("' +"));
   const old=gasHarness([['wrong schema']]);assert.equal(old.submit(valid()).ok,false);assert.equal(old.rows.length,1);
 });
+
+test('merged start accepts optional phone while preserving role and attribution',()=>{const d={...valid(),page:'start',role:'Customer support',cta_id:'role_support',phone:'',phone_country_code:'',gclid:'test-click',referrer:'https://example.com/'};const v=validate(d);assert.ok(v);assert.equal(v.role,d.role);assert.equal(v.cta_id,d.cta_id);assert.equal(v.gclid,d.gclid);assert.equal(validate({...d,page:'contact'}),null);assert.equal(validate({...d,phone:'+1'}),null);assert.equal(validate({...d,role:'invalid'}),null);const h=gasHarness();assert.equal(h.submit(d).ok,true);assert.equal(JSON.parse(h.rows[1][16]).cta_id,d.cta_id);});
