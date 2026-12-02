@@ -643,3 +643,246 @@ body.book-open{overflow:hidden}
 @media(max-width:350px){
  #ap-page #roles .start-models{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Editorial rhythm — a paper-led canvas, consistent hierarchy and fewer nested boxes.
+   Use existing Away color tokens; preserve contrast and functional touch targets. */
+#ap-page{
+ --start-paper:var(--offwhite);
+ --start-soft:color-mix(in srgb,var(--seashell) 24%,var(--offwhite));
+ --start-tint:color-mix(in srgb,var(--periwinkle) 19%,var(--offwhite));
+ --start-rule:color-mix(in srgb,var(--teal) 15%,transparent);
+ --start-muted:color-mix(in srgb,var(--ink) 74%,var(--offwhite));
+ --start-section-space:clamp(64px,7.2vw,104px);
+ --start-block-space:clamp(24px,3.1vw,42px);
+}
+#ap-page .section:not(.jobs-moss){padding-block:var(--start-section-space);border-top:0}
+#ap-page .hero{padding-block:clamp(46px,6vw,84px)}
+#ap-page #space,#ap-page #pods-os,#ap-page #why-india{background:var(--start-soft)}
+#ap-page #why,#ap-page #roles,#ap-page #how,#ap-page #price,#ap-page #questions{background:var(--start-paper)}
+#ap-page #roles,#ap-page #price{border-top:1px solid var(--start-rule)}
+#ap-page #roles .models-heading h2 span,#ap-page .hero h1 em{color:var(--ink)}
+#ap-page .hero-grid{gap:clamp(28px,4vw,64px)}
+#ap-page .hero .display.h1{font-size:clamp(41px,4.55vw,66px);line-height:1.09;letter-spacing:-.04em}
+#ap-page h2{font-size:clamp(32px,3.8vw,48px);line-height:1.12;letter-spacing:-.035em;margin-bottom:16px;color:var(--teal)}
+#ap-page h3{line-height:1.2}
+#ap-page .eyebrow,#ap-page .split-label{font-size:11px;font-weight:650;letter-spacing:.09em;line-height:1.4;margin-bottom:12px;color:var(--teal)}
+#ap-page .section-head,#ap-page .jobs-head{margin-bottom:var(--start-block-space)}
+#ap-page .section-head>p:not(.eyebrow),#ap-page .models-heading>p,#ap-page .pd-heading>p{font-size:16px;line-height:1.65;color:var(--start-muted);max-width:62ch}
+#ap-page .hero .lead{font-size:17px;line-height:1.65;margin:24px 0}
+#ap-page .hero-offer{padding-block:17px;margin-bottom:19px}
+#ap-page .hero .promise{font-size:14px;line-height:1.5;gap:10px 24px}
+#ap-page .hero-price-label,#ap-page .hero-price-detail{font-size:12px;color:var(--start-muted)}
+#ap-page .trust-grid{align-items:center;gap:clamp(30px,4.8vw,68px)}
+#ap-page .trust-copy h2{font-size:clamp(31px,3.4vw,44px);margin-bottom:19px}
+#ap-page .trust-lead{font-size:16px;line-height:1.65;margin-bottom:23px}
+#ap-page .trust-proof{gap:20px;padding-top:17px}
+#ap-page .trust-proof>div{gap:5px;font-size:14px;line-height:1.5;color:var(--start-muted)}
+#ap-page .trust-proof strong{font-size:16px;color:var(--teal)}
+#ap-page .trust-review{margin-top:22px;font-size:13px;line-height:1.5}
+#ap-page .trust-actions{margin-top:5px;gap:0 20px}
+#ap-page .trust-actions .link-btn{font-size:13px;line-height:1.45;display:inline-flex;align-items:center;gap:5px}
+#ap-page .trust-members{margin-top:18px;padding-top:14px}
+#ap-page .trust-members .trust-kicker{font-size:10px;letter-spacing:.085em}
+#ap-page .trust-members .member-logos{border:0;padding:2px 0 0;margin-top:12px}
+#ap-page .trust-members .member-logos li{min-height:44px;padding-block:5px}
+#ap-page #space .trust-photos{margin-top:var(--start-block-space);gap:14px}
+#ap-page #space .trust-photo{aspect-ratio:16/9;border:0}
+#ap-page #space .trust-photo a{border-radius:inherit}
+#ap-page .merge-video{padding:10px;border-radius:var(--r-sm);box-shadow:none!important}
+#ap-page .merge-video:hover{transform:none!important;box-shadow:none!important}
+#ap-page .merge-video .pods-media-kicker{font-size:10px;line-height:1.4;letter-spacing:.075em}
+#ap-page .merge-video figcaption{font:600 15px/1.4 var(--body);color:var(--teal);margin:10px 2px 2px}
+#ap-page .why-grid{gap:24px;margin-bottom:var(--start-block-space)}
+#ap-page .why-card{border:0;border-top:1px solid var(--start-rule);border-radius:0;background:transparent;padding:18px 0 0}
+#ap-page .why-card .job-icon{width:34px;height:34px;background:transparent;border-radius:0}
+#ap-page .why-card .job-icon svg{width:25px;height:25px}
+#ap-page .why-card h3{font:700 18px/1.3 var(--body);letter-spacing:-.015em;margin:12px 0 8px;color:var(--teal)}
+#ap-page .why-card p{font-size:14px;line-height:1.6;color:var(--start-muted)}
+#ap-page .why-vs{margin:0 0 26px;font-size:14px;line-height:1.5}
+#ap-page .why-vs th,#ap-page .why-vs td{padding:15px 14px;vertical-align:middle;border-bottom-color:var(--start-rule)}
+#ap-page .why-vs tbody th{font-weight:600;color:var(--ink)}
+#ap-page .why-vs thead th{font-size:13px;padding-block:19px}
+#ap-page .why-vs .cmp-head-label{font-size:11px;margin-bottom:10px}
+#ap-page .why-vs .cmp-away-head{border-radius:var(--r-xs) var(--r-xs) 0 0}
+#ap-page .why-vs .vs-new{background:var(--start-tint)}
+#ap-page .why-vs thead .cmp-away-head{background:var(--teal)}
+#ap-page .why-vs tbody tr:last-child .vs-new{border-radius:0 0 var(--r-xs) var(--r-xs)}
+#ap-page #roles .models-heading{margin-bottom:var(--start-block-space)}
+#ap-page #roles .models-heading>p{max-width:29ch}
+#ap-page #roles .start-models{gap:16px}
+#ap-page #roles .start-model{padding:clamp(18px,2.2vw,26px);border-color:var(--start-rule);border-radius:var(--r-sm)}
+#ap-page #roles .start-model-flow{background:var(--start-soft)}
+#ap-page #roles .start-model-team{background:var(--start-tint)}
+#ap-page #roles .start-model-label{font-size:10px;letter-spacing:.075em;font-weight:600}
+#ap-page #roles .start-model-dots{height:58px}
+#ap-page #roles .start-model-dots i{background:var(--teal)}
+#ap-page #roles .start-model-team .start-model-dots i{background:var(--teal)}
+#ap-page #roles .start-model h3{font-size:clamp(22px,2.25vw,27px);margin-bottom:13px}
+#ap-page #roles .start-model-description{font-size:14px;line-height:1.6;color:var(--start-muted)}
+#ap-page #roles .start-model-size{font-size:11px;font-weight:650;margin-top:21px;padding-top:12px}
+#ap-page #roles .role-chip-layout{margin-top:clamp(34px,5vw,60px);padding-top:0;border-top:0;gap:clamp(28px,5vw,64px)}
+#ap-page #roles .role-chip-copy h3{font-size:clamp(25px,3vw,36px);margin-bottom:16px}
+#ap-page #roles .role-chip-copy>p{color:var(--start-muted)}
+#ap-page #roles .start-role-chips{gap:7px;margin:18px 0 0}
+#ap-page #roles .start-role-chips li{font-weight:500;background:transparent;padding:8px 12px}
+#ap-page #roles .start-role-chips li:last-child{background:var(--start-soft)}
+#ap-page #roles .role-chip-media{gap:15px}
+#ap-page #roles .tools-showcase{margin-top:clamp(34px,4.6vw,56px);padding-top:20px}
+#ap-page #roles .tools-title{align-items:center;gap:10px;margin-bottom:12px}
+#ap-page #roles .tools-title .split-label{font-size:11px;letter-spacing:.075em;margin:0}
+#ap-page #roles .tools-carousel-controls{margin:0}
+#ap-page .tools-motion-toggle{border:0;background:transparent;min-height:36px;font-size:11px;padding:6px 8px}
+#ap-page #roles .tools-showcase .tool-list li{border:0;min-height:90px;gap:9px;padding:12px 10px;font-size:12px;color:var(--start-muted);font-weight:500}
+#ap-page #roles .tools-carousel{border-bottom:0}
+#ap-page .jobs-moss{padding-block:var(--start-section-space);background:var(--teal)}
+#ap-page .jobs-moss .jobs-head{max-width:790px}
+#ap-page .jobs-moss .jobs-head h2,#ap-page .jobs-moss .jobs-head h2 em{color:var(--offwhite)}
+#ap-page .jobs-moss .jobs-head .nine{color:var(--dune)}
+#ap-page .jobs-moss .jobs-head .eyebrow{font-size:11px;color:var(--dune)}
+#ap-page .jobs-moss .jobs-head>p:not(.eyebrow){font-size:16px;color:var(--light-70)}
+#ap-page .jobs-moss .jobs-split{grid-template-columns:minmax(0,.62fr) minmax(0,1.9fr);gap:clamp(24px,3.5vw,42px);align-items:start}
+#ap-page .jobs-moss .you-card{display:block;background:transparent;border:0;color:var(--offwhite);padding:24px 0 0;border-top:1px solid var(--light-40);border-radius:0}
+#ap-page .jobs-moss .you-card .split-label{color:var(--dune)}
+#ap-page .jobs-moss .you-card h3{color:var(--offwhite);font-size:clamp(25px,3vw,35px);margin:15px 0 12px}
+#ap-page .jobs-moss .you-card p:not(.split-label){font-size:16px;color:var(--offwhite);max-width:25ch;line-height:1.6}
+#ap-page .jobs-moss .us-card{border:0;border-radius:var(--r-sm);padding:clamp(18px,2.4vw,30px)}
+#ap-page .jobs-moss .jobs-grid{gap:24px 20px}
+#ap-page .jobs-moss .jobs-grid li{grid-template-columns:1fr;gap:10px}
+#ap-page .jobs-moss .job-icon{background:transparent;width:29px;height:29px;border-radius:0}
+#ap-page .jobs-moss .jobs-grid h4{font-size:15px;line-height:1.35}
+#ap-page .jobs-moss .jobs-grid p{font-size:13px;line-height:1.55;color:var(--start-muted)}
+#ap-page .jobs-foot{margin-top:28px}
+#ap-page #how .steps{gap:clamp(15px,2.8vw,32px);margin:0 0 clamp(34px,5vw,62px)}
+#ap-page #how .steps li{padding:19px 0 0;gap:7px;border-top-color:var(--start-rule)}
+#ap-page #how .step-n{font-size:35px;line-height:1.1;color:var(--teal)}
+#ap-page #how .step-when{font-size:12px;color:var(--start-muted);font-weight:600}
+#ap-page #how .steps h3{font:700 18px/1.3 var(--body);color:var(--teal);margin:4px 0}
+#ap-page #how .steps p{font-size:14px;line-height:1.6;color:var(--start-muted)}
+#ap-page #how .how{align-items:center;gap:clamp(25px,5vw,64px)}
+#ap-page #how .how-main .how-title{font-size:clamp(25px,3vw,35px);color:var(--teal);margin-bottom:16px}
+#ap-page #how .how-lead{font-size:16px;line-height:1.65;color:var(--start-muted);max-width:42ch}
+#ap-page #how .how-link{margin-top:12px}
+#ap-page #how .cand-card{background:var(--start-soft);border:0;padding:clamp(18px,2.5vw,28px)}
+#ap-page #how .cand-card .cand-pick{background:transparent;border-radius:0;border-bottom:1px solid var(--start-rule);padding:0 0 10px;margin:13px 0 19px}
+#ap-page #how .cand-card .cand-tiles li{border:0;background:var(--start-paper)}
+#ap-page #how .cand-card .cand-sample{background:var(--start-paper);font-size:13px;line-height:1.55}
+#ap-page .pd-heading{margin-bottom:var(--start-block-space);align-items:end}
+#ap-page .pd-benefits{gap:24px;margin-bottom:var(--start-block-space)}
+#ap-page .pd-benefits>div{border-color:var(--start-rule);gap:5px 8px}
+#ap-page .pd-benefits b{font-size:16px}
+#ap-page .pd-benefits p{font-size:14px;color:var(--start-muted)}
+#ap-page .pd-demo{background:transparent;border:0;padding:0;max-width:1010px}
+#ap-page .pd-demo-top{margin-bottom:14px}
+#ap-page .pd-demo-top h3{font-size:22px;color:var(--teal)}
+#ap-page .pd-demo-label{font-size:10px;color:var(--start-muted)}
+#ap-page .pd-tabs{margin-bottom:13px}
+#ap-page .pd-panel{background:var(--start-paper);border-radius:var(--r-sm)}
+#ap-page .pd-content{padding:clamp(14px,2.6vw,30px)}
+#ap-page .pd-box{border-radius:var(--r-xs);font-size:13px;line-height:1.5;padding:16px}
+#ap-page .pd-label{font-size:10px;font-weight:650;margin-bottom:8px}
+#ap-page .pd-greeting h4{font-size:20px}
+#ap-page .pd-greeting p{font-size:13px;color:var(--start-muted)}
+#ap-page .pd-caption{font-size:12px;color:var(--start-muted);margin-top:12px}
+#ap-page .pd-action{margin-top:26px}
+#ap-page #price .price{align-items:center;gap:clamp(32px,5vw,68px)}
+#ap-page .price-copy>p{font-size:17px;line-height:1.65;color:var(--start-muted)}
+#ap-page .offer-panel{margin:24px 0 26px;background:transparent;border:0;border-left:2px solid var(--orange);border-radius:0;padding:4px 0 4px 14px}
+#ap-page .offer-panel p{font-size:15px;color:var(--ink);font-weight:600}
+#ap-page .offer-panel .offer-badge{font-size:10px;letter-spacing:.07em}
+#ap-page #price .included{background:var(--start-soft);border:0;padding:clamp(20px,3vw,36px)}
+#ap-page #price .included h3{font-size:26px;color:var(--teal)}
+#ap-page #price .included h4{font:700 15px/1.35 var(--body);margin:17px 0 11px}
+#ap-page #price .included ul{padding:0;gap:7px;font-size:14px;color:var(--start-muted)}
+#ap-page #price .included li{position:relative;padding-left:18px}
+#ap-page #price .included li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+#ap-page #price .bars-note{font-size:12px;line-height:1.55;color:var(--start-muted);margin:15px 0 22px}
+#ap-page #price .bar-track{background:color-mix(in srgb,var(--seashell) 56%,var(--offwhite));height:12px}
+#ap-page #why-india .section-head{margin-bottom:var(--start-block-space)}
+#ap-page #why-india .section-head h2{font-size:clamp(31px,3.5vw,43px)}
+#ap-page #why-india .india-stats{gap:22px 28px}
+#ap-page #why-india .india-stats li{padding:15px 0 3px}
+#ap-page #why-india .india-stats span{font-size:13px;line-height:1.5;color:var(--start-muted)}
+#ap-page #why-india .india-stats b{font-size:clamp(26px,3vw,39px)}
+#ap-page .india-evidence{margin-top:30px;gap:22px}
+#ap-page .india-trend,#ap-page .india-case{padding:clamp(17px,2.5vw,27px);border:0}
+#ap-page .india-case>p:not(.split-label),#ap-page .india-trend>p:last-child{font-size:13px;color:var(--start-muted);line-height:1.55}
+#ap-page .india-source-details{margin-top:24px}
+#ap-page .india-source-details summary{width:fit-content;font-size:12px;font-weight:600;color:var(--teal);cursor:pointer;min-height:32px;padding:6px 0}
+#ap-page .india-source-details .source-note{font-size:12px;color:var(--start-muted);margin:6px 0 0;max-width:95ch}
+#ap-page #questions .faq{gap:clamp(28px,5vw,64px);align-items:start}
+#ap-page #questions .faq-side .section-head{margin-bottom:25px}
+#ap-page #questions .faq-ask{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 15px;border:0;padding:0;background:transparent;margin-top:17px;font-size:14px}
+#ap-page #questions .faq-ask .link-btn{font-size:14px}
+#ap-page .faq-list details{border-bottom-color:var(--start-rule)}
+#ap-page .faq-list summary{font:600 16px/1.45 var(--body);padding:17px 27px 17px 0;position:relative;list-style:none;color:var(--teal)}
+#ap-page .faq-list summary::-webkit-details-marker{display:none}
+#ap-page .faq-list summary::after{content:"+";font:400 22px/1 var(--body);position:absolute;right:2px;top:18px;color:var(--teal)}
+#ap-page .faq-list details[open] summary::after{content:"−"}
+#ap-page .faq-list details p{font-size:14px;line-height:1.65;color:var(--start-muted);padding:0 22px 18px 0}
+#ap-page .closing-strip{background:var(--start-tint);padding-block:clamp(38px,5.5vw,72px)}
+#ap-page .closing-strip h2{margin-bottom:12px}
+#ap-page .closing-copy p{font-size:15px;line-height:1.6;color:var(--start-muted)}
+#ap-page .ap-footer .pods-support-footer-brand p,#ap-page .ap-footer .foot-l a{font-size:13px;line-height:1.55}
+#ap-page .ap-footer .pods-foot-group h5{font-size:12px}
+@media(max-width:1000px){
+ #ap-page .hero .display.h1{font-size:clamp(38px,5vw,53px)}
+ #ap-page .why-grid{gap:18px}
+ #ap-page .jobs-moss .jobs-split{grid-template-columns:minmax(0,.65fr) minmax(0,1.6fr)}
+ #ap-page .jobs-moss .jobs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ #ap-page{--start-section-space:clamp(50px,8vw,64px);--start-block-space:26px}
+ #ap-page .hero{padding-block:35px 40px}
+ #ap-page .hero-grid{gap:20px}
+ #ap-page .hero .display.h1{font-size:clamp(34px,8.7vw,46px)}
+ #ap-page .hero .lead{font-size:16px;margin:18px 0}
+ #ap-page .hero .promise{font-size:12px;gap:10px 14px}
+ #ap-page h2{font-size:clamp(30px,7.4vw,39px)}
+ #ap-page .section-head>p:not(.eyebrow),#ap-page .models-heading>p,#ap-page .pd-heading>p{font-size:15px}
+ #ap-page .trust-grid{gap:24px}
+ #ap-page .trust-lead{font-size:15px}
+ #ap-page .trust-proof{gap:14px}
+ #ap-page .trust-proof strong{font-size:15px}
+ #ap-page .trust-proof>div{font-size:13px}
+ #ap-page #space .trust-photos{gap:8px;margin-top:24px}
+ #ap-page #space .trust-photo{aspect-ratio:4/3}
+ #ap-page .why-grid{gap:18px 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ap-page .why-card{padding-top:13px}
+ #ap-page .why-card h3{font-size:16px}
+ #ap-page .why-card p{font-size:13px}
+ #ap-page .why-vs{font-size:13px}
+ #ap-page .why-vs th,#ap-page .why-vs td{padding:11px 12px}
+ #ap-page .why-vs td:before{font-size:11px;color:var(--start-muted)}
+ #ap-page #roles .start-models{gap:9px}
+ #ap-page #roles .start-model{padding:15px}
+ #ap-page #roles .start-model h3{font-size:22px}
+ #ap-page #roles .start-model-description{font-size:13px;line-height:1.5}
+ #ap-page #roles .start-model-dots{height:48px}
+ #ap-page #roles .role-chip-layout{gap:24px;margin-top:34px}
+ #ap-page #roles .tools-showcase{margin-top:32px}
+ #ap-page #roles .tools-showcase .tool-list li{min-height:80px;font-size:11px}
+ #ap-page .jobs-moss .jobs-split{grid-template-columns:minmax(0,1fr);gap:23px}
+ #ap-page .jobs-moss .you-card{padding-top:14px}
+ #ap-page .jobs-moss .you-card h3{margin:8px 0}
+ #ap-page .jobs-moss .you-card p:not(.split-label){max-width:none;font-size:15px}
+ #ap-page .jobs-moss .jobs-grid{gap:20px 14px}
+ #ap-page .jobs-moss .jobs-grid h4{font-size:14px}
+ #ap-page .jobs-moss .jobs-grid p{font-size:13px}
+ #ap-page #how .steps{gap:18px 15px}
+ #ap-page #how .step-n{font-size:31px}
+ #ap-page #how .steps h3{font-size:16px}
+ #ap-page #how .steps p{font-size:13px}
+ #ap-page .pd-heading{gap:14px}
+ #ap-page .pd-benefits{gap:10px}
+ #ap-page .pd-benefits>div{padding-top:10px}
+ #ap-page .pd-demo-top h3{font-size:20px}
+ #ap-page .pd-box{padding:13px}
+ #ap-page .india-evidence{gap:13px}
+ #ap-page #why-india .india-stats{gap:15px 18px}
+ #ap-page #why-india .india-stats span{font-size:12px}
+ #ap-page #questions .faq-side .section-head{margin-bottom:20px}
+ #ap-page .faq-list summary{font-size:15px}
+ #ap-page .faq-list details p{font-size:14px}
+ #ap-page .closing-strip .btn{width:100%}
+}
+@media(max-width:350px){#ap-page #roles .start-models,#ap-page .why-grid{grid-template-columns:1fr}}
