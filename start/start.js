@@ -94,7 +94,7 @@ window.addEventListener('scroll',depth,{passive:true});
       done: ['Investor update drafted in Notion', '3 of 4 candidates replied', 'Thursday interviews booked'],
       need: 'Read the investor update before your 10am' }
   };
-  var tabs = document.querySelectorAll('.os-tabs [data-os]');
+  var tabs = document.querySelectorAll('.pd-tabs [data-os]');
   function showRole(key) {
     var d = osData[key];
     if (!d) return;
@@ -112,8 +112,9 @@ window.addEventListener('scroll',depth,{passive:true});
   tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function () { showRole(tab.getAttribute('data-os')); });
     tab.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      if (!['ArrowRight','ArrowLeft','Home','End'].includes(e.key)) return;
+      e.preventDefault();
+      var next = e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length-1] : tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
       next.focus();
       showRole(next.getAttribute('data-os'));
     });

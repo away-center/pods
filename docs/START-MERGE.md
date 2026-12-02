@@ -27,3 +27,10 @@
 - Restored the prior static Vercel configuration after the build with custom photo-download command failed. The exact cause of the failed build is not established; asset preparation is now an optional manual step (scripts/prepare-start-assets.cjs).
 - The photo gallery is withheld until the actual local files are committed and verified. No hotlinks or broken image requests. The workspace proof and tour CTA remain.
 - Fixed two incorrect single-element DOM selectors in the new image-fallback setup that could otherwise prevent the booking dialog and pods OS tabs from initializing. Retained 14 local software icons, the four new poster URLs and scoped viewport autoplay. No production changes.
+
+## Dec 1 meeting reconciliation
+- Fixed the CTA hover conflict (shared !important ink text + local black background) by returning to Away dune/ink hover, with touch and keyboard states.
+- Replaced the inherited homepage .os layout with a namespaced, responsive daily-update mock; still illustrative. Admin/client/talent screenshots remain hidden until supplied.
+- Restored Why use away Pods before the nine jobs; restored 'One hire to any number'; named the three workspace members as discussed (not testimonials; confirm publicity permission before production).
+- Added verified India evidence: Zinnov–Nasscom FY2026 GCC data, UN median age, Ministry of Education AISHE enrolment, World Bank GDP per capita 2022–25 and high-income comparison, plus publicly sourced Target enterprise example. Deel $599 checked 2 Dec 2026. Small and mid-market case studies, metropolitan English and urban middle-class evidence remain pending.
+- Remaining launch dependencies: actual screenshots and photos, AI rep demo, final pricing/guarantee validation, security and legal claims, Apps Script existing sheet deployment, GA4/Clarity/Search Console IDs and final privacy/consent, live form test and browser visual QA. Client portal changes and VAT research are separate workstreams. Production release remains withheld.
