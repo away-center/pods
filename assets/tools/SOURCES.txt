@@ -1,0 +1,16 @@
+Software marks: Simple Icons (CC0 1.0; respective trademark rights apply). Identification only, no endorsement implied.
+
+Excel: https://github.com/simple-icons/simple-icons/blob/10.0.0/icons/microsoftexcel.svg (9fc655db5ac0665e3e7564316dfd764f2c759503)
+Google Workspace: https://github.com/simple-icons/simple-icons/blob/develop/icons/google.svg (2eaf9155437a3eceb2d445416bb7654a4b1ccaaf)
+QuickBooks: https://github.com/simple-icons/simple-icons/blob/develop/icons/quickbooks.svg (60c33be3fd58e0f426317508c4278cc368ca2fe0)
+Xero: https://github.com/simple-icons/simple-icons/blob/develop/icons/xero.svg (88dbc2fd6f679c6445d01c9a3d286c67b024e8ed)
+Sage: https://github.com/simple-icons/simple-icons/blob/develop/icons/sage.svg (589393971cc8fcddbdb9574f96422e621252cfc0)
+HubSpot: https://github.com/simple-icons/simple-icons/blob/develop/icons/hubspot.svg (ec139748ca3885d43722b277bc22274bb3e7bd1f)
+Salesforce: https://github.com/simple-icons/simple-icons/blob/10.0.0/icons/salesforce.svg (5922c5bc45526a4602cdb74c3481966cd10919e2)
+Zendesk: https://github.com/simple-icons/simple-icons/blob/develop/icons/zendesk.svg (7309c3452ee291c80adb12920fc25f0492052739)
+Shopify: https://github.com/simple-icons/simple-icons/blob/develop/icons/shopify.svg (9a7d3777753a9967e59d311f1d0a2d13c1b2ae2b)
+Slack: https://github.com/simple-icons/simple-icons/blob/10.0.0/icons/slack.svg (004e2663007a93a719d52f64e00966c3ba881d29)
+Notion: https://github.com/simple-icons/simple-icons/blob/develop/icons/notion.svg (2917f42eebd0293e5df2c5ef934a4386042bd6ef)
+Google Ads: https://github.com/simple-icons/simple-icons/blob/develop/icons/googleads.svg (fc695ad09826d104530a9d7da81f116762851701)
+Google Analytics: https://github.com/simple-icons/simple-icons/blob/develop/icons/googleanalytics.svg (101c015aef473af0b24aacf0b48810e590c63ae8)
+AutoCAD (Autodesk): https://github.com/simple-icons/simple-icons/blob/develop/icons/autocad.svg (05e0a6efcf42da5e5546e4624a50c88f4bea5d26)
