@@ -22,7 +22,67 @@ $$('.member-logo img').forEach(img=>{
   img.addEventListener('error',fallback,{once:true});
   if(img.complete&&!img.naturalWidth)fallback();
 });
-$$('#tools-list img').forEach(img=>{const hide=()=>{img.hidden=true;};img.addEventListener('error',hide,{once:true});if(img.complete&&!img.naturalWidth)hide();});
+
+// Auto-scrolling software strip. Single accessible source list, one visual duplicate
+// for a seamless loop. Native touch and keyboard scrolling remain available.
+const toolsViewport=$('#tools-carousel'), toolsTrack=toolsViewport?.querySelector('.tools-track'), toolsOriginal=$('#tools-list'), toolsToggle=$('.tools-motion-toggle');
+if(toolsViewport&&toolsTrack&&toolsOriginal&&toolsToggle){
+  const copy=toolsOriginal.cloneNode(true);
+  copy.removeAttribute('id');
+  copy.classList.add('tools-copy');
+  copy.setAttribute('aria-hidden','true');
+  copy.querySelectorAll('img').forEach(img=>img.loading='eager');
+  toolsTrack.append(copy);
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer=window.matchMedia('(hover: hover) and (pointer: fine)');
+  const label=toolsToggle.querySelector('.tools-motion-label');
+  const symbol=toolsToggle.querySelector('.tools-motion-symbol');
+  let manuallyPaused=false,visible=!('IntersectionObserver' in window),pointerUntil=0,hovering=false,touching=false,position=0,lastTime=0,frame=0;
+  function updateToggle(){
+    toolsToggle.hidden=motion.matches;
+    toolsToggle.setAttribute('aria-pressed',String(manuallyPaused));
+    label.textContent=manuallyPaused?'Play':'Pause';
+    symbol.textContent=manuallyPaused?'▶':'Ⅱ';
+  }
+  function canMove(now){
+    return visible&&!document.hidden&&!motion.matches&&!manuallyPaused&&!hovering&&!touching&&!toolsViewport.matches(':focus-within')&&now>=pointerUntil;
+  }
+  function tick(now){
+    frame=0;
+    const elapsed=lastTime?Math.min(now-lastTime,50):0;
+    lastTime=now;
+    if(canMove(now)){
+      const length=copy.offsetLeft-toolsOriginal.offsetLeft;
+      if(length>0){
+        if(Math.abs(toolsViewport.scrollLeft-position)>2)position=toolsViewport.scrollLeft;
+        position=(position+elapsed*.04)%length;
+        toolsViewport.scrollLeft=position;
+      }
+    }else position=toolsViewport.scrollLeft;
+    if(visible&&!document.hidden&&!motion.matches)frame=requestAnimationFrame(tick);
+  }
+  function sync(){
+    updateToggle();
+    if(frame)cancelAnimationFrame(frame);
+    frame=0;lastTime=0;position=toolsViewport.scrollLeft;
+    if(visible&&!document.hidden&&!motion.matches)frame=requestAnimationFrame(tick);
+  }
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:0}).observe(toolsViewport);
+  toolsToggle.addEventListener('click',()=>{manuallyPaused=!manuallyPaused;sync();});
+  toolsViewport.addEventListener('pointerenter',()=>{if(finePointer.matches)hovering=true;});
+  toolsViewport.addEventListener('pointerleave',()=>{hovering=false;});
+  toolsViewport.addEventListener('pointerdown',()=>{touching=true;pointerUntil=performance.now()+3500;});
+  const endPointer=()=>{if(touching){touching=false;pointerUntil=performance.now()+2500;}};
+  window.addEventListener('pointerup',endPointer,{passive:true});
+  window.addEventListener('pointercancel',endPointer,{passive:true});
+  toolsViewport.addEventListener('wheel',()=>{pointerUntil=performance.now()+2500;},{passive:true});
+  toolsViewport.addEventListener('keydown',()=>{pointerUntil=performance.now()+2500;});
+  document.addEventListener('visibilitychange',sync);
+  motion.addEventListener?.('change',()=>{toolsViewport.scrollLeft=0;sync();});
+  sync();
+}
+
+$$('.tools-showcase .tool-list img').forEach(img=>{const hide=()=>{img.hidden=true;};img.addEventListener('error',hide,{once:true});if(img.complete&&!img.naturalWidth)hide();});
 $$('[data-workspace-photo] img').forEach(img=>{const hide=()=>{const figure=img.closest('[data-workspace-photo]');figure.hidden=true;const group=figure.parentElement;if(!group.querySelector('[data-workspace-photo]:not([hidden])'))group.hidden=true;};img.addEventListener('error',hide,{once:true});if(img.complete&&!img.naturalWidth)hide();});
 if(SHOW_CASE_STUDIES) $('#case-studies').hidden=false;
 const aiDemo=$('#ai-rep-demo');

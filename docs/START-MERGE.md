@@ -46,3 +46,10 @@
 
 ## EOR comparison logos
 - Added official Deel, Rippling, Multiplier and existing away Pods brand marks to the same comparison column headers; no pricing or comparison rows changed. Compact brand strip above responsive mobile comparison cards. Rippling and Multiplier SVG shapes sourced from official website navigation and stored locally; Deel references the official CDN SVG with a text fallback. Away uses the existing local brand asset. Verify rendered sizes and remote Deel image before production; third-party logos are for identification, not endorsement.
+
+## December 2 requested final edits
+- Updated the savings qualification verbatim; removed the marked hero scale line and visible Deel source footnote (source retained in HTML comment and this note: https://www.deel.com/pricing/). Capitalized Pods OS consistently throughout visible /start copy.
+- Replaced workspace photograph 2 and its full-size link with the owner-supplied ADE_AwayCentre_0019.jpg Blob URL; first photo unchanged.
+- Converted seven role-selection buttons into informational rows, retained role names/descriptions/icons, and added one standard booking CTA beneath Nirvaan's second video (roles_book). Booking form role choices remain unchanged. CTA identifiers now total 11.
+- Replaced the 14-logo grid with a continuously scrolling, single-row logo carousel; it pauses on hover, keyboard focus, manual pause and reduced-motion preference, with native touch scrolling and no duplicate screen-reader content. Carousel and replacement image need rendered browser verification.
+- Preview only. No production or homepage changes.

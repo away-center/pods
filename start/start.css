@@ -558,3 +558,38 @@ body.book-open{overflow:hidden}
  #ap-page .cmp-mobile-brands .cmp-brand-away img{max-width:100%;width:112px}
  #ap-page .cmp-mobile-brands+.why-vs{margin-top:12px}
 }
+
+/* Dec 2 final copy and conversion pass: informative roles, one booking CTA, moving logo strip. */
+#ap-page #roles .role-row{cursor:default;align-items:flex-start;padding:12px 4px 13px}
+#ap-page #roles .role-row:hover{background:transparent;border-bottom-color:var(--start-rule)}
+#ap-page #roles .role-row-other,#ap-page #roles .role-row-other:hover{border-bottom:0}
+#ap-page #roles .role-row .role-text>span{max-width:60ch}
+#ap-page #roles .roles-intro{display:grid;align-content:start;gap:17px}
+#ap-page #roles .roles-cta{display:flex;justify-content:flex-start}
+#ap-page #roles .tools-showcase{position:relative;min-width:0}
+#ap-page #roles .tools-title{margin-bottom:12px}
+#ap-page .tools-carousel-controls{display:flex;justify-content:flex-end;margin:0 0 8px}
+#ap-page .tools-motion-toggle{display:inline-flex;align-items:center;gap:6px;font:600 12px/1.2 var(--body);color:var(--teal);min-height:36px;padding:7px 12px;border:1px solid var(--start-rule);border-radius:var(--r-full);background:var(--start-paper);transition:background-color .16s}
+#ap-page .tools-motion-toggle:hover{background:var(--start-soft)}
+#ap-page .tools-motion-symbol{font-size:14px;min-width:12px;text-align:center}
+#ap-page .tools-carousel{position:relative;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;border-block:1px solid var(--start-rule);scrollbar-width:none;overscroll-behavior-inline:contain;touch-action:pan-x pan-y}
+#ap-page .tools-carousel::-webkit-scrollbar{display:none}
+#ap-page .tools-carousel:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+#ap-page .tools-track{display:flex;align-items:stretch;width:max-content;position:relative}
+#ap-page #roles .tools-showcase .tool-list{display:flex;flex:0 0 auto;align-items:stretch;flex-wrap:nowrap;width:max-content;gap:0;border:0;margin:0;padding:0}
+#ap-page #roles .tools-showcase .tool-list li{flex:0 0 146px;width:146px;min-width:0;min-height:96px;gap:10px;padding:14px 10px;border:0;border-right:1px solid var(--start-rule);border-radius:0;white-space:normal}
+#ap-page #roles .tools-showcase .software-icon,#ap-page #roles .tools-showcase .software-mark{width:31px;height:31px}
+#ap-page #roles .tools-showcase .software-mark{flex-basis:31px}
+@media(max-width:700px){
+ #ap-page #roles .roles-intro{gap:14px}
+ #ap-page #roles .roles-cta .btn{width:100%}
+ #ap-page #roles .tools-showcase .tool-list li{flex-basis:116px;width:116px;min-height:86px;gap:7px;padding:12px 6px;font-size:12px}
+ #ap-page #roles .tools-showcase .software-icon,#ap-page #roles .tools-showcase .software-mark{width:27px;height:27px}
+ #ap-page #roles .tools-showcase .software-mark{flex-basis:27px}
+}
+@media(prefers-reduced-motion:reduce){
+ #ap-page #roles .tools-showcase .tools-copy{display:none!important}
+ #ap-page .tools-motion-toggle{display:none!important}
+ #ap-page .tools-carousel{scrollbar-width:thin}
+ #ap-page .tools-carousel::-webkit-scrollbar{display:block}
+}
