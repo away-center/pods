@@ -1,5 +1,8 @@
-const SHEETS_ENDPOINT = process.env.PODS_ENQUIRY_ENDPOINT ||
+const productionEndpoint = process.env.PODS_ENQUIRY_ENDPOINT ||
   'https://script.google.com/macros/s/AKfycby_ISValPfxCv4wr6un20aAxVZTVZWZ9eF5dDCmkRuW5CO5feZTQFcl8OVoWwBnvSFSZw/exec';
+
+// Preview must never send enquiries to the production sheet.
+const SHEETS_ENDPOINT = process.env.VERCEL_ENV === 'preview' ? process.env.PODS_TEST_ENQUIRY_ENDPOINT : productionEndpoint;
 
 module.exports = async (request, response) => {
   response.setHeader('Cache-Control', 'no-store');
@@ -15,6 +18,7 @@ module.exports = async (request, response) => {
   if (!body || Buffer.byteLength(body) > 32000) {
     return response.status(400).json({ok: false, code: 'invalid'});
   }
+  if (!SHEETS_ENDPOINT) return response.status(503).json({ok: false});
   try {
     const upstream = await fetch(SHEETS_ENDPOINT, {
       method: 'POST',
