@@ -13,3 +13,7 @@
 - Hero, compact explainer, earlier workspace proof, task-first role labels, moss jobs section and reordered content. Role API values and booking flow unchanged.
 - Photos pending: use verified public Bangalore centre link rather than stock photos or CDN hotlinks. The centre website states 4.9; verify the current rating directly on Google before ads. Member names withheld pending permission.
 - Interactive pricing calculator and real product screenshots remain subsequent iterations.
+
+## Viewport video playback
+- On `/start/` only, a video starts muted when at least 50% visible, pauses below 20%, and resumes at its existing playback position when it returns to view. Only one plays at a time. A manually paused video stays paused until manually played. Audio requires manual unmute. Respects reduced-motion preferences; pauses in hidden tabs and while the booking modal is open. Homepage remains click-to-play. Existing posters, MP4 sources and mobile portrait selection retained.
+- Controller checked with simulated viewport, media, tab, reduced-motion and modal events; real-device playback remains to be verified.

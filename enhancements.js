@@ -31,6 +31,95 @@
   };
   const mediaConfig = window.PODS_CONFIG?.videos || {};
   const podsVideos = [];
+  // Scoped to the /start landing page; preserve homepage click-to-play.
+  const startViewport = /^\/start\/?$/.test(location.pathname) && Boolean(document.getElementById('ap-page')) && 'IntersectionObserver' in window;
+  const playbackMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let startPlayback = null;
+  function installStartViewportPlayback(videos, env) {
+  const {doc, motion, Observer, dialog} = env;
+  const states = new Map(videos.map(video => [video, {ratio:0, internalPauses:0, manualPaused:false, blocked:false, pending:null, autoPlaying:false}]));
+  const pause = video => {
+    const state = states.get(video);
+    if (!state) return;
+    state.pending = null;
+    state.autoPlaying = false;
+    if (!video.paused) {
+      state.internalPauses++;
+      video.pause();
+    }
+  };
+  const hidden = () => doc.hidden || Boolean(dialog?.open);
+  function reconcile() {
+    if (hidden()) { videos.forEach(pause); return; }
+    for (const video of videos) {
+      const state = states.get(video);
+      if (state.ratio < 0.2 || (motion.matches && state.autoPlaying)) pause(video);
+    }
+    if (motion.matches || videos.some(v => !v.paused || states.get(v).pending)) return;
+    const next = videos.filter(v => {
+      const s = states.get(v);
+      return s.ratio >= 0.5 && !s.manualPaused && !s.blocked && !v.ended;
+    }).sort((a,b) => states.get(b).ratio - states.get(a).ratio)[0];
+    if (!next) return;
+    const state = states.get(next), request = {};
+    state.pending = request;
+    state.autoPlaying = true;
+    // Browsers generally permit autoplay only when muted. Never autoplay sound.
+    next.muted = true;
+    try {
+      Promise.resolve(next.play()).then(() => {
+        if (state.pending === request) state.pending = null;
+      }, () => {
+        if (state.pending !== request) return;
+        state.pending = null;
+        state.autoPlaying = false;
+        state.blocked = true;
+      });
+    } catch (_) {
+      state.pending = null; state.autoPlaying = false; state.blocked = true;
+    }
+  }
+  videos.forEach(video => {
+    const state = states.get(video);
+    video.addEventListener('play', () => {
+      if (video.paused) return;
+      state.manualPaused = false;
+      state.blocked = false;
+      if (hidden() || state.ratio < 0.2) { pause(video); return; }
+      // Only one player at a time; a visitor can choose another with native controls.
+      videos.forEach(other => { if (other !== video) pause(other); });
+    });
+    video.addEventListener('pause', () => {
+      if (state.internalPauses) { state.internalPauses--; return; }
+      state.autoPlaying = false;
+      state.pending = null;
+      if (!video.ended) state.manualPaused = true;
+    });
+    video.addEventListener('ended', () => {
+      state.autoPlaying = false;
+      state.pending = null;
+    });
+    video.addEventListener('volumechange', () => {
+      // An explicit unmute during automatic playback is a user choice.
+      if (!video.muted && !video.paused) state.autoPlaying = false;
+    });
+  });
+  const observer = new Observer(entries => {
+    entries.forEach(entry => {
+      const state = states.get(entry.target);
+      state.ratio = entry.intersectionRatio;
+      if (state.ratio < 0.2) state.blocked = false;
+    });
+    reconcile();
+  }, {threshold:[0,0.2,0.5,1]});
+  videos.forEach(video => observer.observe(video));
+  doc.addEventListener('visibilitychange', reconcile);
+  motion.addEventListener?.('change', reconcile);
+  if (dialog && env.MutationObserver) {
+    new env.MutationObserver(reconcile).observe(dialog,{attributes:true,attributeFilter:['open']});
+  }
+  return {pause, reconcile};
+}
   const isHttps = value => typeof value === 'string' && /^https:\/\/[^\s]+$/i.test(value);
   const narrow = window.matchMedia('(max-width: 700px)');
   document.querySelectorAll('[data-pods-video-slot]').forEach(slot => {
@@ -41,8 +130,12 @@
     video.setAttribute('data-pods-video', '');
     video.setAttribute('aria-label', placements[key]?.label || 'Away Pods video');
     video.controls = true;
-    video.autoplay = false;
+    video.autoplay = false; // autoplay is driven by the viewport, not by page load.
     video.playsInline = true;
+    if (startViewport && !playbackMotion.matches) {
+      video.defaultMuted = true;
+      video.muted = true;
+    }
     video.preload = 'none';
     const posterForViewport = () => key === 'uj' && narrow.matches && isHttps(data.portraitPoster)
       ? data.portraitPoster : data.poster;
@@ -56,7 +149,7 @@
       if (video.src === sourceForViewport()) return;
       const wasStarted = video.currentTime > 0 && !video.ended;
       const previousTime = video.currentTime;
-      video.pause();
+      if (startPlayback) startPlayback.pause(video); else video.pause();
       video.src = sourceForViewport();
       if (wasStarted) video.addEventListener('loadedmetadata', () => {
         video.currentTime = Math.min(previousTime, video.duration || previousTime);
@@ -67,6 +160,7 @@
     if (key === 'uj') narrow.addEventListener('change', () => {
       applyPoster();
       setSource();
+      startPlayback?.reconcile();
     });
     if (isHttps(data.captions)) {
       const track = document.createElement('track');
@@ -120,14 +214,16 @@
     }
     slot.hidden = false;
     podsVideos.push(video);
-    video.addEventListener('play', () => {
+    if (!startViewport) video.addEventListener('play', () => {
       podsVideos.forEach(other => { if (other !== video && !other.paused) other.pause(); });
     });
   });
   document.querySelectorAll('[data-pods-video-showcase]').forEach(showcase => {
     if (showcase.querySelector('figure:not([hidden])')) showcase.hidden = false;
   });
-  if (podsVideos.length && 'IntersectionObserver' in window) {
+  if (startViewport && podsVideos.length) {
+    startPlayback = installStartViewportPlayback(podsVideos, {doc:document, motion:playbackMotion, Observer:IntersectionObserver, dialog:document.getElementById('book'), MutationObserver:window.MutationObserver});
+  } else if (podsVideos.length && 'IntersectionObserver' in window) {
     const pauseOffscreen = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.intersectionRatio < 0.2 && !entry.target.paused) entry.target.pause();
@@ -135,7 +231,7 @@
     }, {threshold:[0,0.2,0.5,1]});
     podsVideos.forEach(video => pauseOffscreen.observe(video));
   }
-  document.addEventListener('visibilitychange', () => {
+  if (!startViewport) document.addEventListener('visibilitychange', () => {
     if (document.hidden) podsVideos.forEach(video => { if (!video.paused) video.pause(); });
   });
 
