@@ -68,3 +68,10 @@ test('Apps Script rejects bad secret/schema and escapes spreadsheet formulas',()
 });
 
 test('merged start accepts optional phone while preserving role and attribution',()=>{const d={...valid(),page:'start',role:'Customer support',cta_id:'role_support',phone:'',phone_country_code:'',gclid:'test-click',referrer:'https://example.com/'};const v=validate(d);assert.ok(v);assert.equal(v.role,d.role);assert.equal(v.cta_id,d.cta_id);assert.equal(v.gclid,d.gclid);assert.equal(validate({...d,page:'contact'}),null);assert.equal(validate({...d,phone:'+1'}),null);assert.equal(validate({...d,role:'invalid'}),null);const h=gasHarness();assert.equal(h.submit(d).ok,true);assert.equal(JSON.parse(h.rows[1][16]).cta_id,d.cta_id);});
+
+
+test('all advertising click identifiers survive validation and Sheet storage without changing columns',()=>{
+ const d={...valid(),gclid:'g',gbraid:'gb',wbraid:'wb',dclid:'d',twclid:'tw',li_fat_id:'li',fbclid:'fb',msclkid:'ms',rdt_cid:'rdt',ttclid:'tt',utm_id:'campaign-1',utm_source_platform:'ads',referrer:'https://example.com'};
+ const v=validate(d);assert.ok(v);for(const key of ['gclid','gbraid','wbraid','dclid','twclid','li_fat_id','fbclid','msclkid','rdt_cid','ttclid','utm_id','utm_source_platform','referrer'])assert.equal(v[key],d[key]);
+ const h=gasHarness();assert.equal(h.submit(v).ok,true);assert.equal(h.rows[0].length,19);const stored=JSON.parse(h.rows[1][16]);assert.equal(stored.li_fat_id,'li');assert.equal(stored.gbraid,'gb');assert.equal(stored.twclid,'tw');assert.equal(stored.fbclid,'fb');
+});

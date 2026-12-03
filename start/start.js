@@ -3,9 +3,6 @@
 // Launch configuration — analytics IDs remain empty until privacy/consent approval.
 const PRICE_FROM = '$1,650';
 const BOOKING_URL = window.PODS_CONFIG?.founderCalendarUrl || '';
-const GA4_ID = '';
-const CLARITY_ID = '';
-const GADS_CONVERSION = '';
 const SHOW_AI_REP_DEMO = false;
 const SHOW_CASE_STUDIES = false;
 const $ = (q,root=document) => root.querySelector(q);
@@ -88,25 +85,13 @@ if(SHOW_CASE_STUDIES) $('#case-studies').hidden=false;
 const aiDemo=$('#ai-rep-demo');
 if(SHOW_AI_REP_DEMO){const btn=document.createElement('button');btn.type='button';btn.className='link-btn';btn.textContent='AI rep';btn.addEventListener('click',()=>aiDemo.showModal());$('#ai-rep-text').replaceWith(btn);}
 $('[data-close-demo]').addEventListener('click',()=>aiDemo.close());
-function track(event,params={}){if(typeof window.gtag==='function')window.gtag('event',event,params);}
-function loadScript(src){const s=document.createElement('script');s.async=true;s.src=src;document.head.append(s);}
-if(GA4_ID && typeof window.gtag!=='function'){
- window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};
- window.gtag('js',new Date());window.gtag('config',GA4_ID);loadScript('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA4_ID));
-}
-if(CLARITY_ID && typeof window.clarity!=='function'){
- window.clarity=function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
- loadScript('https://www.clarity.ms/tag/'+encodeURIComponent(CLARITY_ID));
+// Shared first-party event data layer. Vendor tags are managed separately via reviewed GTM/consent.
+function track(event,params={}) {
+ const names={cta_click:'pods_cta_click',form_open:'pods_form_open',video_play:'pods_video_play',scroll_depth:'pods_scroll_depth'};
+ if(names[event]) window.podsEnquiry?.track(names[event],{cta:params.cta_id,video:params.video,percent:params.percent});
 }
 const dialog=$('#book'),form=$('#lead-form'),thanks=$('#thanks'),sub=$('.book-sub'),submit=$('[type=submit]',form),sendError=$('#send-error');
-const params=new URLSearchParams(location.search);
-for(const key of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','rdt_cid','twclid','fbclid','msclkid']){
- let v=params.get(key);
- try{if(v)sessionStorage.setItem('pods_'+key,v.slice(0,500));else v=sessionStorage.getItem('pods_'+key);}catch(_){}
- if(v)form.elements[key].value=v.slice(0,500);
-}
-form.elements.referrer.value=document.referrer.slice(0,2000);
-form.elements.landing_page.value=location.origin+location.pathname;
+// All campaign fields and referrer are handled by the shared enquiry helper.
 let opener=null,busy=false,submitted=false;
 function clearError(key){$('#e-'+key).textContent='';if(key!=='role')form.elements[key]?.removeAttribute('aria-invalid');}
 function showError(key,message){$('#e-'+key).textContent=message;if(key!=='role')form.elements[key]?.setAttribute('aria-invalid','true');}
@@ -139,9 +124,7 @@ form.addEventListener('submit',async e=>{
   await window.podsEnquiry.send(form,{page:'start',first_name:first,last_name:name.slice(first.length).trim(),brief,additional_information:note});
   submitted=true;$('#thanks-name').textContent=', '+first;form.hidden=true;sub.hidden=true;thanks.hidden=false;
   if(BOOKING_URL){try{const url=new URL(BOOKING_URL);if(url.protocol==='https:'&&!url.username&&!url.password){const frame=$('#booking-frame');frame.src=url.href;frame.hidden=false;$('#thanks-fallback').hidden=true;}}catch(_){}}
-  track('generate_lead',{cta_id,role:role.value});track('page_view',{page_path:'/start/thank-you'});
-  if(GADS_CONVERSION)track('conversion',{send_to:GADS_CONVERSION});
-  if(typeof window.clarity==='function')window.clarity('set','cta_id',cta_id);
+  // Conversion is emitted exactly once by podsEnquiry.send after the Sheet acknowledges the ID.
   dialog.scrollTop=0;if(dialog.open)thanks.focus();
  }catch(_){sendError.hidden=false;sendError.tabIndex=-1;if(dialog.open)sendError.focus();}
  finally{busy=false;submit.disabled=false;form.removeAttribute('aria-busy');}

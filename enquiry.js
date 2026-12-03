@@ -4,45 +4,83 @@
   const storageKey = 'pods-attribution-v2';
   const read = key => { try { return JSON.parse(sessionStorage.getItem(key) || '{}'); } catch { return {}; } };
   const write = (key, data) => { try { sessionStorage.setItem(key, JSON.stringify(data)); } catch {} };
+  // Session-scoped campaign attribution; no enquiry fields are stored in the browser.
+  const clickIds = new Set(['gclid','gbraid','wbraid','dclid','twclid','li_fat_id','fbclid','msclkid','rdt_cid','ttclid']);
+  const isCampaignKey = key => /^utm_[a-z0-9_]{1,50}$/.test(key) || clickIds.has(key);
+  const attributionKeys = new Set(['landing_page','cta_source','referrer']);
   const saved = read(storageKey);
   let attribution = {};
-  for (const [key, value] of Object.entries(saved || {})) {
-    if ((/^utm_[a-z0-9_]{1,50}$/.test(key) || ['landing_page','cta_source'].includes(key)) && typeof value === 'string')
-      attribution[key] = value.slice(0, key === 'landing_page' ? 2000 : 500);
+  function externalReferrer() {
+    try { const url = new URL(document.referrer); return url.origin === location.origin || !/^https?:$/.test(url.protocol) ? '' : url.origin; } catch { return ''; }
+  }
+  for (const [key,value] of Object.entries(saved || {})) {
+    if ((isCampaignKey(key) || attributionKeys.has(key)) && typeof value === 'string')
+      attribution[key] = value.slice(0,key === 'landing_page' || key === 'referrer' ? 2000 : key === 'cta_source' ? 200 : 500);
   }
   const incoming = {};
-  for (const [key, value] of new URLSearchParams(location.search)) {
-    if (/^utm_[a-z0-9_]{1,50}$/i.test(key)) incoming[key.toLowerCase()] = value.slice(0,500);
+  const params = new URLSearchParams(location.search);
+  for (const [rawKey,value] of params) {
+    const key = rawKey.toLowerCase();
+    if (isCampaignKey(key) && value.trim() && Object.keys(incoming).length < 24) incoming[key] = value.trim().slice(0,500);
   }
-  const savedCampaign = Object.keys(attribution).filter(key => /^utm_/.test(key));
+  const savedCampaign = Object.keys(attribution).filter(isCampaignKey);
   const sameCampaign = savedCampaign.length === Object.keys(incoming).length && savedCampaign.every(key => attribution[key] === incoming[key]);
+  // A genuinely new campaign starts a new attribution session. Internal CTA links
+  // propagate the entire campaign, preventing attribution loss between / and /start.
   if (Object.keys(incoming).length && !sameCampaign) {
-    attribution = {...incoming, landing_page:location.origin + location.pathname};
+    attribution = {...incoming,landing_page:location.origin + location.pathname,referrer:externalReferrer()};
   }
   attribution.landing_page ||= location.origin + location.pathname;
-  const source = new URLSearchParams(location.search).get('cta_source');
+  if (!Object.hasOwn(attribution,'referrer')) attribution.referrer = externalReferrer();
+  const source = params.get('cta_source');
   if (source) attribution.cta_source = source.slice(0,200);
-  write(storageKey, attribution);
+  write(storageKey,attribution);
   function setSource(source) {
-    attribution.cta_source = source.slice(0,200);
+    attribution.cta_source = String(source || 'direct').slice(0,200);
     write(storageKey,attribution);
   }
-  // Capture before page-specific handlers. Navigation stays native (including new tabs).
+  const production = location.hostname === 'pods.away.center';
+  const isQA = () => /^(qa|test|internal_qa)$/i.test(attribution.utm_source || '') || /^qa(?:_|-)/i.test(attribution.utm_campaign || '');
+  const pageName = () => location.pathname === '/' ? 'home' : /^\/start\/?$/.test(location.pathname) ? 'start' : /^\/contact\/?$/.test(location.pathname) ? 'contact' : 'other';
+  // The data layer is in-page only. No vendor script or cookie is installed here.
+  // A reviewed GTM/CMP setup must gate every advertising/analytics tag on consent,
+  // production environment, and pods_is_qa=false. Never map form values to tags.
+  function track(event,details={}) {
+    const allowed = new Set(['pods_cta_click','pods_form_open','pods_form_start','pods_video_play','pods_scroll_depth','pods_lead_saved']);
+    if (!allowed.has(event)) return;
+    const payload = {event,pods_page:pageName(),pods_environment:production?'production':'preview',pods_is_qa:isQA()};
+    if (typeof details.eventId === 'string' && /^[0-9a-f-]{36}$/i.test(details.eventId)) payload.pods_event_id = details.eventId;
+    if (typeof details.cta === 'string' && /^[a-z0-9_:-]{1,100}$/i.test(details.cta)) payload.pods_cta = details.cta;
+    if (typeof details.video === 'string' && /^(nirvaan1|nirvaan2|uj)$/.test(details.video)) payload.pods_video = details.video;
+    if ([25,50,75,100].includes(details.percent)) payload.pods_scroll_percent = details.percent;
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(payload);
+    } catch (_) { /* Measurement cannot block lead delivery. */ }
+  }
+  const started = new WeakSet();
+  document.addEventListener('input', event => {
+    const form = event.target?.form;
+    if (!form || !['podForm','lead-form','contact-form'].includes(form.id) && !form.hasAttribute('data-unified-form')) return;
+    if (started.has(form)) return;
+    started.add(form); track('pods_form_start');
+  },true);
+  // Capture before page-specific handlers. Navigation stays native.
   document.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
     const url = new URL(link.href,location.href);
     if (url.origin !== location.origin) return;
-    if (link.hasAttribute('data-ap-cta') || link.hasAttribute('data-ap-sample') ||
-        link.hasAttribute('data-cta-source') || ['/start/','/contact/'].includes(url.pathname) ||
-        ['#build','#enquire','#ap-start'].includes(url.hash)) {
-      setSource(link.dataset.ctaSource || link.dataset.apCta || link.dataset.apSample ||
-        `${location.pathname}:${link.closest('section')?.id || link.closest('header,footer')?.tagName.toLowerCase() || 'navigation'}:${link.textContent.trim()}`);
-      if (url.pathname !== location.pathname) {
-        for (const [key,value] of Object.entries(attribution)) if (/^utm_/.test(key)) url.searchParams.set(key,value);
-        url.searchParams.set('cta_source',attribution.cta_source);
-        link.href = url.href;
-      }
+    const explicit = link.dataset.ctaSource || link.dataset.apCta || link.dataset.apSample;
+    const targetForm = /^\/(start|contact)\/?$/.test(url.pathname) || ['#build','#enquire','#ap-start','#ap-form','#podForm'].includes(url.hash);
+    if (explicit || targetForm) {
+      setSource(explicit || `${location.pathname}:${link.closest('section')?.id || link.closest('header,footer')?.tagName.toLowerCase() || 'navigation'}:${link.textContent.trim()}`);
+      track('pods_cta_click',{cta:explicit});
+    }
+    if (url.pathname !== location.pathname && /^\/(start\/?|contact\/?|)$/.test(url.pathname)) {
+      for (const [key,value] of Object.entries(attribution)) if (isCampaignKey(key)) url.searchParams.set(key,value);
+      if (attribution.cta_source) url.searchParams.set('cta_source',attribution.cta_source);
+      link.href = url.href;
     }
   },true);
   const retry = 'We couldn’t send your enquiry. Your details are still here. Please try again.';
@@ -87,7 +125,10 @@
     });
   }
   async function send(form, context = {}) {
-    const data = {...Object.fromEntries(new FormData(form)),...context,...attribution};
+    const fields = Object.fromEntries(new FormData(form));
+    // Ignore old hidden tracking inputs; the shared campaign state is authoritative.
+    for (const key of Object.keys(fields)) if (isCampaignKey(key) || attributionKeys.has(key)) delete fields[key];
+    const data = {...fields,...context,...attribution};
     for (const key of Object.keys(data)) if (typeof data[key] === 'string') data[key] = data[key].trim();
     data.name ||= [data.first_name,data.last_name].filter(Boolean).join(' ');
     if ((!(data.page === 'start' && data.role && !data.phone && !data.phone_country_code) && (!/^\+[1-9]\d{0,3}$/.test(data.phone_country_code || '') || !/^[0-9() .-]{6,25}$/.test(data.phone || ''))))
@@ -114,12 +155,16 @@
       try {
         const response = await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal});
         const result = await response.json();
-        if (response.ok && result.ok === true && result.submission_id === state.id) { state.sent = true; return; }
+        if (response.ok && result.ok === true && result.submission_id === state.id) {
+          state.sent = true;
+          track('pods_lead_saved',{eventId:state.id,cta:data.cta_source});
+          return;
+        }
         throw new Error(result?.code === 'invalid' ? 'Please check your required fields and try again.' : retry);
       } catch (error) { throw new Error(error.message.startsWith('Please check') ? error.message : retry); }
       finally { clearTimeout(timer); state.inFlight = null; }
     })();
     return state.inFlight;
   }
-  window.podsEnquiry = {send,bind,setSource,calendar};
+  window.podsEnquiry = {send,bind,setSource,calendar,track};
 })();
