@@ -269,3 +269,39 @@
  .pods-home *{scroll-behavior:auto!important}
  .pods-home .rung,.pods-home .price-card,.pods-home .home-video-sound{transition:none}
 }
+
+
+/* Native homepage booking dialog, matched to the /start booking form. */
+body.pods-home.home-book-open{overflow:hidden}
+.pods-home .home-book{width:min(640px,calc(100% - 28px));max-width:calc(100% - 28px);max-height:90dvh;overflow:auto;overscroll-behavior:contain;margin:auto;border:1px solid var(--home-rule);border-radius:var(--r-md);background:var(--offwhite);color:var(--ink);padding:clamp(20px,4vw,32px);box-sizing:border-box}
+.pods-home .home-book::backdrop{background:rgba(26,26,26,.63);backdrop-filter:blur(4px)}
+.pods-home .home-book .book-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-1px;background:var(--offwhite);padding-block:6px;z-index:2}
+.pods-home .home-book .book-head h2{font:400 29px/1.15 var(--editorial);color:var(--teal);margin:0}
+.pods-home .home-book .book-close{border:1px solid var(--home-control-line);background:var(--offwhite);border-radius:var(--r-full);color:var(--ink);padding:8px 12px;cursor:pointer;min-height:44px;white-space:nowrap;font-size:14px}
+.pods-home .home-book .book-close:hover{background:var(--home-soft)}
+.pods-home .home-book .book-sub{margin:12px 0 20px;max-width:45ch;color:var(--home-muted);font-size:15px}
+.pods-home .home-book .field{border:0;padding:0;margin:0 0 16px;display:grid;gap:6px;min-width:0}
+.pods-home .home-book .field>label,.pods-home .home-book .field>legend{font-size:14px;font-weight:700;color:var(--ink)}
+.pods-home .home-book .optional{font-weight:400;color:var(--home-muted)}
+.pods-home .home-book .field input:not([type=radio]),.pods-home .home-book .field textarea,.pods-home .home-book .field select{width:100%;min-width:0;min-height:44px;padding:10px 12px;background:var(--offwhite);color:var(--ink);font:400 16px/1.45 var(--body);border:1px solid var(--ink-40);border-radius:var(--r-xs)}
+.pods-home .home-book .field textarea{resize:vertical}
+.pods-home .home-book .phone-fields{display:grid;grid-template-columns:105px minmax(0,1fr);gap:8px}
+.pods-home .home-book .chips{display:flex;gap:7px;flex-wrap:wrap}
+.pods-home .home-book .chips .chip{position:relative;padding:0;border:0;display:inline-flex;background:transparent;color:var(--ink);max-width:100%}
+.pods-home .home-book .chips input{position:absolute;opacity:0;width:1px;height:1px}
+.pods-home .home-book .chips span{display:inline-flex;align-items:center;font-size:13px;border:1px solid var(--ink-40);border-radius:var(--r-full);padding:8px 11px;cursor:pointer;min-height:44px;box-sizing:border-box;line-height:1.35}
+.pods-home .home-book .chips input:checked+span{background:var(--teal);color:var(--offwhite);border-color:var(--teal)}
+.pods-home .home-book .chips input:focus-visible+span,.pods-home .home-book :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.pods-home .home-book .error{font-size:13px;color:var(--ink);font-weight:700}
+.pods-home .home-book .error:empty{display:none}
+.pods-home .home-book .btn-block{width:100%;min-height:48px;white-space:normal}
+.pods-home .home-book .privacy{font-size:13px;text-align:center;margin:12px 0;color:var(--home-muted)}
+.pods-home .home-book .thanks{padding:22px 0}
+.pods-home .home-book .thanks h3{font:400 29px/1.15 var(--editorial);color:var(--teal);margin-bottom:12px}
+.pods-home .home-book .thanks [data-founder-calendar]{margin-top:18px;text-align:center}
+.pods-home .home-book #home-book-send-error{margin-bottom:12px}
+@media(max-width:700px){
+ .pods-home .home-book{width:calc(100% - 16px);max-width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:18px;border-radius:var(--r-sm)}
+ .pods-home .home-book .book-head h2{font-size:26px}
+}
+@media(max-width:360px){.pods-home .home-book{padding:14px}.pods-home .home-book .phone-fields{grid-template-columns:85px minmax(0,1fr)}}

@@ -873,7 +873,9 @@ const OS = {
 /* ============================================================
    Nav anchor offset for keyboard users
    ============================================================ */
-$$('a[href^="#"]').forEach(a => a.addEventListener('click', event => {
+$('a[href^="#"]').forEach(a => a.addEventListener('click', event => {
+  // The home booking controller owns these CTA links; keep native fallback.
+  if (a.hasAttribute('data-home-book') && typeof document.getElementById('book')?.showModal === 'function') return;
   const t = document.getElementById(a.getAttribute('href').slice(1));
   if (!t) return;
   if (t.id === 'podForm') {
