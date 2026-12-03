@@ -914,3 +914,20 @@ body.book-open{overflow:hidden}
  #ap-page .why-vs tbody th,#ap-page .why-vs tbody td{padding-inline:10px}
  #ap-page .why-vs tbody td.vs-new{gap:0 8px}
 }
+
+/* Pods OS screenshot viewer; the existing illustrative demo is the fallback. */
+#ap-page .pd-visuals{max-width:1010px;margin-inline:auto;min-width:0}
+#ap-page .pd-visual-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#ap-page .pd-visual-tabs button{min-height:44px;border:1px solid var(--start-rule);border-radius:var(--r-full);padding:9px 16px;background:var(--start-paper);color:var(--teal);font:600 14px/1.25 var(--body);cursor:pointer}
+#ap-page .pd-visual-tabs button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--offwhite)}
+#ap-page .pd-visual-tabs button:focus-visible,#ap-page .pd-visual-frame a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#ap-page .pd-visual-frame{margin:0;min-width:0}
+#ap-page .pd-visual-frame a{display:block;border-radius:var(--r-sm);overflow:hidden;background:var(--start-paper);cursor:zoom-in}
+#ap-page .pd-visual-frame img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain}
+#ap-page .pd-visual-frame figcaption{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font:600 14px/1.45 var(--body);color:var(--teal)}
+#ap-page .pd-visual-zoom{font-size:12px;font-weight:500;color:var(--start-muted)}
+@media(max-width:700px){
+ #ap-page .pd-visual-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+ #ap-page .pd-visual-tabs button{font-size:12px;padding:8px 5px;border-radius:var(--r-xs);overflow-wrap:break-word}
+ #ap-page .pd-visual-frame figcaption{font-size:13px}
+}
