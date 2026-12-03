@@ -35,3 +35,43 @@
     observer.observe(fallback);
   }else load();
 })();
+
+
+/* Keep long mobile comparison tables useful without a ten-card wall.
+   Without JavaScript, every row remains readable. */
+(function(){
+  const table=document.getElementById('home-comparison-table');
+  const toggle=document.querySelector('.home-compare-more');
+  if(!table||!toggle)return;
+  const narrow=matchMedia('(max-width: 1000px)');
+  let expanded=false;
+  function render(){
+    toggle.hidden=!narrow.matches;
+    table.classList.toggle('is-compact',narrow.matches&&!expanded);
+    toggle.setAttribute('aria-expanded',String(expanded));
+    toggle.replaceChildren(document.createTextNode(expanded?'Show fewer comparisons':'Show all 10 comparisons'));
+    const marker=document.createElement('span');marker.setAttribute('aria-hidden','true');marker.textContent=expanded?'−':'+';toggle.append(marker);
+  }
+  toggle.addEventListener('click',()=>{
+    expanded=!expanded;render();
+    if(!expanded) table.scrollIntoView({block:'start',behavior:'auto'});
+  });
+  narrow.addEventListener?.('change',render);
+  render();
+})();
+
+/* Mark the current section in navigation, without changing URL or history. */
+(function(){
+  const nav=document.getElementById('pods-navigation');
+  if(!nav)return;
+  const items=[...nav.querySelectorAll('a[href^="#"]')].map(link=>({link,section:document.getElementById(link.hash.slice(1))})).filter(item=>item.section);
+  let pending=false;
+  function sync(){
+    pending=false;let current=null;
+    const offset=(document.getElementById('nav')?.offsetHeight||72)+48;
+    for(const item of items){if(item.section.getBoundingClientRect().top<=offset)current=item;}
+    for(const item of items){if(item===current)item.link.setAttribute('aria-current','location');else item.link.removeAttribute('aria-current');}
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(sync);}}
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);sync();
+})();

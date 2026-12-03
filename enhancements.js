@@ -31,8 +31,10 @@
   };
   const mediaConfig = window.PODS_CONFIG?.videos || {};
   const podsVideos = [];
-  // Scoped to the /start landing page; preserve homepage click-to-play.
-  const startViewport = /^\/start\/?$/.test(location.pathname) && Boolean(document.getElementById('ap-page')) && 'IntersectionObserver' in window;
+  // Both landing pages use the approved WebP posters and viewport playback.
+  const homeMedia = document.body.classList.contains('pods-home');
+  const updatedMedia = homeMedia || (/^\/start\/?$/.test(location.pathname) && Boolean(document.getElementById('ap-page')));
+  const startViewport = updatedMedia && 'IntersectionObserver' in window;
   const playbackMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let startPlayback = null;
   function installStartViewportPlayback(videos, env) {
@@ -139,10 +141,10 @@
     video.preload = 'none';
     const posterForViewport = () => {
       if (key === 'uj' && narrow.matches) {
-        if (startViewport && isHttps(data.startPortraitPoster)) return data.startPortraitPoster;
+        if (updatedMedia && isHttps(data.startPortraitPoster)) return data.startPortraitPoster;
         if (isHttps(data.portraitPoster)) return data.portraitPoster;
       }
-      return startViewport && isHttps(data.startPoster) ? data.startPoster : data.poster;
+      return updatedMedia && isHttps(data.startPoster) ? data.startPoster : data.poster;
     };
     const applyPoster = () => {
       const poster = posterForViewport();
@@ -215,6 +217,23 @@
       });
       stage.append(cover,video); slot.append(stage,caption);
     } else {
+      if (homeMedia) {
+        const title = document.createElement('span');
+        title.textContent = caption.textContent;
+        const sound = document.createElement('button');
+        sound.type = 'button'; sound.className = 'home-video-sound';
+        const syncSound = () => {
+          sound.textContent = video.muted || video.volume === 0 ? 'Sound on' : 'Sound off';
+          sound.setAttribute('aria-label', (video.muted || video.volume === 0 ? 'Turn sound on: ' : 'Mute: ') + placements[key].title);
+        };
+        sound.addEventListener('click', () => {
+          if (video.muted || video.volume === 0) { video.muted = false; if (video.volume === 0) video.volume = 1; }
+          else video.muted = true;
+          syncSound();
+        });
+        video.addEventListener('volumechange', syncSound); syncSound();
+        caption.replaceChildren(title, sound);
+      }
       slot.append(kicker, video, caption);
     }
     slot.hidden = false;
