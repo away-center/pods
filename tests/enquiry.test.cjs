@@ -51,7 +51,7 @@ test('upstream rejection, timeout, malformed response and retry retain ID',async
 function gasHarness(initial=[]){
   const rows=initial;let held=false,throwAfterAppend=false;
   const sheet={getLastRow:()=>rows.length,appendRow(row){assert.ok(held);rows.push(row);if(throwAfterAppend){throwAfterAppend=false;throw new Error('response lost');}},getRange(r,c,n,w){return {getValues:()=>rows.slice(r-1,r-1+n).map(row=>row.slice(c-1,c-1+w))};}};
-  const props={SHEET_ID:'test-sheet',SHEET_NAME:'Enquiries',SHARED_SECRET:'test-secret'};
+  const props={SHEET_ID:'test-sheet',PRODUCTION_SHARED_SECRET:'test-production-secret',PREVIEW_SHARED_SECRET:'test-secret'};
   const context={PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]})},LockService:{getScriptLock:()=>({tryLock(){held=true;return true;},hasLock:()=>held,releaseLock(){held=false;}})},SpreadsheetApp:{openById:()=>({getSheetByName:()=>sheet}),flush(){}},ContentService:{MimeType:{JSON:'json'},createTextOutput:text=>({setMimeType:()=>JSON.parse(text)})}};
   vm.createContext(context);vm.runInContext(fs.readFileSync('integrations/google-sheets/Code.gs','utf8'),context);
   return {rows,submit:data=>context.doPost({postData:{contents:JSON.stringify({shared_secret:'test-secret',...data})}}),loseResponse:()=>{throwAfterAppend=true;},held:()=>held};
@@ -73,5 +73,5 @@ test('merged start accepts optional phone while preserving role and attribution'
 test('all advertising click identifiers survive validation and Sheet storage without changing columns',()=>{
  const d={...valid(),gclid:'g',gbraid:'gb',wbraid:'wb',dclid:'d',twclid:'tw',li_fat_id:'li',fbclid:'fb',msclkid:'ms',rdt_cid:'rdt',ttclid:'tt',utm_id:'campaign-1',utm_source_platform:'ads',referrer:'https://example.com'};
  const v=validate(d);assert.ok(v);for(const key of ['gclid','gbraid','wbraid','dclid','twclid','li_fat_id','fbclid','msclkid','rdt_cid','ttclid','utm_id','utm_source_platform','referrer'])assert.equal(v[key],d[key]);
- const h=gasHarness();assert.equal(h.submit(v).ok,true);assert.equal(h.rows[0].length,19);const stored=JSON.parse(h.rows[1][16]);assert.equal(stored.li_fat_id,'li');assert.equal(stored.gbraid,'gb');assert.equal(stored.twclid,'tw');assert.equal(stored.fbclid,'fb');
+ const h=gasHarness();assert.equal(h.submit(v).ok,true);assert.equal(h.rows[0].length,41);assert.equal(h.rows[1][h.rows[0].indexOf('intake_environment')],'preview');assert.equal(h.rows[1][h.rows[0].indexOf('is_qa')],'true');const stored=JSON.parse(h.rows[1][16]);assert.equal(stored.li_fat_id,'li');assert.equal(stored.gbraid,'gb');assert.equal(stored.twclid,'tw');assert.equal(stored.fbclid,'fb');
 });
