@@ -22,8 +22,10 @@ module.exports = async (request, response) => {
   const endpoint = production ? process.env.PODS_ENQUIRY_ENDPOINT : process.env.PODS_TEST_ENQUIRY_ENDPOINT;
   const secret = production ? process.env.PODS_ENQUIRY_SECRET : process.env.PODS_TEST_ENQUIRY_SECRET;
   const loopback = local && /^http:\/\/127\.0\.0\.1:\d+\/sheet$/.test(endpoint || '');
-  if (!secret || (!loopback && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint || '')))
+  if (!secret || (!loopback && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint || ''))) {
+    console.warn('pods_enquiry: delivery_not_configured');
     return response.status(503).json({ok:false});
+  }
   try {
     const upstream = await fetch(endpoint, {
       method:'POST', headers:{'Content-Type':'application/json'},
@@ -33,6 +35,7 @@ module.exports = async (request, response) => {
     if (upstream.ok && result.ok === true && result.submission_id === data.submission_id)
       return response.status(200).json({ok:true,submission_id:data.submission_id});
     if (result.code === 'invalid') return response.status(400).json({ok:false,code:'invalid'});
-  } catch { /* Never log enquiry data or expose provider errors. */ }
+    console.warn('pods_enquiry: upstream_acknowledgement_failed');
+  } catch { console.warn('pods_enquiry: upstream_request_failed'); /* No enquiry data or credentials in logs. */ }
   return response.status(503).json({ok:false});
 };

@@ -2,7 +2,6 @@
 'use strict';
 // Launch configuration — analytics IDs remain empty until privacy/consent approval.
 const PRICE_FROM = '$1,650';
-const BOOKING_URL = window.PODS_CONFIG?.founderCalendarUrl || '';
 const SHOW_AI_REP_DEMO = false;
 const SHOW_CASE_STUDIES = false;
 const $ = (q,root=document) => root.querySelector(q);
@@ -123,7 +122,7 @@ form.addEventListener('submit',async e=>{
  try{
   await window.podsEnquiry.send(form,{page:'start',first_name:first,last_name:name.slice(first.length).trim(),brief,additional_information:note});
   submitted=true;$('#thanks-name').textContent=', '+first;form.hidden=true;sub.hidden=true;thanks.hidden=false;
-  if(BOOKING_URL){try{const url=new URL(BOOKING_URL);if(url.protocol==='https:'&&!url.username&&!url.password){const frame=$('#booking-frame');frame.src=url.href;frame.hidden=false;$('#thanks-fallback').hidden=true;}}catch(_){}}
+  window.podsEnquiry.calendar(thanks);
   // Conversion is emitted exactly once by podsEnquiry.send after the Sheet acknowledges the ID.
   dialog.scrollTop=0;if(dialog.open)thanks.focus();
  }catch(_){sendError.hidden=false;sendError.tabIndex=-1;if(dialog.open)sendError.focus();}

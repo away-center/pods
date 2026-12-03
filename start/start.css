@@ -943,3 +943,5 @@ body.book-open{overflow:hidden}
 #ap-page :is(#why-heading,#roles-heading,#role-examples-heading,#how-heading,#price-heading,#questions-heading):focus:not(:focus-visible){outline:none}
 @media(max-width:700px){#ap-page{--start-header-offset:64px}}
 @media(prefers-reduced-motion:reduce){#ap-page{scroll-behavior:auto}}
+
+#ap-page .thanks [data-founder-calendar]{margin-top:18px;text-align:center}

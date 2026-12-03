@@ -46,7 +46,7 @@
   // A reviewed GTM/CMP setup must gate every advertising/analytics tag on consent,
   // production environment, and pods_is_qa=false. Never map form values to tags.
   function track(event,details={}) {
-    const allowed = new Set(['pods_cta_click','pods_form_open','pods_form_start','pods_video_play','pods_scroll_depth','pods_lead_saved']);
+    const allowed = new Set(['pods_cta_click','pods_form_open','pods_form_start','pods_video_play','pods_scroll_depth','pods_lead_saved','pods_booking_click']);
     if (!allowed.has(event)) return;
     const payload = {event,pods_page:pageName(),pods_environment:production?'production':'preview',pods_is_qa:isQA()};
     if (typeof details.eventId === 'string' && /^[0-9a-f-]{36}$/i.test(details.eventId)) payload.pods_event_id = details.eventId;
@@ -92,7 +92,13 @@
     const valid = url?.protocol === 'https:' && !url.username && !url.password;
     if (anchor) {
       anchor.hidden = !valid;
-      if (valid) { anchor.href = url.href; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer'; }
+      if (valid) {
+        anchor.href = url.href; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
+        if (!anchor.dataset.bookingTrackingBound) {
+          anchor.addEventListener('click', () => track('pods_booking_click',{cta:'calendar'}));
+          anchor.dataset.bookingTrackingBound = 'true';
+        }
+      }
       else anchor.removeAttribute('href');
     }
     if (fallback) fallback.hidden = !!valid;
