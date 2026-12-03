@@ -10,9 +10,11 @@
   <script src="/enquiry.js" defer></script>
   <script src="away-pods.js" defer></script>
   <link rel="stylesheet" href="/enhancements.css">
+  <link rel="stylesheet" href="/home.css">
+  <script defer src="/home.js"></script>
   <script defer src="/enhancements.js"></script>
 </head>
-<body>
+<body class="pods-home">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="mcta" id="mcta" hidden>
@@ -50,17 +52,13 @@
     <div>
       <p class="eyebrow rv"><span class="brand-case">away Pods · Nano GCC</span></p>
       <h1 class="display h1 rv rv-d1">Build your India<br>operating team.</h1>
-      <p class="hero-sub rv rv-d1">Without building the infrastructure around it.</p>
-      <p class="lead rv rv-d2">away.center helps global companies hire, house, operate and scale India-based teams through sourcing and vetting, deploying from away.center workspaces.</p>
+      <p class="hero-sub rv rv-d1">Hired, housed and managed by us.</p>
+      <p class="lead rv rv-d2">Build a dedicated India team without setting up an office or an operating infrastructure. We find and test your people, provide a workspace in Bangalore, and run the day-to-day. You direct the work.</p>
       <div class="btn-row hero-cta rv rv-d3">
         <a class="btn btn-primary" href="/start/#ap-form" data-cta-source="home-hero">Build your Pod <svg class="ar" width="15" height="12" viewBox="0 0 15 12" fill="none" aria-hidden="true"><path d="M1 6h12M9 2l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn btn-ghost" href="#ladder">See how it works</a>
       </div>
-      <div class="hero-meta rv rv-d4">
-
-        <span class="chip"><i class="dot"></i>1 role → 15+ person cell</span>
-        <span class="chip"><i class="dot"></i>Works alongside Deel, Rippling, Remote</span>
-      </div>
+      <div class="home-hero-note rv rv-d4"><span><b>From $1,650/month</b> per managed role</span><span>One role to a dedicated India team</span></div>
     </div>
 
     <!-- Assembling-team stage -->
@@ -102,7 +100,7 @@
         </g>
       </svg>
       <div class="hero-badge off" style="top:6%;right:-2%" data-b="0">Workspace</div>
-      <div class="hero-badge off" style="bottom:26%;left:-6%" data-b="1">WorkOS</div>
+      <div class="hero-badge off" style="bottom:26%;left:-6%" data-b="1">Pods OS</div>
       <div class="hero-badge off" style="bottom:2%;right:4%" data-b="2">Weekly reporting</div>
     </div>
   </div>
@@ -123,10 +121,10 @@
     <div class="ladder-head">
       <div class="rv">
         <p class="eyebrow">02 - The four models</p>
-        <h2 class="display h2">Start with one role.<br>Build an <em>operating system</em><br>around it.</h2>
+        <h2 class="display h2">One role. One workflow.<br>Or a whole India team.</h2>
       </div>
       <div class="rv rv-d2">
-        <p class="lead">The same team can be bought four different ways. What changes between them is not headcount - it's how much of the work away.center is contractually responsible for. Pick a model to see where the line sits.</p>
+        <p class="lead">Choose the level of support that fits the work. Select a model to see what we take care of and what stays with you.</p>
       </div>
     </div>
 
@@ -134,26 +132,26 @@
       <button class="rung" role="tab" id="tab-role" aria-controls="p-role" aria-selected="true">
         <span class="rung-n">LEVEL 01</span>
         <span class="rung-t">Managed Role</span>
-        <span class="rung-s">One dedicated India-based person, sourced and supported by away.center while you set priorities.</span>
-        <span class="pips"><i class="pip f"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span>
+        <span class="rung-s">One dedicated person hired for your role. We handle sourcing, workspace and operating support; you set priorities.</span>
+        <span class="pips"><i class="pip f"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span><span class="home-model-size">One dedicated person</span>
       </button>
       <button class="rung" role="tab" id="tab-flow" aria-controls="p-flow" aria-selected="false" tabindex="-1">
         <span class="rung-n">LEVEL 02</span>
         <span class="rung-t">Managed Workflow</span>
-        <span class="rung-s">Recurring work delivered to agreed outputs; away.center manages the process, QA and reporting.</span>
-        <span class="pips"><i class="pip f"></i><i class="pip f"></i><i class="pip"></i><i class="pip"></i></span>
+        <span class="rung-s">Give us defined, recurring work to deliver, not a job title to fill. We manage the process, quality checks and agreed outputs.</span>
+        <span class="pips"><i class="pip f"></i><i class="pip f"></i><i class="pip"></i><i class="pip"></i></span><span class="home-model-size">Defined outputs · Scope-based</span>
       </button>
       <button class="rung" role="tab" id="tab-pod" aria-controls="p-pod" aria-selected="false" tabindex="-1">
         <span class="rung-n">LEVEL 03</span>
         <span class="rung-t">Managed Pod</span>
-        <span class="rung-s">Two to four people coordinated by away.center, with your priorities guiding the work.</span>
-        <span class="pips"><i class="pip f"></i><i class="pip f"></i><i class="pip f"></i><i class="pip"></i></span>
+        <span class="rung-s">Two to four people working across roles and workflows. We coordinate their delivery; you direct priorities and outcomes.</span>
+        <span class="pips"><i class="pip f"></i><i class="pip f"></i><i class="pip f"></i><i class="pip"></i></span><span class="home-model-size">2–4 people</span>
       </button>
       <button class="rung" role="tab" id="tab-gcc" aria-controls="p-gcc" aria-selected="false" tabindex="-1">
         <span class="rung-n">LEVEL 04</span>
         <span class="rung-t">Nano GCC</span>
-        <span class="rung-s">A 5–15+ person India operating cell, planned and operated with you.</span>
-        <span class="pips"><i class="pip f"></i><i class="pip f"></i><i class="pip f"></i><i class="pip f"></i></span>
+        <span class="rung-s">Build a larger dedicated India team. We help plan the roles, recruit, provide workspace and run the operating layer with you.</span>
+        <span class="pips"><i class="pip f"></i><i class="pip f"></i><i class="pip f"></i><i class="pip f"></i></span><span class="home-model-size">5+ people</span>
       </button>
     </div>
 
@@ -161,10 +159,10 @@
       <!-- LEVEL 1 -->
       <div class="rp" role="tabpanel" id="p-role" aria-labelledby="tab-role">
         <div class="rp-grid">
-          <p class="rp-lead">One person, hired for a defined role and placed inside away.center's workspace, WorkOS and reporting layer. <b>Sell this when you already know the role you need.</b></p>
+          <p class="rp-lead">One person, hired for a defined role and placed inside away.center's workspace, Pods OS and reporting layer. <b>Ideal when you already know the role you need.</b></p>
           <div>
             <p class="own-t own-away"><i class="sq"></i>away.center is responsible for</p>
-            <ul class="own-list"><li>Role design support and the role card</li><li>Sourcing, screening and assessment</li><li>away.center workspace and device setup</li><li>WorkOS, attendance and task visibility</li><li>Weekly reporting cadence</li><li>Replacement support and manager oversight</li><li>HR and admin coordination</li></ul>
+            <ul class="own-list"><li>Role design support and the role card</li><li>Sourcing, screening and assessment</li><li>away.center workspace and device setup</li><li>Pods OS, attendance and task visibility</li><li>Weekly reporting cadence</li><li>Replacement support and manager oversight</li><li>HR and admin coordination</li></ul>
           </div>
           <div>
             <p class="own-t own-client"><i class="sq"></i>You are responsible for</p>
@@ -172,7 +170,7 @@
           </div>
         </div>
         <div class="rp-foot">
-          <p class="rp-price"><b>Pricing:</b> custom, based on role, experience, city, workspace needs and level of management.</p>
+          <p class="rp-price"><b>From $1,650/month per person.</b> Exact pricing depends on the role, experience and level of management.</p>
           <a class="btn btn-ghost" href="#build">Configure a role</a>
         </div>
       </div>
@@ -202,7 +200,7 @@
           <p class="rp-lead">Two to four people combining several roles and workflows under one delivery system. <b>away takes on the coordination between them, not the commercial outcome of your function.</b></p>
           <div>
             <p class="own-t own-away"><i class="sq"></i>away.center is responsible for</p>
-            <ul class="own-list"><li>Everything in Managed Role, for each person</li><li>Coordination across roles and workstreams</li><li>A named delivery lead</li><li>SOP library and WorkOS dashboard</li><li>Weekly reporting, monthly review</li><li>Replacement bench</li></ul>
+            <ul class="own-list"><li>Everything in Managed Role, for each person</li><li>Coordination across roles and workstreams</li><li>A named delivery lead</li><li>SOP library and Pods OS dashboard</li><li>Weekly reporting, monthly review</li><li>Replacement bench</li></ul>
           </div>
           <div>
             <p class="own-t own-client"><i class="sq"></i>You are responsible for</p>
@@ -221,7 +219,7 @@
           <p class="rp-lead">A 5-15+ person India operating cell for a company that wants an India presence without spending months building the entity, office, HR and management stack first. <b>away.center helps architect it and operates it with you.</b></p>
           <div>
             <p class="own-t own-away"><i class="sq"></i>away is responsible for</p>
-            <ul class="own-list"><li>India team architecture and role mix</li><li>Hiring across the cell</li><li>Workspace and city deployment</li><li>Management layer and delivery governance</li><li>WorkOS, SOP library, reporting</li><li>Expansion planning and replacement bench</li></ul>
+            <ul class="own-list"><li>India team architecture and role mix</li><li>Hiring across the cell</li><li>Workspace and city deployment</li><li>Management layer and delivery governance</li><li>Pods OS, SOP library, reporting</li><li>Expansion planning and replacement bench</li></ul>
           </div>
           <div>
             <p class="own-t own-client"><i class="sq"></i>You are responsible for</p>
@@ -309,7 +307,8 @@
         <div class="exp-cta"><a class="btn btn-primary" href="#build" id="podCta">Start from this pod <svg class="ar" width="15" height="12" viewBox="0 0 15 12" fill="none" aria-hidden="true"><path d="M1 6h12M9 2l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
     </div>
-  </div>
+  <div class="home-tools"><p class="eyebrow">Work in the tools your team already uses</p><ul class="home-tool-list" aria-label="Examples of software tools"><li><span class="home-tool-mark" style="--tool-mark:url('/assets/tools/microsoftexcel.svg');--tool-color:#217346"><img class="home-tool-icon" src="/assets/tools/microsoftexcel.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>Excel</span></li><li><span class="home-tool-mark is-multicolor"><img class="home-tool-icon" src="/assets/tools/google-color.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>Google Workspace</span></li><li><span class="home-tool-mark" style="--tool-mark:url('/assets/tools/quickbooks.svg');--tool-color:#2CA01C"><img class="home-tool-icon" src="/assets/tools/quickbooks.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>QuickBooks</span></li><li><span class="home-tool-mark" style="--tool-mark:url('/assets/tools/xero.svg');--tool-color:#13A5D5"><img class="home-tool-icon" src="/assets/tools/xero.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>Xero</span></li><li><span class="home-tool-mark" style="--tool-mark:url('/assets/tools/sage.svg');--tool-color:#00A866"><img class="home-tool-icon" src="/assets/tools/sage.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>Sage</span></li><li><span class="home-tool-mark" style="--tool-mark:url('/assets/tools/hubspot.svg');--tool-color:#FF7A59"><img class="home-tool-icon" src="/assets/tools/hubspot.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>HubSpot</span></li><li><span class="home-tool-mark" style="--tool-mark:url('/assets/tools/salesforce.svg');--tool-color:#00A1E0"><img class="home-tool-icon" src="/assets/tools/salesforce.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>Salesforce</span></li><li><span class="home-tool-mark" style="--tool-mark:url('/assets/tools/zendesk.svg');--tool-color:#03363D"><img class="home-tool-icon" src="/assets/tools/zendesk.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>Zendesk</span></li><li><span class="home-tool-mark" style="--tool-mark:url('/assets/tools/shopify.svg');--tool-color:#78A641"><img class="home-tool-icon" src="/assets/tools/shopify.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>Shopify</span></li><li><span class="home-tool-mark is-multicolor"><img class="home-tool-icon" src="/assets/tools/slack-color.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>Slack</span></li><li><span class="home-tool-mark" style="--tool-mark:url('/assets/tools/notion.svg');--tool-color:#1A1A1A"><img class="home-tool-icon" src="/assets/tools/notion.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>Notion</span></li><li><span class="home-tool-mark" style="--tool-mark:url('/assets/tools/googleads.svg');--tool-color:#4285F4"><img class="home-tool-icon" src="/assets/tools/googleads.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>Google Ads</span></li><li><span class="home-tool-mark" style="--tool-mark:url('/assets/tools/googleanalytics.svg');--tool-color:#E37400"><img class="home-tool-icon" src="/assets/tools/googleanalytics.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span>Google Analytics</span></li></ul></div>
+    </div>
 </section>
 <!-- ==================== 04 OPERATING LAYER ==================== -->
 <section class="pad" id="layer">
@@ -346,7 +345,7 @@
         <button class="ops-item" aria-expanded="false" data-ring="3">
           <span class="ix">03</span>
           <span>
-            <span class="ops-nm">WorkOS</span>
+            <span class="ops-nm">Pods OS</span>
             <span class="ops-tag">Tasks · SOPs · visibility · reporting</span>
             <span class="ops-dsc"><p>Role cards, workflow cards, a task board with evidence attached, an SOP library, and a weekly report that shows movement rather than a timesheet. You don't lose visibility because your team sits in another country.</p></span>
           </span>
@@ -394,20 +393,21 @@
     <div class="two-col">
       <div class="rv">
         <p class="eyebrow">05 - The workspace</p>
-        <h2 class="display h2">Nobody does<br>their best work<br>on a <em>bed.</em></h2>
+        <h2 class="display h2">A real place<br>to do great work.</h2>
       </div>
-      <p class="lead rv rv-d2">This is the part of the model that's hardest to copy and easiest to underrate. Your team works from an away centre - a designed room with other people in it, meeting infrastructure, and a door between work and home. It's infrastructure, not a perk.</p>
+      <p class="lead rv rv-d2">Your team works from our Koramangala centre in Bangalore, with dedicated desks, meeting rooms, a café and on-site support. away Pods is built by away.center, an existing workspace operator.</p>
     </div>
 
     
 
+    <div class="home-workspace-photos" aria-label="Inside away Koramangala, Bangalore"><figure class="home-workspace-photo" data-workspace-photo><a href="https://7d2sylb7vqedsnra.public.blob.vercel-storage.com/Workspace%20Images%20BLR/7.png" target="_blank" rel="noopener noreferrer" aria-label="View Bangalore workspace photograph 1 at full size"><img src="https://7d2sylb7vqedsnra.public.blob.vercel-storage.com/Workspace%20Images%20BLR/7.png" alt="Inside the away Koramangala workspace, Bangalore — photograph 1" loading="lazy" decoding="async"></a></figure><figure class="home-workspace-photo" data-workspace-photo><a href="https://7d2sylb7vqedsnra.public.blob.vercel-storage.com/Workspace%20Images%20BLR/ADE_AwayCentre_0019.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Bangalore workspace photograph 2 at full size"><img src="https://7d2sylb7vqedsnra.public.blob.vercel-storage.com/Workspace%20Images%20BLR/ADE_AwayCentre_0019.jpg" alt="Inside the away Koramangala workspace, Bangalore — photograph 2" loading="lazy" decoding="async"></a></figure></div>
     <div class="ws-points">
       <div class="ws-pt rv"><svg class="ws-ic" viewBox="0 0 40 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24h32"/><path d="M8 24v-9h11v9"/><path d="M22 24V9h10v15"/><path d="M11 19h5M25 13h4M25 18h4"/><circle cx="14" cy="7" r="3" stroke="#FF502A"/><path d="M11 24c0-3 1.4-5 3-5s3 2 3 5" stroke="#FF502A"/></svg><h3 class="h4">Somewhere to actually go</h3><p>A commute that ends at a desk changes how a working day is structured. Deep work has a room; home stays home.</p></div>
       <div class="ws-pt rv rv-d1"><svg class="ws-ic" viewBox="0 0 40 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 26h36"/><circle cx="11" cy="9" r="3.4"/><path d="M6 26c0-4 2.2-7 5-7s5 3 5 7"/><circle cx="24" cy="10" r="3.4" stroke="#FF502A"/><path d="M19 26c0-3.6 2.2-6.4 5-6.4s5 2.8 5 6.4" stroke="#FF502A"/><path d="M33 26c0-3 1.2-5.2 3-5.6"/><circle cx="34.5" cy="13" r="2.6"/></svg><h3 class="h4">People on the floor</h3><p>Your operator sits among other people doing serious work. Isolation is the most common reason a remote India hire quietly disengages.</p></div>
       <div class="ws-pt rv rv-d2"><svg class="ws-ic" viewBox="0 0 40 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 27h34"/><rect x="6" y="6" width="21" height="21" rx="2"/><path d="M22 16.2v1.6"/><path d="M31 12h5v15h-5"/><path d="M11 12h11" stroke="#FF502A"/><path d="M11 17h7" stroke="#FF502A"/></svg><h3 class="h4">Rooms when it matters</h3><p>Meeting and conference rooms with proper AV for your calls, reviews and onboarding sessions, booked, not improvised.</p></div>
       <div class="ws-pt rv rv-d3"><svg class="ws-ic" viewBox="0 0 40 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 27h34"/><path d="M9 13h16v7a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7v-7z" stroke="#FF502A"/><path d="M25 15h3.5a3.5 3.5 0 0 1 0 7H25"/><path d="M13 8.5c0-1.4 1.5-1.8 1.5-3.2M18.5 8.5c0-1.4 1.5-1.8 1.5-3.2"/></svg><h3 class="h4">A reason to stay</h3><p>away centers run events, wellness sessions and a café. A workplace people like being in is a retention mechanism, not decoration.</p></div>
     </div>
-    <p class="tiny rv" style="margin-top:26px">away centers operate in Bangalore, Vizag and Kolkata. away Pods currently deploys from Bangalore; Kolkata and Vizag follow as workflows mature.</p>
+    <div class="home-workspace-links"><a href="https://www.away.center/bangalore/koramangala" target="_blank" rel="noopener noreferrer">Explore our Bangalore workspace ↗</a><span>away.center operates in Bangalore, Vizag and Kolkata. Pods currently deploys from Bangalore.</span></div>
   </div>
 </section>
 
@@ -418,20 +418,21 @@
     <div class="wrap">
       <div class="two-col">
         <div class="rv">
-          <p class="eyebrow on-dark-e">06 - WorkOS</p>
-          <h2 class="display h2" style="color:var(--offwhite)">You don't lose<br>visibility just because<br>your team is <em>elsewhere.</em></h2>
+          <p class="eyebrow on-dark-e">06 / Your dashboard</p>
+          <h2 class="display h2" style="color:var(--offwhite)">See everything<br>in Pods OS.</h2>
         </div>
-        <p class="lead rv rv-d2">Every role, workflow, operator and task lives in one place, with evidence attached and a weekly report that shows movement instead of hours. Here's the shape of it.</p>
+        <p class="lead rv rv-d2">Stay close to the work, even when your team is elsewhere. See daily updates, approvals, attendance and progress without having to chase anyone.</p>
       </div>
   
+      <div class="home-os-benefits"><div><b>Daily visibility</b><p>Know what got done and what needs you.</p></div><div><b>Continuity</b><p>Your processes and role knowledge stay documented.</p></div><div><b>Performance</b><p>See tasks, attendance and the Monday summary.</p></div></div>
       <div class="os-app rv rv-d1">
         <div class="os-bar">
           <i class="os-dot"></i><i class="os-dot"></i><i class="os-dot"></i>
-          <span class="os-title">WorkOS · away Pods</span>
+          <span class="os-title">Pods OS · away Pods</span>
           <span class="os-conc">Concept UI</span>
         </div>
         <div class="os-main">
-          <div class="os-side" role="tablist" aria-label="WorkOS modules">
+          <div class="os-side" role="tablist" aria-label="Pods OS modules">
             <button class="os-nav" role="tab" aria-selected="true" data-os="role"><svg class="os-ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 6.5h7M4.5 9.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Role Card</button>
             <button class="os-nav" role="tab" aria-selected="false" tabindex="-1" data-os="flow"><svg class="os-ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="4" cy="4" r="2.2" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M4 6.2v3.6A2.2 2.2 0 0 0 6.2 12H9.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Workflow Card</button>
             <button class="os-nav" role="tab" aria-selected="false" tabindex="-1" data-os="op"><svg class="os-ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 13.5c0-2.6 2.3-4.2 5.2-4.2s5.2 1.6 5.2 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Operator Profile</button>
@@ -443,7 +444,20 @@
           <div class="os-view" id="osView"></div>
         </div>
       </div>
-      <p class="tiny rv" style="margin-top:18px;color:var(--light-40)">Illustrative interface concept showing the structure of the WorkOS modules. Not a screenshot of a live product, and field values shown are examples.</p>
+      <p class="tiny rv" id="home-os-fallback-note" style="margin-top:18px;color:var(--light-40)">Illustrative interface concept showing the structure of the Pods OS modules. Not a screenshot of a live product, and field values shown are examples.</p>
+      <div id="home-os-screens" class="home-pd-visuals" hidden>
+    <div class="home-pd-demo-top"><div><span class="home-pd-demo-label">PRODUCT PREVIEW</span><h3>Inside Pods OS.</h3></div></div>
+    <div class="home-pd-visual-tabs" role="group" aria-label="Choose a Pods OS screen">
+      <button type="button" aria-pressed="true" data-home-pd-screen="0">Client dashboard</button>
+      <button type="button" aria-pressed="false" data-home-pd-screen="1">Daily tasks</button>
+      <button type="button" aria-pressed="false" data-home-pd-screen="2">Attendance &amp; hours</button>
+    </div>
+    <figure class="home-pd-visual-frame">
+      <a id="home-pd-visual-link" target="_blank" rel="noopener" aria-label="Open full-size Pods OS screenshot (new tab)"><img id="home-pd-visual-image" width="1600" height="1000" alt="" decoding="async"></a>
+      <figcaption><span id="home-pd-visual-caption" aria-live="polite"></span><span class="home-pd-visual-zoom">Tap or click to enlarge ↗</span></figcaption>
+    </figure>
+    <p class="home-pd-caption">Product preview with example data.</p>
+  </div>
     </div>
   </section>
   
@@ -472,20 +486,20 @@
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Time to launch</th><td>Longest - search, notice periods</td><td>Fastest</td><td>Fast</td><td>Slow - you run the search</td><td class="cmp-away">Weeks, once the role is defined</td></tr>
-            <tr><th scope="row">Recruitment burden on you</th><td>High</td><td>Low, but repeated every project</td><td>Low</td><td>Highest</td><td class="cmp-away">away.center runs it end to end</td></tr>
-            <tr><th scope="row">Where they work</th><td>Your office</td><td>Wherever</td><td>Vendor floor</td><td>Home, usually</td><td class="cmp-away">An away center</td></tr>
-            <tr><th scope="row">Continuity of context</th><td>Strong</td><td>Weak - resets each engagement</td><td>Medium - staff rotates</td><td>Strong, until they leave</td><td class="cmp-away">Held in SOPs and WorkOS</td></tr>
-            <tr><th scope="row">Operating visibility</th><td>You see it directly</td><td>Invoices and deliverables</td><td>Vendor reporting</td><td>Whatever you build</td><td class="cmp-away">Task board, evidence, weekly report</td></tr>
-            <tr><th scope="row">Replacement support</th><td>You start again</td><td>You start again</td><td>Vendor swaps staff</td><td>You start again</td><td class="cmp-away">Defined process, backup bench</td></tr>
-            <tr><th scope="row">Management overhead</th><td>Yours</td><td>Yours, fragmented</td><td>Low, but distant</td><td>Yours, across time zones</td><td class="cmp-away">Shared - you choose how much</td></tr>
-            <tr><th scope="row">Cultural integration</th><td>Native</td><td>Minimal</td><td>Limited</td><td>Depends entirely on you</td><td class="cmp-away">Your tools, your rituals, our floor</td></tr>
-            <tr><th scope="row">Scaling path</th><td>Linear and slow</td><td>Fragmented</td><td>Rigid packages</td><td>Repeat the whole effort</td><td class="cmp-away">Role → workflow → pod → Nano GCC</td></tr>
-            <tr><th scope="row">Cost predictability</th><td>High but heavy</td><td>Variable</td><td>Medium</td><td>Medium</td><td class="cmp-away">One monthly figure, agreed upfront</td></tr>
+            <tr><th scope="row">Time to launch</th><td data-label="Hiring locally">Longest - search, notice periods</td><td data-label="Freelancers">Fastest</td><td data-label="Offshore agency">Fast</td><td data-label="Remote hire, self-managed">Slow - you run the search</td><td data-label="away Pods" class="cmp-away">Weeks, once the role is defined</td></tr>
+            <tr><th scope="row">Recruitment burden on you</th><td data-label="Hiring locally">High</td><td data-label="Freelancers">Low, but repeated every project</td><td data-label="Offshore agency">Low</td><td data-label="Remote hire, self-managed">Highest</td><td data-label="away Pods" class="cmp-away">away.center runs it end to end</td></tr>
+            <tr><th scope="row">Where they work</th><td data-label="Hiring locally">Your office</td><td data-label="Freelancers">Wherever</td><td data-label="Offshore agency">Vendor floor</td><td data-label="Remote hire, self-managed">Home, usually</td><td data-label="away Pods" class="cmp-away">An away center</td></tr>
+            <tr><th scope="row">Continuity of context</th><td data-label="Hiring locally">Strong</td><td data-label="Freelancers">Weak - resets each engagement</td><td data-label="Offshore agency">Medium - staff rotates</td><td data-label="Remote hire, self-managed">Strong, until they leave</td><td data-label="away Pods" class="cmp-away">Held in SOPs and Pods OS</td></tr>
+            <tr><th scope="row">Operating visibility</th><td data-label="Hiring locally">You see it directly</td><td data-label="Freelancers">Invoices and deliverables</td><td data-label="Offshore agency">Vendor reporting</td><td data-label="Remote hire, self-managed">Whatever you build</td><td data-label="away Pods" class="cmp-away">Task board, evidence, weekly report</td></tr>
+            <tr><th scope="row">Replacement support</th><td data-label="Hiring locally">You start again</td><td data-label="Freelancers">You start again</td><td data-label="Offshore agency">Vendor swaps staff</td><td data-label="Remote hire, self-managed">You start again</td><td data-label="away Pods" class="cmp-away">Defined process, backup bench</td></tr>
+            <tr><th scope="row">Management overhead</th><td data-label="Hiring locally">Yours</td><td data-label="Freelancers">Yours, fragmented</td><td data-label="Offshore agency">Low, but distant</td><td data-label="Remote hire, self-managed">Yours, across time zones</td><td data-label="away Pods" class="cmp-away">Shared - you choose how much</td></tr>
+            <tr><th scope="row">Cultural integration</th><td data-label="Hiring locally">Native</td><td data-label="Freelancers">Minimal</td><td data-label="Offshore agency">Limited</td><td data-label="Remote hire, self-managed">Depends entirely on you</td><td data-label="away Pods" class="cmp-away">Your tools, your rituals, our floor</td></tr>
+            <tr><th scope="row">Scaling path</th><td data-label="Hiring locally">Linear and slow</td><td data-label="Freelancers">Fragmented</td><td data-label="Offshore agency">Rigid packages</td><td data-label="Remote hire, self-managed">Repeat the whole effort</td><td data-label="away Pods" class="cmp-away">Role → workflow → pod → Nano GCC</td></tr>
+            <tr><th scope="row">Cost predictability</th><td data-label="Hiring locally">High but heavy</td><td data-label="Freelancers">Variable</td><td data-label="Offshore agency">Medium</td><td data-label="Remote hire, self-managed">Medium</td><td data-label="away Pods" class="cmp-away">One monthly figure, agreed upfront</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="cmp-hint"><span class="tiny">Scroll the table sideways →</span></div>
+      
       <p class="tiny rv" style="margin-top:18px;max-width:70ch">Characterisations of the alternative models are generalisations offered for orientation, not measured benchmarks. Your experience of any of these will vary by market, role and vendor.</p>
     </div>
   </section>
@@ -498,7 +512,7 @@
           <p class="eyebrow">08 - How launching works</p>
           <h2 class="display h2">Seven steps,<br>then it runs.</h2>
         </div>
-        <p class="lead rv rv-d2">No client goes live without a role card, a WorkOS setup and a reporting cadence. That's the whole discipline - most of what goes wrong with distributed teams is a step that got skipped here.</p>
+        <p class="lead rv rv-d2">No client goes live without a role card, a Pods OS setup and a reporting cadence. That's the whole discipline - most of what goes wrong with distributed teams is a step that got skipped here.</p>
       </div>
   
       <div class="tl rv rv-d1">
@@ -506,7 +520,7 @@
           <div class="tl-i"><div class="tl-dot"></div><p class="tl-n">01</p><p class="tl-t">Diagnose</p><p class="tl-d">What's actually breaking, who does it today, how often it repeats.</p></div>
           <div class="tl-i"><div class="tl-dot"></div><p class="tl-n">02</p><p class="tl-t">Architect</p><p class="tl-d">Role or workflow cards: responsibilities, KPIs, reporting, working model.</p></div>
           <div class="tl-i"><div class="tl-dot"></div><p class="tl-n">03</p><p class="tl-t">Hire</p><p class="tl-d">Sourcing, assessments, your shortlist and a backup candidate.</p></div>
-          <div class="tl-i"><div class="tl-dot"></div><p class="tl-n">04</p><p class="tl-t">Set up</p><p class="tl-d">Workspace, device, tool access, WorkOS and the SOP folder.</p></div>
+          <div class="tl-i"><div class="tl-dot"></div><p class="tl-n">04</p><p class="tl-t">Set up</p><p class="tl-d">Workspace, device, tool access, Pods OS and the SOP folder.</p></div>
           <div class="tl-i"><div class="tl-dot"></div><p class="tl-n">05</p><p class="tl-t">Onboard</p><p class="tl-d">A structured 10-day sprint, from kickoff to a go-live review.</p></div>
           <div class="tl-i"><div class="tl-dot"></div><p class="tl-n">06</p><p class="tl-t">Operate</p><p class="tl-d">Daily updates, weekly report, monthly performance and scope review.</p></div>
           <div class="tl-i"><div class="tl-dot"></div><p class="tl-n">07</p><p class="tl-t">Scale</p><p class="tl-d">Role becomes workflow, workflow becomes pod, pod becomes a cell.</p></div>
@@ -746,15 +760,16 @@
           <p class="eyebrow">10 - Pricing &amp; economics</p>
           <h2 class="display h2">One monthly figure.<br>Agreed <em>before</em><br>anyone starts.</h2>
         </div>
-        <p class="lead rv rv-d2">Pricing depends on the role, the city, the experience level, the workspace and how much of the management sits with us. We quote it in the proposal, in full, once - after we understand what you actually need.</p>
+        <p class="lead rv rv-d2">Start with one managed role from $1,650 a month, including workspace and operating support. Workflow, pod and Nano GCC pricing depends on the scope and level of management. We agree the exact monthly figure before anyone starts.</p>
       </div>
   
+      <div class="home-pricing-offer"><span>Early-bird offer</span><b>Our first 10 clients pay no setup fee.</b></div>
       <div class="price-grid rv rv-d1">
         <div class="price-card">
           <span class="price-k">Level 01</span>
           <span class="price-n">Managed Role</span>
-          <span class="price-p">Custom pricing</span>
-          <ul class="price-l"><li>Based on role, experience, city</li><li>Workspace and device included</li><li>WorkOS, visibility, weekly reporting</li><li>Replacement support</li></ul>
+          <span class="price-p">From $1,650/month per person</span>
+          <ul class="price-l"><li>Based on role, experience, city</li><li>Workspace and device included</li><li>Pods OS, visibility, weekly reporting</li><li>Replacement support</li></ul>
         </div>
         <div class="price-card">
           <span class="price-k">Level 02</span>
@@ -925,7 +940,7 @@
         </div>
         <div class="aff rv rv-d2">
           <p class="aff-h">away Pods is a <em>managed India operating layer.</em></p>
-          <p>Some clients use us to hire and run one dedicated role. Some move a recurring workflow across. Some build a full Nano GCC. Across every model, away.center provides the hiring layer, the workspace, WorkOS, SOPs, reporting and the delivery visibility that make India-based work actually function.</p>
+          <p>Some clients use us to hire and run one dedicated role. Some move a recurring workflow across. Some build a full Nano GCC. Across every model, away.center provides the hiring layer, the workspace, Pods OS, SOPs, reporting and the delivery visibility that make India-based work actually function.</p>
           <ul class="aff-l">
             <li><svg width="15" height="12" viewBox="0 0 15 12" fill="none" aria-hidden="true"><path d="M1 6l4.5 4.5L14 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>We sell operating capacity, not hours or headcount.</li>
             <li><svg width="15" height="12" viewBox="0 0 15 12" fill="none" aria-hidden="true"><path d="M1 6l4.5 4.5L14 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>We take responsibility for hiring quality, workspace, visibility, delivery process and replacement.</li>
@@ -982,11 +997,11 @@
         </div>
   
         <div class="faq-l" id="faqList">
-          <div class="faq-i" data-c="models" aria-expanded="true"><button class="faq-q" type="button">What exactly is an away Pod?<span class="faq-plus"></span></button><div class="faq-a"><p>A Pod is India-based operating capacity that away.center builds and runs for you. It can be one person, one recurring workflow, a small team of two to four, or a full India operating cell. What makes it a Pod rather than a hire is the layer around it: sourcing and vetting, an away.center workspace, WorkOS for tasks and visibility, SOPs, weekly reporting, delivery oversight and replacement support.</p></div></div>
+          <div class="faq-i" data-c="models" aria-expanded="true"><button class="faq-q" type="button">What exactly is an away Pod?<span class="faq-plus"></span></button><div class="faq-a"><p>A Pod is India-based operating capacity that away.center builds and runs for you. It can be one person, one recurring workflow, a small team of two to four, or a full India operating cell. What makes it a Pod rather than a hire is the layer around it: sourcing and vetting, an away.center workspace, Pods OS for tasks and visibility, SOPs, weekly reporting, delivery oversight and replacement support.</p></div></div>
   
           <div class="faq-i" data-c="models" aria-expanded="false"><button class="faq-q" type="button">Can I start with just one person?<span class="faq-plus"></span></button><div class="faq-a"><p>Yes, and most clients do. That's a Managed Role - one dedicated person, inside the operating system. You can add roles or convert repeating work into a Managed Workflow later, without restarting the relationship.</p></div></div>
   
-          <div class="faq-i" data-c="models" aria-expanded="false"><button class="faq-q" type="button">What's the difference between a Managed Role and a Managed Pod?<span class="faq-plus"></span></button><div class="faq-a"><p>A <strong>Managed Role</strong> is one person. away.center owns hiring, workspace, WorkOS, visibility, reporting and replacement; you own the functional direction and the business outcome.</p><p>A <strong>Managed Pod</strong> is two to four people working as one unit, with a named delivery lead. away.center additionally owns the coordination between the roles and the delivery quality of the agreed scope. It's a bigger commitment on our side, so we're deliberate about when we sell one.</p></div></div>
+          <div class="faq-i" data-c="models" aria-expanded="false"><button class="faq-q" type="button">What's the difference between a Managed Role and a Managed Pod?<span class="faq-plus"></span></button><div class="faq-a"><p>A <strong>Managed Role</strong> is one person. away.center owns hiring, workspace, Pods OS, visibility, reporting and replacement; you own the functional direction and the business outcome.</p><p>A <strong>Managed Pod</strong> is two to four people working as one unit, with a named delivery lead. away.center additionally owns the coordination between the roles and the delivery quality of the agreed scope. It's a bigger commitment on our side, so we're deliberate about when we sell one.</p></div></div>
   
           <div class="faq-i" data-c="models" aria-expanded="false"><button class="faq-q" type="button">What's a Managed Workflow?<span class="faq-plus"></span></button><div class="faq-a"><p>It's work bought as an output rather than as a person. CRM hygiene, outbound account research, founder follow-ups, content repurposing, support triage, AI SEO and visibility monitoring, weekly reporting. We'll only sell one where inputs are known, an SOP can be written, QA is possible and the output is measurable - because that's where we can genuinely take responsibility for the result.</p></div></div>
   
@@ -994,7 +1009,7 @@
   
           <div class="faq-i" data-c="work" aria-expanded="false"><button class="faq-q" type="button">Who manages the team day to day?<span class="faq-plus"></span></button><div class="faq-a"><p>You choose. Some clients manage directly and use away.center purely for the infrastructure. Some want away.center's delivery lead running the day-to-day while they set direction and review output. On pods and Nano GCCs there's always an away.center delivery lead involved, because coordination is part of what you're buying. We agree the split in writing before anyone starts.</p></div></div>
   
-          <div class="faq-i" data-c="work" aria-expanded="false"><button class="faq-q" type="button">Can the team use our Slack, HubSpot, Jira, Linear, GitHub or Notion?<span class="faq-plus"></span></button><div class="faq-a"><p>Yes. Your team works in your tools, on your rituals - WorkOS sits alongside them for role definition, task evidence, SOPs and reporting, rather than replacing your stack. Tool access, approvals and any security requirements are set up during onboarding.</p></div></div>
+          <div class="faq-i" data-c="work" aria-expanded="false"><button class="faq-q" type="button">Can the team use our Slack, HubSpot, Jira, Linear, GitHub or Notion?<span class="faq-plus"></span></button><div class="faq-a"><p>Yes. Your team works in your tools, on your rituals - Pods OS sits alongside them for role definition, task evidence, SOPs and reporting, rather than replacing your stack. Tool access, approvals and any security requirements are set up during onboarding.</p></div></div>
   
           <div class="faq-i" data-c="work" aria-expanded="false"><button class="faq-q" type="button">Which time zones can the team work with?<span class="faq-plus"></span></button><div class="faq-a"><p>India Standard Time is UTC+5:30, which gives natural overlap with Europe, the UK, the Middle East, Singapore and Australia, and a workable morning overlap with the US East Coast. We agree the required overlap window as part of the role card - shifted hours are possible where the role justifies it and the person has agreed to them.</p></div></div>
   
@@ -1004,11 +1019,11 @@
   
           <div class="faq-i" data-c="people" aria-expanded="false"><button class="faq-q" type="button">How do you find and vet people?<span class="faq-plus"></span></button><div class="faq-a"><p>Role intake, then a job description, sourced and scored candidates, a written communication check, a role-specific assessment, human screening and interviews - then your shortlist and final selection. We score for communication, role skill, reliability, judgement, learning speed, comfort with AI tools, ownership and coachability. You make the final call on every hire.</p></div></div>
   
-          <div class="faq-i" data-c="legal" aria-expanded="false"><button class="faq-q" type="button">Who employs the team?<span class="faq-plus"></span></button><div class="faq-a"><p>It depends on the structure you choose, and it's written into your agreement. away is <strong>not</strong> automatically your employer of record or legal employer. Some clients employ or contract people directly through a platform such as Deel, Rippling or Remote, with away.center providing the hiring, workspace, WorkOS and delivery layer above it. Others take a fully managed arrangement with away.center. We'll walk you through the options; decisions about employment structure should be taken with your own advisers.</p></div></div>
+          <div class="faq-i" data-c="legal" aria-expanded="false"><button class="faq-q" type="button">Who employs the team?<span class="faq-plus"></span></button><div class="faq-a"><p>It depends on the structure you choose, and it's written into your agreement. away is <strong>not</strong> automatically your employer of record or legal employer. Some clients employ or contract people directly through a platform such as Deel, Rippling or Remote, with away.center providing the hiring, workspace, Pods OS and delivery layer above it. Others take a fully managed arrangement with away.center. We'll walk you through the options; decisions about employment structure should be taken with your own advisers.</p></div></div>
   
           <div class="faq-i" data-c="legal" aria-expanded="false"><button class="faq-q" type="button">How do payroll and compliance work?<span class="faq-plus"></span></button><div class="faq-a"><p>Employment, payroll and compliance infrastructure is either arranged by you directly or coordinated through appropriate platforms and partners, depending on the model in your contract. away.center does not provide legal, tax, immigration or compliance advice, and does not hold itself out as a payroll provider or compliance adviser. Where away.center coordinates administration, the scope of that coordination is defined in the agreement.</p></div></div>
   
-          <div class="faq-i" data-c="legal" aria-expanded="false"><button class="faq-q" type="button">Can I use Deel, Rippling or Remote?<span class="faq-plus"></span></button><div class="faq-a"><p>Yes - we're designed to sit above them rather than compete with them. The platform handles employment infrastructure, payroll and records. away.center handles role design, sourcing, workspace, WorkOS, SOPs, reporting, delivery support and replacement. If you already have one of these, keep it.</p></div></div>
+          <div class="faq-i" data-c="legal" aria-expanded="false"><button class="faq-q" type="button">Can I use Deel, Rippling or Remote?<span class="faq-plus"></span></button><div class="faq-a"><p>Yes - we're designed to sit above them rather than compete with them. The platform handles employment infrastructure, payroll and records. away.center handles role design, sourcing, workspace, Pods OS, SOPs, reporting, delivery support and replacement. If you already have one of these, keep it.</p></div></div>
   
           <div class="faq-i" data-c="people" aria-expanded="false"><button class="faq-q" type="button">Can I build engineering teams?<span class="faq-plus"></span></button><div class="faq-a"><p>Yes - frontend, backend, full-stack, QA and infrastructure support are all roles we can architect and hire for. Engineering is typically bought as Managed Roles or a Managed Pod, because you own the technical direction and the product outcome. We won't sell engineering as a Managed Workflow unless there's a genuinely repeatable, SOP-backed workstream underneath it.</p></div></div>
   
@@ -1020,7 +1035,7 @@
   
           <div class="faq-i" data-c="work" aria-expanded="false"><button class="faq-q" type="button">How quickly can we get started?<span class="faq-plus"></span></button><div class="faq-a"><p>The diagnostic and architecture usually take days rather than weeks. Hiring time depends entirely on the role- a well-defined execution role moves considerably faster than a senior specialist. We'll give you a realistic timeline for your specific role upfront rather than a headline number, and onboarding runs as a structured 10-day sprint once someone is selected.</p></div></div>
   
-          <div class="faq-i" data-c="legal" aria-expanded="false"><button class="faq-q" type="button">Who owns the work and the IP?<span class="faq-plus"></span></button><div class="faq-a"><p>You own approved deliverables, per the terms of your agreement. away.center retains its own pre-existing templates, SOPs, tools, systems and WorkOS intellectual property. IP, confidentiality and data-access terms are set out in the master services agreement and statement of work.</p></div></div>
+          <div class="faq-i" data-c="legal" aria-expanded="false"><button class="faq-q" type="button">Who owns the work and the IP?<span class="faq-plus"></span></button><div class="faq-a"><p>You own approved deliverables, per the terms of your agreement. away.center retains its own pre-existing templates, SOPs, tools, systems and Pods OS intellectual property. IP, confidentiality and data-access terms are set out in the master services agreement and statement of work.</p></div></div>
   
           <div class="faq-i" data-c="legal" aria-expanded="false"><button class="faq-q" type="button">How does pricing work?<span class="faq-plus"></span></button><div class="faq-a"><p>For individual roles, pricing is based on the role, city, experience level, workspace and device needs, and how much management sits with away.center. For workflows, pods and Nano GCCs, pricing is based on scope, complexity, volume, SLA and delivery responsibility. It's quoted as one monthly figure in a written proposal, with a setup fee and first month upfront. We don't publish rate cards because the honest answer depends on the role.</p></div></div>
   
