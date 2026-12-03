@@ -931,3 +931,15 @@ body.book-open{overflow:hidden}
  #ap-page .pd-visual-tabs button{font-size:12px;padding:8px 5px;border-radius:var(--r-xs);overflow-wrap:break-word}
  #ap-page .pd-visual-frame figcaption{font-size:13px}
 }
+
+/* Frosted sticky navigation; anchor headings land directly below the header. */
+#ap-page{--start-header-offset:76px}
+#ap-page .ap-header{background:rgba(253,247,243,.79);backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);border-bottom:1px solid rgba(7,80,86,.12)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#ap-page .ap-header{background:var(--offwhite)}}
+#ap-page .start-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--teal);text-decoration:none}
+#ap-page .start-nav a[aria-current="location"]{font-weight:650}
+#ap-page .start-nav a[aria-current="location"]::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--teal)}
+#ap-page :is(#why-heading,#roles-heading,#role-examples-heading,#how-heading,#price-heading,#questions-heading){scroll-margin-top:calc(var(--start-header-offset) + 20px);scroll-margin-bottom:24px}
+#ap-page :is(#why-heading,#roles-heading,#role-examples-heading,#how-heading,#price-heading,#questions-heading):focus:not(:focus-visible){outline:none}
+@media(max-width:700px){#ap-page{--start-header-offset:64px}}
+@media(prefers-reduced-motion:reduce){#ap-page{scroll-behavior:auto}}
