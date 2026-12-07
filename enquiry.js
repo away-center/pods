@@ -41,12 +41,12 @@
   }
   const production = location.hostname === 'pods.away.center';
   const isQA = () => /^(qa|test|internal_qa)$/i.test(attribution.utm_source || '') || /^qa(?:_|-)/i.test(attribution.utm_campaign || '');
-  const pageName = () => location.pathname === '/' ? 'home' : /^\/start\/?$/.test(location.pathname) ? 'start' : /^\/contact\/?$/.test(location.pathname) ? 'contact' : 'other';
+  const pageName = () => location.pathname === '/' ? 'home' : /^\/start\/?$/.test(location.pathname) ? 'start' : /^\/contact\/?$/.test(location.pathname) ? 'contact' : /^\/book\/?$/.test(location.pathname) ? 'book' : 'other';
   // The data layer is in-page only. No vendor script or cookie is installed here.
   // A reviewed GTM/CMP setup must gate every advertising/analytics tag on consent,
   // production environment, and pods_is_qa=false. Never map form values to tags.
   function track(event,details={}) {
-    const allowed = new Set(['pods_cta_click','pods_form_open','pods_form_start','pods_video_play','pods_scroll_depth','pods_lead_saved','pods_booking_click']);
+    const allowed = new Set(['pods_cta_click','pods_form_open','pods_form_start','pods_video_play','pods_scroll_depth','pods_lead_saved','pods_booking_click','pods_booking_confirmed']);
     if (!allowed.has(event)) return;
     const payload = {event,pods_page:pageName(),pods_environment:production?'production':'preview',pods_is_qa:isQA()};
     if (typeof details.eventId === 'string' && /^[0-9a-f-]{36}$/i.test(details.eventId)) payload.pods_event_id = details.eventId;
@@ -84,7 +84,13 @@
     }
   },true);
   const retry = 'We couldn’t send your enquiry. Your details are still here. Please try again.';
-  function calendar(container) {
+  function calendar(container, receipt) {
+    if ((receipt?.bookingToken || receipt?.bookingDemo) && window.podsBooking) {
+      const calendar = document.createElement('div');
+      container.replaceChildren(calendar);
+      window.podsBooking.mount(calendar, receipt);
+      return;
+    }
     const anchor = container.querySelector('[data-founder-calendar], [data-ap-calendar="success"]');
     const fallback = container.querySelector('[data-calendar-fallback], [data-ap-calendar-fallback]');
     let url;
@@ -117,10 +123,10 @@
       status.className = 'form-status pending';
       status.textContent = 'Sending your enquiry…';
       try {
-        await send(form,typeof options.context === 'function' ? options.context() : options.context || {});
+        const receipt = await send(form,typeof options.context === 'function' ? options.context() : options.context || {});
         status.className = 'form-status ok';
         status.textContent = 'Thanks. Your enquiry has been received.';
-        if (success) { form.hidden = true; success.hidden = false; success.classList.add('ap-submitted'); success.focus(); }
+        if (success) { form.hidden = true; success.hidden = false; success.classList.add('ap-submitted'); calendar(success, receipt); success.focus(); }
         options.onSuccess?.();
       } catch (error) {
         status.className = 'form-status err';
@@ -151,7 +157,7 @@
       state = {snapshot,id:crypto.randomUUID(),submittedAt:new Date().toISOString()};
       pending.set(form,state);
     }
-    if (state.sent) return;
+    if (state.sent) return state.receipt;
     if (state.inFlight) return state.inFlight;
     data.submission_id = state.id;
     data.submitted_at = state.submittedAt;
@@ -162,9 +168,11 @@
         const response = await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal});
         const result = await response.json();
         if (response.ok && result.ok === true && result.submission_id === state.id) {
+          state.receipt = {submissionId: state.id, name: data.name, email: data.email, cta: data.cta_source,
+            bookingToken: result.booking_token, bookingDemo: result.booking_demo === true};
           state.sent = true;
           track('pods_lead_saved',{eventId:state.id,cta:data.cta_source});
-          return;
+          return state.receipt;
         }
         throw new Error(result?.code === 'invalid' ? 'Please check your required fields and try again.' : retry);
       } catch (error) { throw new Error(error.message.startsWith('Please check') ? error.message : retry); }

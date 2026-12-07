@@ -1,4 +1,5 @@
 const {validate} = require('../lib/enquiry.cjs');
+const {issueReceipt} = require('../lib/booking.cjs');
 module.exports = async (request, response) => {
   response.setHeader('Cache-Control', 'no-store');
   if (request.method !== 'POST') {
@@ -33,7 +34,7 @@ module.exports = async (request, response) => {
     });
     const result = await upstream.json();
     if (upstream.ok && result.ok === true && result.submission_id === data.submission_id)
-      return response.status(200).json({ok:true,submission_id:data.submission_id});
+      return response.status(200).json({ok:true,submission_id:data.submission_id,...issueReceipt(data)});
     if (result.code === 'invalid') return response.status(400).json({ok:false,code:'invalid'});
     console.warn('pods_enquiry: upstream_acknowledgement_failed');
   } catch { console.warn('pods_enquiry: upstream_request_failed'); /* No enquiry data or credentials in logs. */ }
