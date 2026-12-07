@@ -4,6 +4,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const handler = require('../api/enquiry.js');
+const bookingHandler = require('../api/booking.js');
 const {validate} = require('../lib/enquiry.cjs');
 const root = path.resolve(__dirname,'..');
 const rows = new Map();
@@ -25,6 +26,7 @@ const server = http.createServer(async (req,res) => {
     let raw='';
     for await (const chunk of req) {raw+=chunk;if(Buffer.byteLength(raw)>40000)return res.status(413).end();}
     req.body=raw;
+    if (url.pathname === '/api/booking') return bookingHandler(req,res);
     if (url.pathname === '/api/enquiry') return handler(req,res);
     if (url.pathname === '/sheet') {
       if(failNext){failNext=false;return res.status(503).json({ok:false});}
@@ -36,6 +38,7 @@ const server = http.createServer(async (req,res) => {
     }
     if (url.pathname === '/__preview/fail-next') {failNext=true;return res.json({ok:true});}
   }
+  if (url.pathname === '/api/booking') return bookingHandler(req,res);
   if (req.method === 'GET' && url.pathname === '/__preview/rows') return res.json([...rows.values()]);
   if (!['GET','HEAD'].includes(req.method)) return res.status(405).end();
   let pathname;

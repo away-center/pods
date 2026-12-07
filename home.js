@@ -132,9 +132,9 @@
    const first=name.split(/\s+/)[0],note=form.elements.note.value.trim(),brief=role.value+(note?'\n'+note:'');
    busy=true;submit.disabled=true;form.setAttribute('aria-busy','true');
    try{
-     await window.podsEnquiry.send(form,{page:'start',first_name:first,last_name:name.slice(first.length).trim(),brief,additional_information:note});
+     const receipt = await window.podsEnquiry.send(form,{page:'start',first_name:first,last_name:name.slice(first.length).trim(),brief,additional_information:note});
      submitted=true;q('#home-book-thanks-name').textContent=', '+first;form.hidden=true;sub.hidden=true;thanks.hidden=false;
-     window.podsEnquiry.calendar(thanks);dialog.scrollTop=0;if(dialog.open)thanks.focus();
+     window.podsEnquiry.calendar(thanks, receipt);dialog.scrollTop=0;if(dialog.open)thanks.focus();
    }catch(_){sendError.hidden=false;sendError.tabIndex=-1;if(dialog.open)sendError.focus();}
    finally{busy=false;submit.disabled=false;form.removeAttribute('aria-busy');}
  });
