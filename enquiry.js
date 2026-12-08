@@ -39,7 +39,7 @@
     attribution.cta_source = String(source || 'direct').slice(0,200);
     write(storageKey,attribution);
   }
-  const production = location.hostname === 'pods.away.center';
+  const production = ['awaypods.com', 'pods.away.center'].includes(location.hostname);
   const isQA = () => /^(qa|test|internal_qa)$/i.test(attribution.utm_source || '') || /^qa(?:_|-)/i.test(attribution.utm_campaign || '');
   const pageName = () => location.pathname === '/' ? 'home' : /^\/start\/?$/.test(location.pathname) ? 'start' : /^\/contact\/?$/.test(location.pathname) ? 'contact' : 'other';
   // The data layer is in-page only. No vendor script or cookie is installed here.

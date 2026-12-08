@@ -13,7 +13,7 @@ process.env.VERCEL_ENV = 'preview';
 process.env.PODS_LOCAL_PREVIEW = '1';
 process.env.PODS_TEST_ENQUIRY_ENDPOINT = `http://127.0.0.1:${port}/sheet`;
 process.env.PODS_TEST_ENQUIRY_SECRET = 'local-test-only';
-const mime = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.ttf':'font/ttf','.png':'image/png','.mp4':'video/mp4','.vtt':'text/vtt'};
+const mime = {'.txt':'text/plain; charset=utf-8','.xml':'application/xml','.ico':'image/x-icon','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.ttf':'font/ttf','.png':'image/png','.mp4':'video/mp4','.vtt':'text/vtt'};
 const server = http.createServer(async (req,res) => {
   res.setHeader('X-Robots-Tag','noindex, nofollow');
   res.setHeader('Cache-Control','no-store');

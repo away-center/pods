@@ -7,7 +7,7 @@
 - No third-party tags or tracking scripts are loaded by the new code. A reviewed consent-management solution, legal notice and actual GTM container must be configured before enabling vendor tags.
 
 ## GTM configuration (not yet installed)
-Use one shared GTM container on both production pages. Require affirmative applicable consent before tags load (basic consent mode); every custom event conversion trigger requires hostname pods.away.center, event pods_lead_saved, pods_environment=production, pods_is_qa=false and the required consent. Disable automatic form-submission conversion triggers, data scraping, automatic advanced matching/user-provided data, and duplicate Google Ads conversion imports. Use pods_event_id as a deduplication ID where the vendor supports it. Never pass contact details to pixels. Test each destination in its diagnostic tool before activating campaigns.
+Use one shared GTM container on both production pages. Require affirmative applicable consent before tags load (basic consent mode); every custom event conversion trigger requires hostname awaypods.com, event pods_lead_saved, pods_environment=production, pods_is_qa=false and the required consent. Disable automatic form-submission conversion triggers, data scraping, automatic advanced matching/user-provided data, and duplicate Google Ads conversion imports. Use pods_event_id as a deduplication ID where the vendor supports it. Never pass contact details to pixels. Test each destination in its diagnostic tool before activating campaigns.
 
 | Destination | Event/action | Required verified account data |
 |---|---|---|
@@ -21,7 +21,7 @@ Use one shared GTM container on both production pages. Require affirmative appli
 Use GTM Preview and each vendor diagnostics. Do not treat a CTA click, validation error, form open or page view as a lead. Do not turn on campaigns during tests. Exclude test/QA rows and test events from live marketing reports. For any QA test use a synthetic address and utm_source=qa&utm_medium=internal&utm_campaign=qa_launch; never reuse customer data.
 
 ## Example campaign URL taxonomy
-Target: https://pods.away.center/start/
+Target: https://awaypods.com/start/
 - Google Search: utm_source=google&utm_medium=cpc&utm_campaign=pods_us_search&utm_id={campaignid}&utm_term={keyword}&utm_content={creative}; enable auto-tagging.
 - X: utm_source=x&utm_medium=paid_social&utm_campaign=pods_us_founders; assign utm_content per creative; preserve twclid.
 - Apollo: utm_source=apollo&utm_medium=email&utm_campaign=pods_us_founders&utm_content=sequence_01_step_01
