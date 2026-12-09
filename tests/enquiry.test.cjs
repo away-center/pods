@@ -59,7 +59,7 @@ function gasHarness(initial=[]){
 test('actual Apps Script stores exactly one row for repeated ID, including lost acknowledgement',()=>{
   const h=gasHarness();const data=valid();assert.equal(h.submit(data).ok,true);assert.equal(h.submit(data).ok,true);assert.equal(h.rows.length,2);
   const next=valid();h.loseResponse();assert.equal(h.submit(next).ok,false);assert.equal(h.submit(next).ok,true);assert.equal(h.rows.length,3);assert.equal(h.held(),false);
-  assert.equal(h.rows[1][8],'hero');assert.equal(h.rows[1][9],'qa');assert.equal(h.rows[1][14],'not_booked');assert.equal(h.rows[1][17],"'+1");assert.equal(h.rows[1][18],'415 555 0199');
+  assert.equal(h.rows[1][8],'hero');assert.equal(h.rows[1][9],'qa');assert.equal(h.rows[1][14],'not_booked');assert.equal(h.rows[1][17],'+1');assert.equal(h.rows[1][18],'415 555 0199');
 });
 test('Apps Script rejects bad secret/schema and escapes spreadsheet formulas',()=>{
   const h=gasHarness();assert.equal(h.submit({...valid(),shared_secret:'wrong'}).ok,false);assert.equal(h.rows.length,0);

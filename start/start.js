@@ -94,8 +94,8 @@ const dialog=$('#book'),form=$('#lead-form'),thanks=$('#thanks'),sub=$('.book-su
 let opener=null,busy=false,submitted=false;
 function clearError(key){$('#e-'+key).textContent='';if(key!=='role')form.elements[key]?.removeAttribute('aria-invalid');}
 function showError(key,message){$('#e-'+key).textContent=message;if(key!=='role')form.elements[key]?.setAttribute('aria-invalid','true');}
-function openBook(btn, source){if(dialog.open)return;
- opener=btn;const id=source || btn.dataset.cta || 'header_book';
+function openBook(btn){if(dialog.open)return;
+ opener=btn;const id=btn.dataset.cta||'header_book';
  track('cta_click',{cta_id:id,section:btn.closest('section')?.id||'header'});
  if(!submitted){form.elements.cta_id.value=id;window.podsEnquiry.setSource(id);if(btn.dataset.role){$$('input[name=role]',form).forEach(r=>r.checked=r.value===btn.dataset.role);clearError('role');}}
  dialog.showModal();document.body.classList.add('book-open');track('form_open',{cta_id:id});(submitted?thanks:form.elements.name).focus();
@@ -128,10 +128,7 @@ form.addEventListener('submit',async e=>{
  }catch(_){sendError.hidden=false;sendError.tabIndex=-1;if(dialog.open)sendError.focus();}
  finally{busy=false;submit.disabled=false;form.removeAttribute('aria-busy');}
 });
-if(['#ap-form','#ap-start'].includes(location.hash)){
- const source=new URLSearchParams(location.search).get('cta_source');
- openBook($('[data-cta=header_book]'),source?.slice(0,100));
-}
+if(['#ap-form','#ap-start'].includes(location.hash))openBook($('[data-cta=header_book]'));
 document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'){const video=e.target.closest('[data-pods-video-slot]')?.dataset.podsVideoSlot||e.target.getAttribute('aria-label')||'video';track('video_play',{video});}},true);
 const milestones=new Set();function depth(){const total=document.documentElement.scrollHeight-window.innerHeight;if(total<=0)return;const pct=Math.min(100,Math.round(window.scrollY/total*100));for(const n of [25,50,75,100])if(pct>=n&&!milestones.has(n)){milestones.add(n);track('scroll_depth',{percent:n});}}
 window.addEventListener('scroll',depth,{passive:true});
