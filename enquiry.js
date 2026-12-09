@@ -39,8 +39,8 @@
     attribution.cta_source = String(source || 'direct').slice(0,200);
     write(storageKey,attribution);
   }
-  const production = location.hostname === 'pods.away.center';
-  const isQA = () => /^(qa|test|internal_qa)$/i.test(attribution.utm_source || '') || /^qa(?:_|-)/i.test(attribution.utm_campaign || '');
+  const production = location.hostname === 'awaypods.com';
+  const isQA = () => /^(qa|test|internal_qa|integration-check)$/i.test(attribution.utm_source || '') || /^qa(?:_|-)/i.test(attribution.utm_campaign || '');
   const pageName = () => location.pathname === '/' ? 'home' : /^\/start\/?$/.test(location.pathname) ? 'start' : /^\/contact\/?$/.test(location.pathname) ? 'contact' : 'other';
   // The data layer is in-page only. No vendor script or cookie is installed here.
   // A reviewed GTM/CMP setup must gate every advertising/analytics tag on consent,
@@ -164,6 +164,7 @@
         if (response.ok && result.ok === true && result.submission_id === state.id) {
           state.sent = true;
           track('pods_lead_saved',{eventId:state.id,cta:data.cta_source});
+          if (production && !isQA()) window.dispatchEvent(new Event('pods:enquiry-saved'));
           return;
         }
         throw new Error(result?.code === 'invalid' ? 'Please check your required fields and try again.' : retry);
@@ -172,5 +173,5 @@
     })();
     return state.inFlight;
   }
-  window.podsEnquiry = {send,bind,setSource,calendar,track};
+  window.podsEnquiry = {send,bind,setSource,calendar,track,measurementEligible: () => production && !isQA()};
 })();
