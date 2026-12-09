@@ -84,6 +84,34 @@
     }
   },true);
   const retry = 'We couldn’t send your enquiry. Your details are still here. Please try again.';
+  function showBookingEmbed(container, anchor, url) {
+    if (url.origin !== 'https://cal.com' || container.querySelector('[data-cal-booking]')) return;
+    const mount = document.createElement('div');
+    mount.dataset.calBooking = 'true';
+    mount.style.width = '100%';
+    anchor.before(mount);
+
+    // Cal's embed loader consumes calls queued before the script is ready.
+    if (!window.Cal) {
+      const queue = (...args) => queue.q.push(args);
+      queue.q = [];
+      queue.ns = {};
+      queue.loaded = true;
+      window.Cal = queue;
+      const script = document.createElement('script');
+      script.src = 'https://app.cal.com/embed/embed.js';
+      script.async = true;
+      document.head.appendChild(script);
+    }
+    window.Cal.config = window.Cal.config || {};
+    window.Cal.config.forwardQueryParams = false;
+    window.Cal('init', {origin:'https://app.cal.com'});
+    window.Cal('inline', {
+      elementOrSelector:mount,
+      calLink:url.pathname.slice(1),
+      config:{layout:'month_view',useSlotsViewOnSmallScreen:'true'}
+    });
+  }
   function calendar(container) {
     const anchor = container.querySelector('[data-founder-calendar], [data-ap-calendar="success"]');
     const fallback = container.querySelector('[data-calendar-fallback], [data-ap-calendar-fallback]');
@@ -94,6 +122,7 @@
       anchor.hidden = !valid;
       if (valid) {
         anchor.href = url.href; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
+        if (!container.hidden) showBookingEmbed(container,anchor,url);
         if (!anchor.dataset.bookingTrackingBound) {
           anchor.addEventListener('click', () => track('pods_booking_click',{cta:'calendar'}));
           anchor.dataset.bookingTrackingBound = 'true';
@@ -107,7 +136,6 @@
     const button = form.querySelector('[type="submit"]');
     const status = options.status || form.querySelector('[data-form-status]');
     const success = options.success || form.parentElement.querySelector('[data-enquiry-success]');
-    if (success) calendar(success);
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (button.disabled || !form.reportValidity()) return;
@@ -120,7 +148,7 @@
         await send(form,typeof options.context === 'function' ? options.context() : options.context || {});
         status.className = 'form-status ok';
         status.textContent = 'Thanks. Your enquiry has been received.';
-        if (success) { form.hidden = true; success.hidden = false; success.classList.add('ap-submitted'); success.focus(); }
+        if (success) { form.hidden = true; success.hidden = false; success.classList.add('ap-submitted'); calendar(success); success.focus(); }
         options.onSuccess?.();
       } catch (error) {
         status.className = 'form-status err';
