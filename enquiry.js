@@ -84,6 +84,93 @@
     }
   },true);
   const retry = 'We couldn’t send your enquiry. Your details are still here. Please try again.';
+  function loadCal() {
+    if (window.Cal) return window.Cal;
+    // The loader drains the global and per-namespace queues when it arrives.
+    function cal(...args) {
+      if (args[0] === 'init' && typeof args[1] === 'string') {
+        const name = args[1];
+        if (!cal.ns[name]) {
+          const api = (...command) => api.q.push(command);
+          api.q = [];
+          cal.ns[name] = api;
+        }
+        cal.ns[name].q.push(args);
+        cal.q.push(['initNamespace', name]);
+      } else cal.q.push(args);
+    }
+    cal.q = [];
+    cal.ns = {};
+    cal.loaded = true;
+    cal.config = {forwardQueryParams:true};
+    window.Cal = cal;
+    const script = document.createElement('script');
+    script.src = 'https://app.cal.com/embed/embed.js';
+    script.async = true;
+    document.head.appendChild(script);
+    return cal;
+  }
+
+  function showBookingEmbed(container, anchor, url) {
+    if (url.origin !== 'https://cal.com' || container.querySelector('[data-cal-booking]')) return;
+    // The homepage has two independent enquiry forms and both can be used.
+    const dialog = container.closest('dialog');
+    const namespace = dialog ? 'exploratory-call' : 'exploratory-call-enquiry';
+    const heading = dialog?.querySelector('.book-head h2') || container.querySelector('h3');
+    const description = container.querySelector('p');
+    if (dialog) container.querySelector('h3').hidden = true;
+    heading.textContent = 'Schedule your call';
+    description.textContent = 'Your enquiry is saved. Choose a time for your 30-minute call.';
+    container.classList.add('booking-view');
+    anchor.className = 'booking-alternative';
+    anchor.textContent = 'Open in Cal.com';
+    anchor.setAttribute('aria-label', 'Open in Cal.com (new tab)');
+
+    const mount = document.createElement('div');
+    mount.dataset.calBooking = '';
+    mount.id = 'my-cal-inline-' + namespace;
+    const status = document.createElement('p');
+    status.className = 'booking-status';
+    status.setAttribute('role', 'status');
+    status.textContent = 'Loading available times…';
+    anchor.before(status, mount);
+    // Keep the fallback reachable ahead of any stalled third-party content.
+    const slow = setTimeout(() => {
+      status.textContent = 'Still loading. You can also choose a time directly on Cal.com.';
+      mount.before(anchor);
+    }, 8000);
+
+    const cal = loadCal();
+    cal('init', namespace, {origin:'https://app.cal.com'});
+    const api = cal.ns[namespace];
+    api('on', {action:'linkReady', callback:() => {
+      clearTimeout(slow);
+      status.hidden = true;
+      mount.hidden = false;
+      mount.after(anchor);
+    }});
+    api('on', {action:'linkFailed', callback:() => {
+      clearTimeout(slow);
+      mount.hidden = true;
+      status.hidden = false;
+      status.textContent = 'The calendar couldn’t load here. Open Cal.com to choose a time.';
+    }});
+    api('on', {action:'bookingSuccessfulV2', callback:() => {
+      heading.textContent = 'Booking details';
+      description.hidden = true;
+      anchor.hidden = true;
+    }});
+    api('inline', {
+      elementOrSelector:'#' + mount.id,
+      calLink:url.pathname.slice(1),
+      config:{layout:'month_view', theme:'light', useSlotsViewOnSmallScreen:'true'}
+    });
+    api('ui', {
+      theme:'light', layout:'month_view', hideEventTypeDetails:false,
+      cssVarsPerTheme:{light:{'cal-brand':'#075056', 'cal-brand-emphasis':'#053d42',
+        'cal-brand-text':'#ffffff'}}
+    });
+  }
   function calendar(container) {
     const anchor = container.querySelector('[data-founder-calendar], [data-ap-calendar="success"]');
     const fallback = container.querySelector('[data-calendar-fallback], [data-ap-calendar-fallback]');
@@ -94,6 +181,7 @@
       anchor.hidden = !valid;
       if (valid) {
         anchor.href = url.href; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
+        if (!container.hidden) showBookingEmbed(container,anchor,url);
         if (!anchor.dataset.bookingTrackingBound) {
           anchor.addEventListener('click', () => track('pods_booking_click',{cta:'calendar'}));
           anchor.dataset.bookingTrackingBound = 'true';
@@ -107,7 +195,6 @@
     const button = form.querySelector('[type="submit"]');
     const status = options.status || form.querySelector('[data-form-status]');
     const success = options.success || form.parentElement.querySelector('[data-enquiry-success]');
-    if (success) calendar(success);
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (button.disabled || !form.reportValidity()) return;
@@ -120,7 +207,7 @@
         await send(form,typeof options.context === 'function' ? options.context() : options.context || {});
         status.className = 'form-status ok';
         status.textContent = 'Thanks. Your enquiry has been received.';
-        if (success) { form.hidden = true; success.hidden = false; success.classList.add('ap-submitted'); success.focus(); }
+        if (success) { form.hidden = true; success.hidden = false; success.classList.add('ap-submitted'); calendar(success); success.focus(); }
         options.onSuccess?.();
       } catch (error) {
         status.className = 'form-status err';

@@ -1,7 +1,7 @@
 // Public-only configuration for the Away Pods preview. Do not add credentials.
 // The public media URLs point to user-provided files in their Vercel Blob store.
 window.PODS_CONFIG = Object.freeze({
-  founderCalendarUrl: '',
+  founderCalendarUrl: 'https://cal.com/away-pods-uxmm3k/exploratory-call',
   videos: Object.freeze({
     nirvaan1: Object.freeze({
       landscape:'https://7d2sylb7vqedsnra.public.blob.vercel-storage.com/Pods%20Videos/nirvaan_01_web.mp4',
