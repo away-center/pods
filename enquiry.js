@@ -111,7 +111,7 @@
     return cal;
   }
 
-  function showBookingEmbed(container, anchor, url) {
+  function showBookingEmbed(container, anchor, url, attendee) {
     if (url.origin !== 'https://cal.com' || container.querySelector('[data-cal-booking]')) return;
     // The homepage has two independent enquiry forms and both can be used.
     const dialog = container.closest('dialog');
@@ -120,11 +120,23 @@
     const description = container.querySelector('p');
     if (dialog) container.querySelector('h3').hidden = true;
     heading.textContent = 'Schedule your call';
-    description.textContent = 'Your enquiry is saved. Choose a time for your 30-minute call.';
+    description.textContent = 'Choose a time for your 30-minute call. Times are shown in your selected timezone.';
     container.classList.add('booking-view');
     anchor.className = 'booking-alternative';
     anchor.textContent = 'Open in Cal.com';
     anchor.setAttribute('aria-label', 'Open in Cal.com (new tab)');
+
+    // Keep the public fallback href free of personal details for outbound analytics.
+    if (attendee) {
+      anchor.addEventListener('click', event => {
+        if (event.defaultPrevented) return;
+        event.preventDefault();
+        const bookingUrl = new URL(url);
+        bookingUrl.searchParams.set('name', attendee.name);
+        bookingUrl.searchParams.set('email', attendee.email);
+        window.open(bookingUrl.href, '_blank', 'noopener,noreferrer');
+      });
+    }
 
     const mount = document.createElement('div');
     mount.dataset.calBooking = '';
@@ -163,7 +175,7 @@
     api('inline', {
       elementOrSelector:'#' + mount.id,
       calLink:url.pathname.slice(1),
-      config:{layout:'month_view', theme:'light', useSlotsViewOnSmallScreen:'true'}
+      config:{layout:'month_view', theme:'light', useSlotsViewOnSmallScreen:'true', ...attendee}
     });
     api('ui', {
       theme:'light', layout:'month_view', hideEventTypeDetails:false,
@@ -171,7 +183,7 @@
         'cal-brand-text':'#ffffff'}}
     });
   }
-  function calendar(container) {
+  function calendar(container, attendee) {
     const anchor = container.querySelector('[data-founder-calendar], [data-ap-calendar="success"]');
     const fallback = container.querySelector('[data-calendar-fallback], [data-ap-calendar-fallback]');
     let url;
@@ -181,7 +193,7 @@
       anchor.hidden = !valid;
       if (valid) {
         anchor.href = url.href; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
-        if (!container.hidden) showBookingEmbed(container,anchor,url);
+        if (!container.hidden) showBookingEmbed(container,anchor,url,attendee);
         if (!anchor.dataset.bookingTrackingBound) {
           anchor.addEventListener('click', () => track('pods_booking_click',{cta:'calendar'}));
           anchor.dataset.bookingTrackingBound = 'true';
@@ -204,10 +216,10 @@
       status.className = 'form-status pending';
       status.textContent = 'Sending your enquiry…';
       try {
-        await send(form,typeof options.context === 'function' ? options.context() : options.context || {});
+        const attendee = await send(form,typeof options.context === 'function' ? options.context() : options.context || {});
         status.className = 'form-status ok';
         status.textContent = 'Thanks. Your enquiry has been received.';
-        if (success) { form.hidden = true; success.hidden = false; success.classList.add('ap-submitted'); calendar(success); success.focus(); }
+        if (success) { form.hidden = true; success.hidden = false; success.classList.add('ap-submitted'); calendar(success, attendee); success.focus(); }
         options.onSuccess?.();
       } catch (error) {
         status.className = 'form-status err';
@@ -238,7 +250,7 @@
       state = {snapshot,id:crypto.randomUUID(),submittedAt:new Date().toISOString()};
       pending.set(form,state);
     }
-    if (state.sent) return;
+    if (state.attendee) return state.attendee;
     if (state.inFlight) return state.inFlight;
     data.submission_id = state.id;
     data.submitted_at = state.submittedAt;
@@ -249,10 +261,10 @@
         const response = await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal});
         const result = await response.json();
         if (response.ok && result.ok === true && result.submission_id === state.id) {
-          state.sent = true;
+          state.attendee = {name:data.name, email:data.email};
           track('pods_lead_saved',{eventId:state.id,cta:data.cta_source});
           if (production && !isQA()) window.dispatchEvent(new Event('pods:enquiry-saved'));
-          return;
+          return state.attendee;
         }
         throw new Error(result?.code === 'invalid' ? 'Please check your required fields and try again.' : retry);
       } catch (error) { throw new Error(error.message.startsWith('Please check') ? error.message : retry); }
