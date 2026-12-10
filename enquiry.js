@@ -114,20 +114,62 @@
   function showBookingEmbed(container, anchor, url) {
     if (url.origin !== 'https://cal.com' || container.querySelector('[data-cal-booking]')) return;
     // The homepage has two independent enquiry forms and both can be used.
-    const namespace = container.closest('dialog') ? 'exploratory-call' : 'exploratory-call-enquiry';
+    const dialog = container.closest('dialog');
+    const namespace = dialog ? 'exploratory-call' : 'exploratory-call-enquiry';
+    const heading = dialog?.querySelector('.book-head h2') || container.querySelector('h3');
+    const description = container.querySelector('p');
+    if (dialog) container.querySelector('h3').hidden = true;
+    heading.textContent = 'Schedule your call';
+    description.textContent = 'Your enquiry is saved. Choose a time for your 30-minute call.';
+    container.classList.add('booking-view');
+    anchor.className = 'booking-alternative';
+    anchor.textContent = 'Open in Cal.com';
+    anchor.setAttribute('aria-label', 'Open in Cal.com (new tab)');
+
     const mount = document.createElement('div');
     mount.dataset.calBooking = '';
     mount.id = 'my-cal-inline-' + namespace;
-    anchor.before(mount);
+    const status = document.createElement('p');
+    status.className = 'booking-status';
+    status.setAttribute('role', 'status');
+    status.textContent = 'Loading available times…';
+    anchor.before(status, mount);
+    // Keep the fallback reachable ahead of any stalled third-party content.
+    const slow = setTimeout(() => {
+      status.textContent = 'Still loading. You can also choose a time directly on Cal.com.';
+      mount.before(anchor);
+    }, 8000);
+
     const cal = loadCal();
     cal('init', namespace, {origin:'https://app.cal.com'});
     const api = cal.ns[namespace];
+    api('on', {action:'linkReady', callback:() => {
+      clearTimeout(slow);
+      status.hidden = true;
+      mount.hidden = false;
+      mount.after(anchor);
+    }});
+    api('on', {action:'linkFailed', callback:() => {
+      clearTimeout(slow);
+      mount.hidden = true;
+      status.hidden = false;
+      status.textContent = 'The calendar couldn’t load here. Open Cal.com to choose a time.';
+    }});
+    api('on', {action:'bookingSuccessfulV2', callback:() => {
+      heading.textContent = 'Booking details';
+      description.hidden = true;
+      anchor.hidden = true;
+    }});
     api('inline', {
       elementOrSelector:'#' + mount.id,
       calLink:url.pathname.slice(1),
-      config:{layout:'month_view', useSlotsViewOnSmallScreen:'true'}
+      config:{layout:'month_view', theme:'light', useSlotsViewOnSmallScreen:'true'}
     });
-    api('ui', {hideEventTypeDetails:false, layout:'month_view'});
+    api('ui', {
+      theme:'light', layout:'month_view', hideEventTypeDetails:false,
+      cssVarsPerTheme:{light:{'cal-brand':'#075056', 'cal-brand-emphasis':'#053d42',
+        'cal-brand-text':'#ffffff'}}
+    });
   }
   function calendar(container) {
     const anchor = container.querySelector('[data-founder-calendar], [data-ap-calendar="success"]');
