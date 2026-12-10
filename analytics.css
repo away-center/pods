@@ -1,0 +1,36 @@
+.pods-analytics-panel {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 90;
+  inset: auto auto max(1rem, env(safe-area-inset-bottom)) 1rem;
+  width: min(23rem, calc(100% - 2rem));
+  padding: 1rem;
+  border: 1px solid #d4cfc5;
+  border-radius: .75rem;
+  background: #fffdf9;
+  color: #20201d;
+  box-shadow: 0 4px 20px #0002;
+  font: 400 .9rem/1.4 system-ui, sans-serif;
+}
+.pods-analytics-panel[hidden] { display: none; }
+.pods-analytics-panel p { margin: 0 0 .7rem; color: inherit; }
+.pods-analytics-panel div { display: flex; gap: .5rem; flex-wrap: wrap; }
+.pods-analytics-panel button {
+  padding: .4rem .75rem;
+  min-height: 36px;
+  border: 1px solid #615d56;
+  border-radius: .35rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.pods-analytics-settings {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}

@@ -39,8 +39,8 @@
     attribution.cta_source = String(source || 'direct').slice(0,200);
     write(storageKey,attribution);
   }
-  const production = location.hostname === 'pods.away.center';
-  const isQA = () => /^(qa|test|internal_qa)$/i.test(attribution.utm_source || '') || /^qa(?:_|-)/i.test(attribution.utm_campaign || '');
+  const production = location.hostname === 'awaypods.com';
+  const isQA = () => /^(qa|test|internal_qa|integration-check)$/i.test(attribution.utm_source || '') || /^qa(?:_|-)/i.test(attribution.utm_campaign || '');
   const pageName = () => location.pathname === '/' ? 'home' : /^\/start\/?$/.test(location.pathname) ? 'start' : /^\/contact\/?$/.test(location.pathname) ? 'contact' : 'other';
   // The data layer is in-page only. No vendor script or cookie is installed here.
   // A reviewed GTM/CMP setup must gate every advertising/analytics tag on consent,
@@ -84,33 +84,50 @@
     }
   },true);
   const retry = 'We couldn’t send your enquiry. Your details are still here. Please try again.';
+  function loadCal() {
+    if (window.Cal) return window.Cal;
+    // The loader drains the global and per-namespace queues when it arrives.
+    function cal(...args) {
+      if (args[0] === 'init' && typeof args[1] === 'string') {
+        const name = args[1];
+        if (!cal.ns[name]) {
+          const api = (...command) => api.q.push(command);
+          api.q = [];
+          cal.ns[name] = api;
+        }
+        cal.ns[name].q.push(args);
+        cal.q.push(['initNamespace', name]);
+      } else cal.q.push(args);
+    }
+    cal.q = [];
+    cal.ns = {};
+    cal.loaded = true;
+    cal.config = {forwardQueryParams:true};
+    window.Cal = cal;
+    const script = document.createElement('script');
+    script.src = 'https://app.cal.com/embed/embed.js';
+    script.async = true;
+    document.head.appendChild(script);
+    return cal;
+  }
+
   function showBookingEmbed(container, anchor, url) {
     if (url.origin !== 'https://cal.com' || container.querySelector('[data-cal-booking]')) return;
+    // The homepage has two independent enquiry forms and both can be used.
+    const namespace = container.closest('dialog') ? 'exploratory-call' : 'exploratory-call-enquiry';
     const mount = document.createElement('div');
-    mount.dataset.calBooking = 'true';
-    mount.style.width = '100%';
+    mount.dataset.calBooking = '';
+    mount.id = 'my-cal-inline-' + namespace;
     anchor.before(mount);
-
-    // Cal's embed loader consumes calls queued before the script is ready.
-    if (!window.Cal) {
-      const queue = (...args) => queue.q.push(args);
-      queue.q = [];
-      queue.ns = {};
-      queue.loaded = true;
-      window.Cal = queue;
-      const script = document.createElement('script');
-      script.src = 'https://app.cal.com/embed/embed.js';
-      script.async = true;
-      document.head.appendChild(script);
-    }
-    window.Cal.config = window.Cal.config || {};
-    window.Cal.config.forwardQueryParams = false;
-    window.Cal('init', {origin:'https://app.cal.com'});
-    window.Cal('inline', {
-      elementOrSelector:mount,
+    const cal = loadCal();
+    cal('init', namespace, {origin:'https://app.cal.com'});
+    const api = cal.ns[namespace];
+    api('inline', {
+      elementOrSelector:'#' + mount.id,
       calLink:url.pathname.slice(1),
-      config:{layout:'month_view',useSlotsViewOnSmallScreen:'true'}
+      config:{layout:'month_view', useSlotsViewOnSmallScreen:'true'}
     });
+    api('ui', {hideEventTypeDetails:false, layout:'month_view'});
   }
   function calendar(container) {
     const anchor = container.querySelector('[data-founder-calendar], [data-ap-calendar="success"]');
@@ -192,6 +209,7 @@
         if (response.ok && result.ok === true && result.submission_id === state.id) {
           state.sent = true;
           track('pods_lead_saved',{eventId:state.id,cta:data.cta_source});
+          if (production && !isQA()) window.dispatchEvent(new Event('pods:enquiry-saved'));
           return;
         }
         throw new Error(result?.code === 'invalid' ? 'Please check your required fields and try again.' : retry);
@@ -200,5 +218,5 @@
     })();
     return state.inFlight;
   }
-  window.podsEnquiry = {send,bind,setSource,calendar,track};
+  window.podsEnquiry = {send,bind,setSource,calendar,track,measurementEligible: () => production && !isQA()};
 })();

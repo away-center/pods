@@ -1187,3 +1187,19 @@ figure[data-pods-editorial] .pods-editorial-cover[hidden],figure[data-pods-edito
   .pods-cover-duration{font-size:10px;right:7px;bottom:7px}
   figure[data-pods-editorial] figcaption{padding-top:6px;font-size:12px}
 }
+
+/* Cal sizes the inline frame to its content. Let the page or dialog own scrolling. */
+[data-cal-booking] { width:100%; min-width:0; margin-block:1rem; }
+.pods-home dialog.home-book:has([data-cal-booking]),
+#ap-page dialog.book:has([data-cal-booking]) {
+  width:min(1100px, calc(100% - 16px));
+}
+[data-cal-booking] + a[data-founder-calendar] {
+  display:inline-block; width:auto; min-height:0; padding:0; margin:0;
+  color:inherit; background:transparent; border:0; box-shadow:none;
+  text-decoration:underline; text-underline-offset:.2em;
+}
+@media(max-width:600px) {
+  .pods-home dialog.home-book:has([data-cal-booking]),
+  #ap-page dialog.book:has([data-cal-booking]) { padding:12px; }
+}
