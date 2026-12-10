@@ -62,7 +62,7 @@
   const panel = document.createElement('section');
   panel.className = 'pods-analytics-panel';
   panel.setAttribute('aria-label', 'Website analytics');
-  panel.innerHTML = '<p>Allow Google Analytics to measure visits and completed enquiries?</p><div><button type="button" value="granted">Allow analytics</button><button type="button" value="denied">Decline</button></div>';
+  panel.innerHTML = '<p>Can we use analytics cookies to count visits and enquiries? <a href="/privacy-policy/#website-analytics">Analytics details</a></p><div><button type="button" value="granted">Allow</button><button type="button" value="denied">Decline</button></div>';
   document.body.append(panel);
   panel.hidden = choice === 'granted' || choice === 'denied';
   settings.addEventListener('click', () => {
