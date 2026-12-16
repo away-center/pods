@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 // Launch configuration — analytics IDs remain empty until privacy/consent approval.
-const PRICE_FROM = '$1,650';
+const PRICE_FROM = '$750';
 const SHOW_AI_REP_DEMO = false;
 const SHOW_CASE_STUDIES = false;
 const $ = (q,root=document) => root.querySelector(q);
