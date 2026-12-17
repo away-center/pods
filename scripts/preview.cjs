@@ -5,7 +5,17 @@ const fs = require('node:fs');
 const path = require('node:path');
 const handler = require('../api/enquiry.js');
 const {validate} = require('../lib/enquiry.cjs');
-const root = path.resolve(__dirname,'..');
+const {build, output: root} = require('../site/build.cjs');
+build();
+let rebuild;
+for (const folder of ['site', 'assets']) {
+  fs.watch(path.join(__dirname, '..', folder), {recursive: true}, () => {
+    clearTimeout(rebuild);
+    rebuild = setTimeout(() => {
+      try { build(); } catch (error) { console.error(error.message); }
+    }, 80);
+  });
+}
 const rows = new Map();
 let failNext = false;
 const port = Number(process.env.PORT || 4173);
@@ -13,7 +23,7 @@ process.env.VERCEL_ENV = 'preview';
 process.env.PODS_LOCAL_PREVIEW = '1';
 process.env.PODS_TEST_ENQUIRY_ENDPOINT = `http://127.0.0.1:${port}/sheet`;
 process.env.PODS_TEST_ENQUIRY_SECRET = 'local-test-only';
-const mime = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.ttf':'font/ttf','.png':'image/png','.mp4':'video/mp4','.vtt':'text/vtt'};
+const mime = {'.txt':'text/plain','.xml':'application/xml','.ico':'image/x-icon','.avif':'image/avif','.webp':'image/webp','.jpg':'image/jpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.ttf':'font/ttf','.png':'image/png','.mp4':'video/mp4','.vtt':'text/vtt'};
 const server = http.createServer(async (req,res) => {
   res.setHeader('X-Robots-Tag','noindex, nofollow');
   res.setHeader('Cache-Control','no-store');

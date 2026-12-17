@@ -1,0 +1,4 @@
+interface:
+  display_name: "Away Pods Landing Pages"
+  short_description: "Edit sections and wire existing booking flows"
+  default_prompt: "Use $pods-landing-page to implement the requested landing page change."

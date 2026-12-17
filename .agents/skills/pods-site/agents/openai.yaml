@@ -1,0 +1,4 @@
+interface:
+  display_name: "Away Pods Project"
+  short_description: "Find the right site sources and verify a change"
+  default_prompt: "Read $pods-site first and map my request to the relevant Away Pods files."

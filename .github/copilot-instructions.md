@@ -1,0 +1,1 @@
+Read [the project instructions](../AGENTS.md) first and follow [pods-site](../.agents/skills/pods-site/SKILL.md) before planning or editing Away Pods. Use the linked landing page and SEO skills for the relevant work.

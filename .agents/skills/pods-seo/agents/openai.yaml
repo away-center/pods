@@ -1,0 +1,4 @@
+interface:
+  display_name: "Away Pods Technical SEO"
+  short_description: "Check generated metadata and indexing settings"
+  default_prompt: "Use $pods-seo to check the generated pages and sitemap for metadata gaps."
