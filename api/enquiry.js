@@ -21,6 +21,15 @@ module.exports = async (request, response) => {
   const production = process.env.VERCEL_ENV === 'production';
   const endpoint = production ? process.env.PODS_ENQUIRY_ENDPOINT : process.env.PODS_TEST_ENQUIRY_ENDPOINT;
   const secret = production ? process.env.PODS_ENQUIRY_SECRET : process.env.PODS_TEST_ENQUIRY_SECRET;
+  if (production && !endpoint && !secret && process.env.PODS_SHEET_ID) {
+    try {
+      await require('../lib/pods-sheets.cjs').deliver(request,data);
+      return response.status(200).json({ok:true,submission_id:data.submission_id});
+    } catch {
+      console.warn('pods_enquiry: sheets_delivery_failed');
+      return response.status(503).json({ok:false});
+    }
+  }
   const loopback = local && /^http:\/\/127\.0\.0\.1:\d+\/sheet$/.test(endpoint || '');
   if (!secret || (!loopback && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint || ''))) {
     console.warn('pods_enquiry: delivery_not_configured');

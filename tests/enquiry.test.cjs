@@ -76,3 +76,40 @@ test('all advertising click identifiers survive validation and Sheet storage wit
  const v=validate(d);assert.ok(v);for(const key of ['gclid','gbraid','wbraid','dclid','twclid','li_fat_id','fbclid','msclkid','rdt_cid','ttclid','utm_id','utm_source_platform','referrer'])assert.equal(v[key],d[key]);
  const h=gasHarness();assert.equal(h.submit(v).ok,true);assert.equal(h.rows[0].length,41);assert.equal(h.rows[1][h.rows[0].indexOf('intake_environment')],'preview');assert.equal(h.rows[1][h.rows[0].indexOf('is_qa')],'true');const stored=JSON.parse(h.rows[1][16]);assert.equal(stored.li_fat_id,'li');assert.equal(stored.gbraid,'gb');assert.equal(stored.twclid,'tw');assert.equal(stored.fbclid,'fb');
 });
+
+test('production Sheets identity, schema checks, ad attribution and retries',async()=>{
+  process.env.VERCEL_ENV='production';
+  delete process.env.PODS_ENQUIRY_ENDPOINT;
+  delete process.env.PODS_ENQUIRY_SECRET;
+  process.env.PODS_SHEET_ID='isolated-test-sheet-id';
+  process.env.PODS_GOOGLE_SERVICE_ACCOUNT='pods@test.iam.gserviceaccount.com';
+  process.env.PODS_GOOGLE_PROVIDER='projects/123/locations/global/workloadIdentityPools/test/providers/test';
+  const h=gasHarness();h.submit(valid());
+  const ids=[], saved=[];
+  const data={...valid(),utm_source:'x',utm_campaign:'qa_pods',twclid:'QA23',name:'=internal'};
+  let schema=['unexpected'];
+  global.fetch=async(url,options)=>{
+    const reply=body=>({ok:true,json:async()=>body});
+    if(url.startsWith('https://sts.googleapis.com/')) return reply({access_token:'mock'});
+    if(url.startsWith('https://iamcredentials.googleapis.com/')) return reply({accessToken:'mock'});
+    assert.ok(url.startsWith('https://sheets.googleapis.com/'));
+    if(url.includes('batchGet'))return reply({valueRanges:[{values:[schema]},{values:ids}]});
+    assert.match(url,/valueInputOption=RAW/);
+    const [row]=JSON.parse(options.body).values;
+    saved.push(row);
+    ids.push([row[0]]);
+    return reply({updates:{updatedRows:1,updatedData:{values:[row]}}});
+  };
+  const send=()=>invoke(data,{'x-vercel-oidc-token':'mock'});
+  assert.equal((await send()).status,503);assert.equal(saved.length,0);
+  schema=h.rows[0];
+  const attempts=await Promise.all([send(),send()]);
+  assert.deepEqual(attempts.map(x=>x.status),[200,200]);
+  assert.equal((await send()).body.submission_id,data.submission_id);
+  assert.equal(saved.length,1);assert.equal(saved[0][2],'=internal');
+  assert.equal(saved[0][9],'x');assert.equal(saved[0][32],'QA23');assert.equal(saved[0][39],'true');
+  assert.equal(saved[0][15],'qa');
+  process.env.VERCEL_ENV='preview';
+  delete process.env.PODS_TEST_ENQUIRY_ENDPOINT;
+  assert.equal((await send()).status,503);
+});
