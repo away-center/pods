@@ -113,10 +113,17 @@ test('production batches only IST date and bucket into the dedicated tab, with n
     const ok=body=>({ok:true,json:async()=>body});
     if(url.startsWith('https://sts.googleapis.com/')) return ok({access_token:'stub'});
     if(url.startsWith('https://iamcredentials.googleapis.com/')) return ok({accessToken:'stub'});
-    assert.ok(decodeURIComponent(url).includes("/values/'Pods landing counts'!J5:K:append?valueInputOption=RAW&insertDataOption=OVERWRITE"));
-    const payload=JSON.parse(options.body);
-    writes.push(payload);
-    return ok({updates:{updatedRows:writes.length===1?payload.values.length:0}});
+    assert.ok(url.endsWith('/isolated-test-sheet-id:batchUpdate'));
+    const {requests}=JSON.parse(options.body);
+    assert.equal(requests.length,1);
+    const {sheetId,fields,rows}=requests[0].appendCells;
+    assert.equal(sheetId,1585358490);
+    assert.equal(fields,'userEnteredValue');
+    writes.push({values:rows.map(({values})=>{
+      assert.deepEqual(values.slice(0,9),Array(9).fill({}));
+      return values.slice(9).map(v=>v.userEnteredValue.stringValue);
+    })});
+    return ok({replies:writes.length===1?[{}]:[]});
   };
   const submit=async name=>{
     let code;

@@ -5,7 +5,7 @@ const {connect} = require('../../lib/pods-sheets.cjs');
 const dateIST = new Intl.DateTimeFormat('en-CA', {
   timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'
 });
-const table = encodeURIComponent("'Pods landing counts'!J5:K");
+const landingCountsTab = 1585358490; // Pods landing counts only; J and K hold the raw data.
 // Coalesce bursts in the same instance. Requests await the append, but the page
 // never waits on telemetry. One row per render avoids read/modify/write races.
 let batch;
@@ -19,11 +19,16 @@ function record(req,bucket) {
       batch = undefined;
       nextFlush = Date.now() + 1500;
       const sheets = await connect(req);
-      const result = await sheets('arrival','/values/'+table+
-        ':append?valueInputOption=RAW&insertDataOption=OVERWRITE',{
-          values:current.rows
-        });
-      if (result.updates?.updatedRows !== current.rows.length) throw Error('Unconfirmed count');
+      // Append after the last populated row on the tab. The daily report
+      // spills into A:H and never extends beyond the raw data.
+      const rows = current.rows.map(pair=>({values:[
+        ...Array.from({length:9},()=>({})),
+        ...pair.map(stringValue=>({userEnteredValue:{stringValue}}))
+      ]}));
+      const result = await sheets('arrival',':batchUpdate',{requests:[
+        {appendCells:{sheetId:landingCountsTab,fields:'userEnteredValue',rows}}
+      ]});
+      if (result.replies?.length !== 1) throw Error('Unconfirmed count');
     });
   }
   batch.rows.push([dateIST.format(new Date()),bucket]);
