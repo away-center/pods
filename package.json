@@ -4,7 +4,7 @@
   "scripts": {
     "build": "node site/build.cjs",
     "preview": "node scripts/preview.cjs",
-    "test": "node --test tests/enquiry.test.cjs",
+    "test": "node --test tests/enquiry.test.cjs tests/measurement.test.cjs",
     "test:browser": "node tests/browser.cjs"
   },
   "devDependencies": {

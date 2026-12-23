@@ -34,3 +34,29 @@
   cursor: pointer;
   text-decoration: underline;
 }
+
+.pods-analytics-panel {
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+.pods-analytics-panel label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  cursor: pointer;
+  font: inherit;
+}
+.pods-analytics-panel input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #075056;
+  appearance: auto;
+}
+.pods-analytics-panel a { color: inherit; text-decoration: underline; }
+.pods-analytics-panel div { margin-top: .75rem; }
+.pods-analytics-panel button { flex: 1; min-height: 44px; }
+.pods-analytics-panel button:focus-visible,
+.pods-analytics-panel input:focus-visible { outline: 2px solid #075056; outline-offset: 2px; }

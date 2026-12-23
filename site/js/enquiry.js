@@ -46,7 +46,7 @@
   // A reviewed GTM/CMP setup must gate every advertising/analytics tag on consent,
   // production environment, and pods_is_qa=false. Never map form values to tags.
   function track(event,details={}) {
-    const allowed = new Set(['pods_cta_click','pods_form_open','pods_form_start','pods_video_play','pods_scroll_depth','pods_lead_saved','pods_booking_click']);
+    const allowed = new Set(['pods_cta_click','pods_form_open','pods_form_start','pods_video_play','pods_scroll_depth','pods_lead_saved','pods_booking_click','pods_booking_confirmed']);
     if (!allowed.has(event)) return;
     const payload = {event,pods_page:pageName(),pods_environment:production?'production':'preview',pods_is_qa:isQA()};
     if (typeof details.eventId === 'string' && /^[0-9a-f-]{36}$/i.test(details.eventId)) payload.pods_event_id = details.eventId;
@@ -54,8 +54,7 @@
     if (typeof details.video === 'string' && /^(nirvaan1|nirvaan2|uj)$/.test(details.video)) payload.pods_video = details.video;
     if ([25,50,75,100].includes(details.percent)) payload.pods_scroll_percent = details.percent;
     try {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push(payload);
+      window.dispatchEvent(new CustomEvent('pods:measure', {detail:payload}));
     } catch (_) { /* Measurement cannot block lead delivery. */ }
   }
   const started = new WeakSet();
@@ -167,7 +166,11 @@
       status.hidden = false;
       status.textContent = 'The calendar couldn’t load here. Open Cal.com to choose a time.';
     }});
+    let confirmed = false;
     api('on', {action:'bookingSuccessfulV2', callback:() => {
+      if (confirmed) return;
+      confirmed = true;
+      track('pods_booking_confirmed', {cta:'calendar'});
       heading.textContent = 'Booking details';
       description.hidden = true;
       anchor.hidden = true;
@@ -263,7 +266,6 @@
         if (response.ok && result.ok === true && result.submission_id === state.id) {
           state.attendee = {name:data.name, email:data.email};
           track('pods_lead_saved',{eventId:state.id,cta:data.cta_source});
-          if (production && !isQA()) window.dispatchEvent(new Event('pods:enquiry-saved'));
           return state.attendee;
         }
         throw new Error(result?.code === 'invalid' ? 'Please check your required fields and try again.' : retry);
