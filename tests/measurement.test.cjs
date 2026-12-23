@@ -134,3 +134,20 @@ test('production batches only IST date and bucket into the dedicated tab, with n
   assert.equal(await submit('diagnostic'),503);
   assert.equal(writes.length,2);
 });
+
+test('no-referrer arrivals require a same-origin browser signal and matching route',async t=>{
+  const env=process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV='preview';
+  t.after(()=>{if(env===undefined)delete process.env.VERCEL_ENV;else process.env.VERCEL_ENV=env;});
+  for (const [site,suffix,status] of [
+    ['same-origin','',204],['same-origin','?bucket=diagnostic',204],
+    ['same-origin','?bucket=other',400],['cross-site','',400],
+    ['same-site','',400],[undefined,'',400]
+  ]) {
+    let result;
+    await handler({method:'POST',url:'/api/arrival/diagnostic'+suffix,
+      headers:{host:'awaypods.com',origin:'null','sec-fetch-site':site}},
+      {setHeader(){},status(n){result=n;return this;},end(){}});
+    assert.equal(result,status);
+  }
+});

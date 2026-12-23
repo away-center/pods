@@ -37,10 +37,24 @@ module.exports = async (req, res) => {
   }
   const path = req.url.split('?')[0];
   const bucket = path.split('/').pop();
-  if (req.url !== path || !buckets.has(bucket) || path !== '/api/arrival/' + bucket ||
-      req.headers.origin !== 'https://awaypods.com' || req.headers.host !== 'awaypods.com' ||
-      (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin') ||
-      Number(req.headers['content-length'] || 0) !== 0 || req.headers['transfer-encoding']) {
+  // The dynamic route may add its bucket as a query parameter.
+  const site = req.headers['sec-fetch-site'];
+  const origin = req.headers.origin;
+  // A no-referrer POST can send Origin: null. In that case require
+  // affirmative browser evidence that the request is same-origin.
+  const local = origin === 'https://awaypods.com' ||
+    (origin === 'null' && site === 'same-origin');
+  if (!buckets.has(bucket) || path !== '/api/arrival/' + bucket ||
+      (req.url !== path && req.url !== path + '?bucket=' + bucket)) {
+    console.warn('pods_start_view: rejected route');
+    return res.status(400).end();
+  }
+  if (!local || req.headers.host !== 'awaypods.com' || (site && site !== 'same-origin')) {
+    console.warn('pods_start_view: rejected source');
+    return res.status(400).end();
+  }
+  if (Number(req.headers['content-length'] || 0) !== 0 || req.headers['transfer-encoding']) {
+    console.warn('pods_start_view: rejected body');
     return res.status(400).end();
   }
   console.info(JSON.stringify({metric:'pods_start_view', bucket, count:1}));
