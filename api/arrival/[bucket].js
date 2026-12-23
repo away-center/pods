@@ -1,7 +1,35 @@
 // One accepted request = one rendered /start page, never a unique visitor.
 // Vercel groups invocations by URL path. Only finite categories reach the application log.
 const buckets = new Set(['hiring_cost_v2','followups_v2','x_other','other','diagnostic']);
-module.exports = (req, res) => {
+const {connect} = require('../../lib/pods-sheets.cjs');
+const dateIST = new Intl.DateTimeFormat('en-CA', {
+  timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'
+});
+const table = encodeURIComponent("'Pods landing counts'!J5:K");
+// Coalesce bursts in the same instance. Requests await the append, but the page
+// never waits on telemetry. One row per render avoids read/modify/write races.
+let batch;
+let nextFlush = 0;
+function record(req,bucket) {
+  if (!batch) {
+    const current = {rows:[]};
+    batch = current;
+    const wait = Math.max(80, nextFlush - Date.now());
+    current.done = new Promise(resolve=>setTimeout(resolve,wait)).then(async()=>{
+      batch = undefined;
+      nextFlush = Date.now() + 1500;
+      const sheets = await connect(req);
+      const result = await sheets('arrival','/values/'+table+
+        ':append?valueInputOption=RAW&insertDataOption=OVERWRITE',{
+          values:current.rows
+        });
+      if (result.updates?.updatedRows !== current.rows.length) throw Error('Unconfirmed count');
+    });
+  }
+  batch.rows.push([dateIST.format(new Date()),bucket]);
+  return batch.done;
+}
+module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'private, no-store');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -9,12 +37,21 @@ module.exports = (req, res) => {
   }
   const path = req.url.split('?')[0];
   const bucket = path.split('/').pop();
-  if (!buckets.has(bucket) || path !== '/api/arrival/' + bucket ||
+  if (req.url !== path || !buckets.has(bucket) || path !== '/api/arrival/' + bucket ||
       req.headers.origin !== 'https://awaypods.com' || req.headers.host !== 'awaypods.com' ||
       (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin') ||
       Number(req.headers['content-length'] || 0) !== 0 || req.headers['transfer-encoding']) {
     return res.status(400).end();
   }
   console.info(JSON.stringify({metric:'pods_start_view', bucket, count:1}));
+  if (process.env.VERCEL_ENV === 'production') {
+    try {
+      await record(req,bucket);
+    } catch {
+      // Do not retry an ambiguous append or expose request/identity data.
+      console.warn('pods_start_view: sheet_write_unconfirmed');
+      return res.status(503).end();
+    }
+  }
   return res.status(204).end();
 };

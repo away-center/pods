@@ -74,13 +74,63 @@ test('QA and preview visits never enter reporting',()=>{
     assert.equal(result.scripts.length+result.calls.length,0);
   }
 });
-test('counter logs fixed buckets only, rejects unknown values and cross-site requests',()=>{
+test('counter logs fixed buckets only, rejects unknown values and cross-site requests',async t=>{
+  const origEnv=process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV='preview';
+  t.after(()=>{if(origEnv===undefined)delete process.env.VERCEL_ENV;else process.env.VERCEL_ENV=origEnv;});
   const output=[], save=console.info;
   try {
     console.info=s=>output.push(s);
     for (const [bucket,origin,status] of [['followups_v2','https://awaypods.com',204],['other','https://unknown.test',400],['private','https://awaypods.com',400]]){
-      handler({method:'POST',headers:{origin,host:'awaypods.com'},url:'/api/arrival/'+bucket},{setHeader(){},status(n){assert.equal(n,status);return {end(){}}}});
+      await handler({method:'POST',headers:{origin,host:'awaypods.com'},url:'/api/arrival/'+bucket},{setHeader(){},status(n){assert.equal(n,status);return {end(){}}}});
     }
     assert.deepEqual(output.map(s=>JSON.parse(s)),[{metric:'pods_start_view',bucket:'followups_v2',count:1}]);
   } finally {console.info=save}
+});
+
+test('each creative, untagged traffic and diagnostic get separate routes even without consent',()=>{
+  for(const [query,bucket] of [
+    ['utm_source=x&utm_content=followups_v2','followups_v2'],
+    ['utm_source=twitter&utm_content=hiring_cost_v2','hiring_cost_v2'],
+    ['utm_source=x&utm_content=new','x_other'],
+    ['utm_source=x&utm_content=followups_v2&utm_term=diagnostic_dec23','diagnostic'],
+    ['utm_content=hiring_cost_v2','other'],['','other']
+  ]) {
+    const {calls,scripts}=run({analytics:false,ads:false},'https://awaypods.com/start/?'+query);
+    assert.equal(scripts.length,0);
+    assert.equal(calls.length,1);
+    assert.equal(calls[0][0],'/api/arrival/'+bucket);
+  }
+});
+test('production batches only IST date and bucket into the dedicated tab, with no silent retry',async t=>{
+  const original={...process.env}, prior=global.fetch;
+  t.after(()=>{process.env=original;global.fetch=prior;});
+  Object.assign(process.env,{VERCEL_ENV:'production',PODS_SHEET_ID:'isolated-test-sheet-id',
+    PODS_GOOGLE_PROVIDER:'projects/123/locations/global/workloadIdentityPools/test/providers/test',
+    PODS_GOOGLE_SERVICE_ACCOUNT:'test@pods.iam.gserviceaccount.com'});
+  const writes=[];
+  global.fetch=async (url,options)=>{
+    const ok=body=>({ok:true,json:async()=>body});
+    if(url.startsWith('https://sts.googleapis.com/')) return ok({access_token:'stub'});
+    if(url.startsWith('https://iamcredentials.googleapis.com/')) return ok({accessToken:'stub'});
+    assert.ok(decodeURIComponent(url).includes("/values/'Pods landing counts'!J5:K:append?valueInputOption=RAW&insertDataOption=OVERWRITE"));
+    const payload=JSON.parse(options.body);
+    writes.push(payload);
+    return ok({updates:{updatedRows:writes.length===1?payload.values.length:0}});
+  };
+  const submit=async name=>{
+    let code;
+    await handler({url:'/api/arrival/'+name,method:'POST',headers:{origin:'https://awaypods.com',host:'awaypods.com',
+      'sec-fetch-site':'same-origin','x-vercel-oidc-token':'mock',cookie:'private',referer:'private'}},
+      {setHeader(){},status(n){code=n;return this},end(){}});
+    return code;
+  };
+  const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  assert.match(date,/^\d{4}-\d{2}-\d{2}$/);
+  const items=['hiring_cost_v2','followups_v2','other','diagnostic','x_other','hiring_cost_v2'];
+  assert.deepEqual(await Promise.all(items.map(submit)),items.map(()=>204));
+  assert.deepEqual(writes,[{values:items.map(b=>[date,b])}]);
+  assert.equal(await submit('other?private'),400);
+  assert.equal(await submit('diagnostic'),503);
+  assert.equal(writes.length,2);
 });
